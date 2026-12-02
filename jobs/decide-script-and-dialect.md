@@ -42,4 +42,16 @@ The Language AI checklist names script and dialect disputes as stalling a stage
 
 - [Set up the review chain](../jobs/set-up-the-review-chain.md)
 
+**Learnings**
+
+- [Reach community consensus before standardising the language](../learnings/settle-script-and-dialect-with-the-community-first.md)
+
+**Package jobs**
+
+- [Record the script and dialect decision](../package-jobs/low-resource-language-ai-india--decide-script-and-dialect.md)
+
+**Use cases (job set)**
+
+- [Reach people in a low-resource language through voice AI](../use-cases/reach-people-in-a-low-resource-language-through-voice-ai.md)
+
 <!-- END GENERATED LINKS -->

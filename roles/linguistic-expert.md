@@ -2,7 +2,10 @@
 name: Linguistic Expert
 type: role
 schema_version: 1
-description: Consulted on language questions in the review chain.
+description: Decides script and dialect, with feedback from the community — the single most important
+  community role. A formally trained linguist or trained scholar of the language; signs off the linguistic
+  content of the standards, accepts the language survey report, and is consulted on language questions
+  in the review chain.
 sources:
 - source: cube_design_docs
   method: document
@@ -12,13 +15,26 @@ sources:
   method: document
   date: '2026-12-02'
   ref: 'Cube 2.0: the primary users (6Cs personas), 2 Dec 2026'
+- source: initiative_material
+  method: document
+  date: '2026-12-02'
+  ref: 'Tribal Language Data Collection Checklist (Checklist of DC Meeting – MahaPMU: Master Checklist,
+    DC Checklist, task sheets, agenda)'
+- source: initiative_material
+  method: document
+  date: '2026-12-02'
+  ref: 'Language AI in your district: who does what, and by when (Raigad district workshop deck)'
+- source: initiative_material
+  method: document
+  date: '2026-12-02'
+  ref: 'Voice AI: Low-Resource Language AI Adoption Package — India Version, V5 (28 Oct 2026)'
 logged_on: '2026-12-02'
 last_updated: '2026-12-02'
 ---
 
 # Linguistic Expert
 
-Consulted on language questions in the review chain.
+Decides script and dialect, with feedback from the community — the single most important community role. A formally trained linguist or trained scholar of the language; signs off the linguistic content of the standards, accepts the language survey report, and is consulted on language questions in the review chain.
 
 ---
 
@@ -30,5 +46,12 @@ Consulted on language questions in the review chain.
 **Jobs**
 
 - [Set up the review chain](../jobs/set-up-the-review-chain.md) — consulted
+
+**Package jobs**
+
+- [Build, benchmark, host openly, integrate and field-test](../package-jobs/low-resource-language-ai-india--build-and-test-the-solution.md) — consulted
+- [Record the script and dialect decision](../package-jobs/low-resource-language-ai-india--decide-script-and-dialect.md) — accountable
+- [Run two independent layers of review](../package-jobs/low-resource-language-ai-india--set-up-the-review-chain.md) — consulted
+- [Profile the language and its speakers](../package-jobs/low-resource-language-ai-india--understand-the-people-served.md) — consulted
 
 <!-- END GENERATED LINKS -->

@@ -36,6 +36,10 @@ sources:
   method: document
   date: '2026-12-02'
   ref: Meeting Notes – Dec 2
+- source: cube_design_docs
+  method: document
+  date: '2026-12-02'
+  ref: 'Low-Resource Language AI: potential use cases for Cube to enable'
 logged_on: '2026-12-02'
 last_updated: '2026-12-02'
 ---
@@ -77,6 +81,14 @@ is not designed for them.
 ## Constraints
 - A small team spread across many adoptions; advises but does not own; what it
   shares about an adopter depends on that adopter's consent.
+
+## Jobs Cube could take on (Language AI note)
+From the "potential use cases for Cube to enable" note — candidates, not
+commitments:
+- Help an orchestrator convince a potential adopter.
+- Help the initiative team onboard a PMU team.
+- Help a funder evaluate a proposal and assess progress. [GAP: the funder has
+  no persona of its own yet.]
 
 ## Interview next
 Two orchestrators (Language AI and Voice AI): how much of the last workshop's

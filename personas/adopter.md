@@ -40,6 +40,10 @@ sources:
   method: document
   date: '2026-12-02'
   ref: Meeting Notes – Dec 2
+- source: cube_design_docs
+  method: document
+  date: '2026-12-02'
+  ref: 'Low-Resource Language AI: potential use cases for Cube to enable'
 logged_on: '2026-12-02'
 last_updated: '2026-12-02'
 ---
@@ -101,6 +105,15 @@ Each named in the Language AI checklist as a common cause of delay; frequency
   One record of what was done, read by both, makes that cheaper.
 - **Orchestrator** — candour vs reputation; advice vs authority. Consent levels
   carry the first; Cube must reach the adopter in their words for the second.
+
+## Jobs Cube could take on (Language AI note)
+From the "potential use cases for Cube to enable" note — candidates, not
+commitments:
+- Help a potential adopter with a low-resource language use case decide
+  whether to do the project.
+- Help an identified champion commit to anchoring it.
+- Help the Nodal Officer who owns delivery understand what the execution
+  involves and how to run it.
 
 ## Interview next
 A secretary-level anchor; two district officers (Nandurbar, and a new district

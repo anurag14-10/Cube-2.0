@@ -54,8 +54,20 @@ the worked example, where that sub-job feeds into this one.
 
 - [Set up the review chain](../jobs/set-up-the-review-chain.md)
 
+**Job records**
+
+- [Live testing from the field in Navapur](../job-records/nandurbar-dehwali-bhili--build-and-test-the-solution.md)
+
 **Jobs (feeds into)**
 
 - [Set up the review chain](../jobs/set-up-the-review-chain.md)
+
+**Package jobs**
+
+- [Build, benchmark, host openly, integrate and field-test](../package-jobs/low-resource-language-ai-india--build-and-test-the-solution.md)
+
+**Use cases (job set)**
+
+- [Reach people in a low-resource language through voice AI](../use-cases/reach-people-in-a-low-resource-language-through-voice-ai.md)
 
 <!-- END GENERATED LINKS -->

@@ -2,7 +2,9 @@
 name: Validator
 type: role
 schema_version: 1
-description: Checks collected data for quality in the review chain (contributor, reviewer, validator).
+description: Community member who checks transcriptions and translation pairs for accuracy and fluency
+  in the review chain; joins once collection starts. A rejection goes back to the transcriber with specific
+  correction guidance, never a bare pass/fail. Keep a pool of five to ten.
 sources:
 - source: cube_design_docs
   method: document
@@ -12,13 +14,26 @@ sources:
   method: document
   date: '2026-12-02'
   ref: 'Cube 2.0: the primary users (6Cs personas), 2 Dec 2026'
+- source: initiative_material
+  method: document
+  date: '2026-12-02'
+  ref: 'Tribal Language Data Collection Checklist (Checklist of DC Meeting – MahaPMU: Master Checklist,
+    DC Checklist, task sheets, agenda)'
+- source: initiative_material
+  method: document
+  date: '2026-12-02'
+  ref: 'Language AI in your district: who does what, and by when (Raigad district workshop deck)'
+- source: initiative_material
+  method: document
+  date: '2026-12-02'
+  ref: 'Voice AI: Low-Resource Language AI Adoption Package — India Version, V5 (28 Oct 2026)'
 logged_on: '2026-12-02'
 last_updated: '2026-12-02'
 ---
 
 # Validator
 
-Checks collected data for quality in the review chain (contributor, reviewer, validator).
+Community member who checks transcriptions and translation pairs for accuracy and fluency in the review chain; joins once collection starts. A rejection goes back to the transcriber with specific correction guidance, never a bare pass/fail. Keep a pool of five to ten.
 
 ---
 
@@ -30,5 +45,9 @@ Checks collected data for quality in the review chain (contributor, reviewer, va
 **Jobs**
 
 - [Set up the review chain](../jobs/set-up-the-review-chain.md) — responsible
+
+**Package jobs**
+
+- [Run two independent layers of review](../package-jobs/low-resource-language-ai-india--set-up-the-review-chain.md) — responsible
 
 <!-- END GENERATED LINKS -->

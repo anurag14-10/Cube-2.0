@@ -2,7 +2,10 @@
 name: Super Reviewer
 type: role
 schema_version: 1
-description: Independent reviewer, on a separate contract, who audits a pilot batch.
+description: Independent auditor of the validators' work and of data quality — for example a university
+  linguist, Tribal Research Institute or credentialed expert — on a contract separate from the collection
+  vendor's. Accountable for the dataset's language purity; audits the pilot batch and signs off Gate 1,
+  Dataset Collection Complete.
 sources:
 - source: cube_design_docs
   method: document
@@ -12,13 +15,26 @@ sources:
   method: document
   date: '2026-12-02'
   ref: 'Cube 2.0: the primary users (6Cs personas), 2 Dec 2026'
+- source: initiative_material
+  method: document
+  date: '2026-12-02'
+  ref: 'Tribal Language Data Collection Checklist (Checklist of DC Meeting – MahaPMU: Master Checklist,
+    DC Checklist, task sheets, agenda)'
+- source: initiative_material
+  method: document
+  date: '2026-12-02'
+  ref: 'Language AI in your district: who does what, and by when (Raigad district workshop deck)'
+- source: initiative_material
+  method: document
+  date: '2026-12-02'
+  ref: 'Voice AI: Low-Resource Language AI Adoption Package — India Version, V5 (28 Oct 2026)'
 logged_on: '2026-12-02'
 last_updated: '2026-12-02'
 ---
 
 # Super Reviewer
 
-Independent reviewer, on a separate contract, who audits a pilot batch.
+Independent auditor of the validators' work and of data quality — for example a university linguist, Tribal Research Institute or credentialed expert — on a contract separate from the collection vendor's. Accountable for the dataset's language purity; audits the pilot batch and signs off Gate 1, Dataset Collection Complete.
 
 ---
 
@@ -30,5 +46,9 @@ Independent reviewer, on a separate contract, who audits a pilot batch.
 **Jobs**
 
 - [Set up the review chain](../jobs/set-up-the-review-chain.md) — consulted
+
+**Package jobs**
+
+- [Run two independent layers of review](../package-jobs/low-resource-language-ai-india--set-up-the-review-chain.md) — accountable
 
 <!-- END GENERATED LINKS -->

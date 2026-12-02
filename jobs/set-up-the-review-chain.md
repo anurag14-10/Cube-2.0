@@ -106,4 +106,16 @@ not the writer's view.
 
 - [Decide script and dialect](../jobs/decide-script-and-dialect.md)
 
+**Learnings**
+
+- [Embed quality checks throughout, against one central rubric](../learnings/embed-quality-checks-throughout.md)
+
+**Package jobs**
+
+- [Run two independent layers of review](../package-jobs/low-resource-language-ai-india--set-up-the-review-chain.md)
+
+**Use cases (job set)**
+
+- [Reach people in a low-resource language through voice AI](../use-cases/reach-people-in-a-low-resource-language-through-voice-ai.md)
+
 <!-- END GENERATED LINKS -->
