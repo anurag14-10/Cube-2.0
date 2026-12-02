@@ -1,7 +1,7 @@
 ---
 name: Collect data that mirrors how the service will be used
 type: learning
-schema_version: 1
+schema_version: 2
 job: get-the-data-right
 statement: 'Collect from the channel, speakers and speech style the service will meet: telephony audio
   for a phone service, elders for elder users, mostly spontaneous and conversational speech rather than

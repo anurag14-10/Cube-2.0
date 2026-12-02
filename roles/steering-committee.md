@@ -1,7 +1,7 @@
 ---
 name: Steering Committee
 type: role
-schema_version: 1
+schema_version: 2
 description: 'Cross-department authority: approves budget and direction, reviews cost items in vendor
   proposals and the vendor''s work plan, and reviews quarterly.'
 sources:

@@ -1,7 +1,7 @@
 ---
 name: Work with the right implementation partners
 type: job
-schema_version: 1
+schema_version: 2
 aliases:
 - Work with implementation partners
 seed: true

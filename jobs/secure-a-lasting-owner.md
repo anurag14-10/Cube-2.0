@@ -1,7 +1,7 @@
 ---
 name: Secure a lasting owner
 type: job
-schema_version: 1
+schema_version: 2
 seed: true
 work_area: Institution
 job_types:

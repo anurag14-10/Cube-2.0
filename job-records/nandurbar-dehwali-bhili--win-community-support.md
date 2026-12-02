@@ -1,7 +1,7 @@
 ---
 name: Overcame community mistrust through transparency and repeated engagement
 type: job_record
-schema_version: 1
+schema_version: 2
 job: win-community-support
 journey: nandurbar-dehwali-bhili
 status: not documented

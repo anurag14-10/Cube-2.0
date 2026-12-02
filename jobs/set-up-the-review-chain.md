@@ -1,7 +1,7 @@
 ---
 name: Set up the review chain
 type: job
-schema_version: 1
+schema_version: 2
 parent: get-the-data-right
 description: Put in place the people and steps that check data quality while it is being collected
 stages:

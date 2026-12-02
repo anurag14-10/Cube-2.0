@@ -1,7 +1,7 @@
 ---
 name: Take informed consent and protect contributors' data
 type: package_job
-schema_version: 1
+schema_version: 2
 package: low-resource-language-ai-india
 job: keep-it-safe-and-compliant
 comes_after:

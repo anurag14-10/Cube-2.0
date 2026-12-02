@@ -1,7 +1,7 @@
 ---
 name: Super Reviewer
 type: role
-schema_version: 1
+schema_version: 2
 description: Independent auditor of the validators' work and of data quality — for example a university
   linguist, Tribal Research Institute or credentialed expert — on a contract separate from the collection
   vendor's. Accountable for the dataset's language purity; audits the pilot batch and signs off Gate 1,

@@ -1,7 +1,7 @@
 ---
 name: Record the script and dialect decision
 type: package_job
-schema_version: 1
+schema_version: 2
 package: low-resource-language-ai-india
 job: decide-script-and-dialect
 comes_after:

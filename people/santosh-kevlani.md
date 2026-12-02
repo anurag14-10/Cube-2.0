@@ -1,7 +1,7 @@
 ---
 name: Santosh Kevlani
 type: person
-schema_version: 1
+schema_version: 2
 roles:
 - slug: ecosystem-orchestrator
   organisation: ekstep-foundation

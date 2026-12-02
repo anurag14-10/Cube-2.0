@@ -1,7 +1,7 @@
 ---
 name: Secure funding for the first stage and budget the whole loop
 type: package_job
-schema_version: 1
+schema_version: 2
 package: low-resource-language-ai-india
 job: secure-funding
 comes_before:

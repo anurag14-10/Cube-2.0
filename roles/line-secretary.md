@@ -1,7 +1,7 @@
 ---
 name: Line Secretary
 type: role
-schema_version: 1
+schema_version: 2
 aliases:
 - Secretary-level anchor
 description: 'Secretary-level anchor of a state programme: opens and frames it and chairs a monthly review

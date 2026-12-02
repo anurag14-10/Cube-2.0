@@ -1,7 +1,7 @@
 ---
 name: Live testing from the field in Navapur
 type: job_record
-schema_version: 1
+schema_version: 2
 job: build-and-test-the-solution
 journey: nandurbar-dehwali-bhili
 status: partly done

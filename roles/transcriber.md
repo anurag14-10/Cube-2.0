@@ -1,7 +1,7 @@
 ---
 name: Annotator / Transcriber / Translator
 type: role
-schema_version: 1
+schema_version: 2
 aliases:
 - Annotator
 - Translator

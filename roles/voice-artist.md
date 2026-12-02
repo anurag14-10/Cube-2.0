@@ -1,7 +1,7 @@
 ---
 name: Voice Artist
 type: role
-schema_version: 1
+schema_version: 2
 description: A community member who records professional-quality voice in a studio setting for TTS; higher
   voice-quality requirements than contributors. Community radio stations are a suggested source.
 sources:

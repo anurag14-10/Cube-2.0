@@ -1,7 +1,7 @@
 ---
 name: 'Sustain: keep the loop, the order and the commons'
 type: package_job
-schema_version: 1
+schema_version: 2
 package: low-resource-language-ai-india
 job: keep-it-running-and-improving
 comes_after:

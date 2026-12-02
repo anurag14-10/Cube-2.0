@@ -1,7 +1,7 @@
 ---
 name: AI4Bharat
 type: organisation
-schema_version: 1
+schema_version: 2
 aliases:
 - AI4Bharat, IIT Madras
 - IIT Madras AI4Bharat

@@ -1,7 +1,7 @@
 ---
 name: District Administration, Nandurbar
 type: organisation
-schema_version: 1
+schema_version: 2
 aliases:
 - Nandurbar district administration
 - Collectorate Nandurbar

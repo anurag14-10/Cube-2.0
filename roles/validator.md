@@ -1,7 +1,7 @@
 ---
 name: Validator
 type: role
-schema_version: 1
+schema_version: 2
 description: Community member who checks transcriptions and translation pairs for accuracy and fluency
   in the review chain; joins once collection starts. A rejection goes back to the transcriber with specific
   correction guidance, never a bare pass/fail. Keep a pool of five to ten.

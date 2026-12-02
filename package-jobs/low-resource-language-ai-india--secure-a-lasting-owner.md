@@ -1,7 +1,7 @@
 ---
 name: Confirm an institutional anchor for two to three years
 type: package_job
-schema_version: 1
+schema_version: 2
 package: low-resource-language-ai-india
 job: secure-a-lasting-owner
 comes_before:

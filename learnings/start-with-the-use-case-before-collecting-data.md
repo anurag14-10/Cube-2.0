@@ -1,7 +1,7 @@
 ---
 name: Start with the use case before data collection
 type: learning
-schema_version: 1
+schema_version: 2
 job: choose-and-define-the-use-cases
 statement: Commit a live deployment application, and its owner, before any data is collected. Data collected
   without one tends never to be deployed, and does not fit the domain it is later used in.

@@ -1,7 +1,7 @@
 ---
 name: Gates Foundation
 type: organisation
-schema_version: 1
+schema_version: 2
 sources:
 - source: initiative_material
   method: document

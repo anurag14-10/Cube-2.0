@@ -1,7 +1,7 @@
 ---
 name: Technical Partner
 type: role
-schema_version: 1
+schema_version: 2
 aliases:
 - Model builder
 - Technical/Model-Building Partner

@@ -1,7 +1,7 @@
 ---
 name: Win and keep the support of government stakeholders
 type: job
-schema_version: 1
+schema_version: 2
 aliases:
 - Win government stakeholders
 seed: true

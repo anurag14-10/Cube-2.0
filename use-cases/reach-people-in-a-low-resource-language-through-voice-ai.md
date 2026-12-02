@@ -1,7 +1,7 @@
 ---
 name: Reach people in a low-resource language through voice AI
 type: use_case
-schema_version: 1
+schema_version: 2
 aliases:
 - Low-Resource Language AI
 - Language AI

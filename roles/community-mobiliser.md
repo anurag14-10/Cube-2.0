@@ -1,7 +1,7 @@
 ---
 name: Community Mobiliser
 type: role
-schema_version: 1
+schema_version: 2
 description: Recruits contributors and validators across age groups and dialects, and brings more people
   in — for example a teacher, community elder or Panchayat member.
 level: local

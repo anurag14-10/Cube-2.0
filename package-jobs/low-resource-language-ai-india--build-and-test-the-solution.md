@@ -1,7 +1,7 @@
 ---
 name: Build, benchmark, host openly, integrate and field-test
 type: package_job
-schema_version: 1
+schema_version: 2
 package: low-resource-language-ai-india
 job: build-and-test-the-solution
 comes_after:

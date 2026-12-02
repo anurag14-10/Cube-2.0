@@ -1,7 +1,7 @@
 ---
 name: Profile the language and its speakers
 type: package_job
-schema_version: 1
+schema_version: 2
 package: low-resource-language-ai-india
 job: understand-the-people-served
 comes_before:

@@ -1,7 +1,7 @@
 ---
 name: Ecosystem Orchestrator
 type: role
-schema_version: 1
+schema_version: 2
 description: 'The neutral party with no vendor stake that coordinates the whole ecosystem through the
   PMU: coordination channel, checklist walkthroughs, open-source dataset scan, technical specification
   and RFP-equivalent.'
@@ -52,5 +52,9 @@ From the Low-Resource Language AI material. A role, not a person: work is record
 
 - [Neel Karnik](../people/neel-karnik.md)
 - [Santosh Kevlani](../people/santosh-kevlani.md)
+
+**Personas**
+
+- [Orchestrator](../personas/orchestrator.md)
 
 <!-- END GENERATED LINKS -->

@@ -1,7 +1,7 @@
 ---
 name: Re-sampled from clean audio toward conversational telephony speech
 type: job_record
-schema_version: 1
+schema_version: 2
 job: get-the-data-right
 journey: nandurbar-dehwali-bhili
 status: partly done

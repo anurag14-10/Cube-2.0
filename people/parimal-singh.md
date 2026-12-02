@@ -1,7 +1,7 @@
 ---
 name: Parimal Singh
 type: person
-schema_version: 1
+schema_version: 2
 roles:
 - slug: line-secretary
   organisation: maharashtra-agriculture-department

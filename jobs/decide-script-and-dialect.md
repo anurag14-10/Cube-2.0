@@ -1,7 +1,7 @@
 ---
 name: Decide script and dialect
 type: job
-schema_version: 1
+schema_version: 2
 parent: not documented
 feeds_into:
 - set-up-the-review-chain

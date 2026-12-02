@@ -1,7 +1,7 @@
 ---
 name: Change how work is done
 type: job
-schema_version: 1
+schema_version: 2
 seed: true
 work_area: Institution
 job_types:

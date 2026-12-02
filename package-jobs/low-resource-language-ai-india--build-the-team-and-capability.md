@@ -1,7 +1,7 @@
 ---
 name: Identify the community roles
 type: package_job
-schema_version: 1
+schema_version: 2
 package: low-resource-language-ai-india
 job: build-the-team-and-capability
 comes_after:

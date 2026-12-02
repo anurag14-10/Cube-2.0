@@ -1,7 +1,7 @@
 ---
 name: Independent Evaluator
 type: role
-schema_version: 1
+schema_version: 2
 description: A third party, apart from the vendor whose model is evaluated, who judges whether a batch
   of real test interactions was acceptable for officials and the community.
 sources:

@@ -1,7 +1,7 @@
 ---
 name: Model Hosting Platform
 type: role
-schema_version: 1
+schema_version: 2
 aliases:
 - Model hoster
 description: 'Hosts the model and dataset on sovereign, publicly accessible infrastructure, provides API

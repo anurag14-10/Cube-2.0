@@ -1,7 +1,7 @@
 ---
 name: PxD (Precision Development)
 type: organisation
-schema_version: 1
+schema_version: 2
 aliases:
 - PxD
 - Precision Development
@@ -39,7 +39,7 @@ ownership and ULCA-compatible exports in vendor contracts.
 
 **Journeys**
 
-- [Maharashtra: ten tribal languages (MahaPMU)](../journeys/maharashtra-tribal-languages-mahapmu.md) — initiative
+- [Maharashtra: ten tribal languages (MahaPMU)](../journeys/maharashtra-tribal-languages-mahapmu.md) — initiative, programme management unit
 
 **Packages (contributors)**
 

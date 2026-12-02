@@ -1,7 +1,7 @@
 ---
 name: Convene the community in person, three to four times
 type: package_job
-schema_version: 1
+schema_version: 2
 package: low-resource-language-ai-india
 job: win-community-support
 comes_after:

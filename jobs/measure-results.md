@@ -1,7 +1,7 @@
 ---
 name: Measure results
 type: job
-schema_version: 1
+schema_version: 2
 seed: true
 work_area: People and problem
 job_types:

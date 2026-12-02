@@ -1,7 +1,7 @@
 ---
 name: Linguistic Expert
 type: role
-schema_version: 1
+schema_version: 2
 description: Decides script and dialect, with feedback from the community — the single most important
   community role. A formally trained linguist or trained scholar of the language; signs off the linguistic
   content of the standards, accepts the language survey report, and is consulted on language questions

@@ -1,10 +1,11 @@
 ---
 name: 'Maharashtra: ten tribal languages (MahaPMU)'
 type: journey
-schema_version: 1
+schema_version: 2
 aliases:
 - MahaPMU Language AI
 - Maharashtra's next ten languages
+summary: "Bringing the state's farm advisory service to farmers by voice in ten tribal languages, across eight Maharashtra districts"
 use_case: reach-people-in-a-low-resource-language-through-voice-ai
 organisations:
 - slug: maharashtra-agriculture-department
@@ -18,10 +19,12 @@ organisations:
 - slug: pxd
   roles:
   - initiative
+  - programme management unit
   note: ecosystem orchestrator; runs the PMU
 - slug: ekstep-foundation
   roles:
   - initiative
+  - programme management unit
   note: ecosystem orchestrator
 - slug: ai4bharat
   roles:
@@ -181,8 +184,8 @@ Dates, budgets, users and consent are not documented.
 
 - [Agriculture Department, Government of Maharashtra](../organisations/maharashtra-agriculture-department.md) — adopter
 - [District Administration, Nandurbar](../organisations/district-administration-nandurbar.md) — adopter
-- [PxD (Precision Development)](../organisations/pxd.md) — initiative
-- [EkStep Foundation](../organisations/ekstep-foundation.md) — initiative
+- [PxD (Precision Development)](../organisations/pxd.md) — initiative, programme management unit
+- [EkStep Foundation](../organisations/ekstep-foundation.md) — initiative, programme management unit
 - [AI4Bharat](../organisations/ai4bharat.md) — technology partner
 - [Bhashini](../organisations/bhashini.md) — technology partner
 

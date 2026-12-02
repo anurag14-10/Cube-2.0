@@ -1,7 +1,7 @@
 ---
 name: Track progress and quality separately
 type: package_job
-schema_version: 1
+schema_version: 2
 package: low-resource-language-ai-india
 job: measure-results
 comes_after:

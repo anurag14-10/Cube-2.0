@@ -1,7 +1,7 @@
 ---
 name: Embed quality checks throughout, against one central rubric
 type: learning
-schema_version: 1
+schema_version: 2
 job: set-up-the-review-chain
 statement: Run multi-stage review (maker, checker, super-checker) while data is collected, against standardised
   language-specific rubrics set centrally, with an independent layer apart from the vendor. Checks only

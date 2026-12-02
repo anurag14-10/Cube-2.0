@@ -1,7 +1,7 @@
 ---
 name: Anchor the work in an institution on the adopter side
 type: learning
-schema_version: 1
+schema_version: 2
 job: secure-a-lasting-owner
 statement: An institutional anchor on the adopter side, committed for two to three years, with the mandate
   written into a departmental order and posts named rather than people, is what lets the work reach society

@@ -1,7 +1,7 @@
 ---
 name: Scope collection and contract the data collection agency
 type: package_job
-schema_version: 1
+schema_version: 2
 package: low-resource-language-ai-india
 job: work-with-the-right-technology-partners
 comes_after:

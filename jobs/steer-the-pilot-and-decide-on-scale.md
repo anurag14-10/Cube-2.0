@@ -1,7 +1,7 @@
 ---
 name: Steer the pilot and decide on scale
 type: job
-schema_version: 1
+schema_version: 2
 aliases:
 - Steer the pilot, decide on scale
 seed: true

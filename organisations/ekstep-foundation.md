@@ -1,7 +1,7 @@
 ---
 name: EkStep Foundation
 type: organisation
-schema_version: 1
+schema_version: 2
 aliases:
 - EkStep
 country: India
@@ -60,7 +60,7 @@ What its own material says about it (initiative claims, as of Dec 2026):
 
 **Journeys**
 
-- [Maharashtra: ten tribal languages (MahaPMU)](../journeys/maharashtra-tribal-languages-mahapmu.md) — initiative
+- [Maharashtra: ten tribal languages (MahaPMU)](../journeys/maharashtra-tribal-languages-mahapmu.md) — initiative, programme management unit
 - [Nandurbar: Dehwali Bhili (Project Astitva)](../journeys/nandurbar-dehwali-bhili.md) — initiative
 
 **Packages (owner)**

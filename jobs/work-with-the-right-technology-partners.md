@@ -1,7 +1,7 @@
 ---
 name: Work with the right technology partners
 type: job
-schema_version: 1
+schema_version: 2
 aliases:
 - Work with technology partners
 seed: true

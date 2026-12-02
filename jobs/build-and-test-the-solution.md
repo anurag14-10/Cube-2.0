@@ -1,7 +1,7 @@
 ---
 name: Build and test the solution
 type: job
-schema_version: 1
+schema_version: 2
 aliases:
 - Build and test
 seed: true

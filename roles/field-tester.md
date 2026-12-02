@@ -1,7 +1,7 @@
 ---
 name: Field Tester
 type: role
-schema_version: 1
+schema_version: 2
 description: Tests the integrated service with simple, everyday questions; briefed on the testing protocol
   only, without needing to understand the model.
 level: local

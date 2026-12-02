@@ -1,7 +1,7 @@
 ---
 name: Mitali Sethi
 type: person
-schema_version: 1
+schema_version: 2
 aliases:
 - Dr Mittali Sethi
 - Mittali Sethi

@@ -1,7 +1,7 @@
 ---
 name: Commit a deployment application before any data is collected
 type: package_job
-schema_version: 1
+schema_version: 2
 package: low-resource-language-ai-india
 job: choose-and-define-the-use-cases
 comes_before:

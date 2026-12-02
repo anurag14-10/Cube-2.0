@@ -1,7 +1,7 @@
 ---
 name: Show contributors the product of their work early
 type: learning
-schema_version: 1
+schema_version: 2
 job: win-community-support
 statement: Contributors disengage after launch. The strongest counter is to let them hear a real result
   in their own language early — a keyword-spotting model on 20–30 priority terms within the first months

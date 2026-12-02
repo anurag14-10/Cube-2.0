@@ -1,7 +1,7 @@
 ---
 name: Secure funding
 type: job
-schema_version: 1
+schema_version: 2
 seed: true
 work_area: Ecosystem
 job_types:

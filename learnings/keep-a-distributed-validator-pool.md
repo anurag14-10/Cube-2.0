@@ -1,7 +1,7 @@
 ---
 name: Keep a distributed pool of trained validators
 type: learning
-schema_version: 1
+schema_version: 2
 job: build-the-team-and-capability
 statement: Linguists and bilingual validators are scarce, and losing one can stall the work. Keep at least
   five to ten trained validators, with documentation good enough for any of them to pick up where another

@@ -1,7 +1,7 @@
 ---
 name: Agriculture assistant officer
 type: role
-schema_version: 1
+schema_version: 2
 description: A taluka-level agriculture officer; in Nandurbar, acted as the district's validator.
 sources:
 - source: cube_design_docs

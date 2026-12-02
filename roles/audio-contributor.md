@@ -1,7 +1,7 @@
 ---
 name: Audio Contributor
 type: role
-schema_version: 1
+schema_version: 2
 aliases:
 - Contributor
 - Community contributor

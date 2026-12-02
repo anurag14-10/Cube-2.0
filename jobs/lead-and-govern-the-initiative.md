@@ -1,7 +1,7 @@
 ---
 name: Lead and govern the initiative
 type: job
-schema_version: 1
+schema_version: 2
 aliases:
 - Lead and govern
 seed: true

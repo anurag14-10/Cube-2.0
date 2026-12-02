@@ -1,7 +1,7 @@
 ---
 name: Re-anchored collection on the MahaVISTAAR telephony use case
 type: job_record
-schema_version: 1
+schema_version: 2
 job: choose-and-define-the-use-cases
 journey: nandurbar-dehwali-bhili
 status: done

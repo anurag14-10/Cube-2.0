@@ -1,7 +1,7 @@
 ---
 name: Adopter
 type: persona
-schema_version: 1
+schema_version: 2
 aliases:
 - The Adopter, who answers for it
 summary: 'A government department adopting an AI solution. Two people carry it: a secretary-level anchor
@@ -25,6 +25,26 @@ cube_actions:
 - action: Connect
   use: Receives it
 likely_surface: '[ASSUMPTION] Casual: short briefs and review summaries on the web or WhatsApp'
+answer_register: plain
+avoid_terms:
+- Stage Explore
+- Stage Define
+- Stage Pilot
+- Stage Scale
+- Status active
+- Status paused
+- Status completed
+- Status stopped
+- Journey
+- Use case
+- Job
+- Job record
+- Package
+- Work area
+- Job type
+- Gate
+- RACI
+- Documentation maturity
 must_solve: Losing what was agreed when people transfer; not knowing what to ask
 must_enable: Confident decisions and sign-offs, in plain words
 must_work_within: Government process, orders and transfers; little time

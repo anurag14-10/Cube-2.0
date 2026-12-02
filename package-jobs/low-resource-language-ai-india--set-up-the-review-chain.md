@@ -1,7 +1,7 @@
 ---
 name: Run two independent layers of review
 type: package_job
-schema_version: 1
+schema_version: 2
 package: low-resource-language-ai-india
 job: set-up-the-review-chain
 comes_after:

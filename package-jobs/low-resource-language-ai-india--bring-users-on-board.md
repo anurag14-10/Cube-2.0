@@ -1,7 +1,7 @@
 ---
 name: Drive awareness so the community uses the service
 type: package_job
-schema_version: 1
+schema_version: 2
 package: low-resource-language-ai-india
 job: bring-users-on-board
 comes_after:

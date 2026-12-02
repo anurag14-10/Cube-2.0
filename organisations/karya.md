@@ -1,7 +1,7 @@
 ---
 name: Karya
 type: organisation
-schema_version: 1
+schema_version: 2
 website: karya.in
 country: India
 sources:

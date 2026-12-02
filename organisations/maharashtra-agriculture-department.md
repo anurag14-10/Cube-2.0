@@ -1,7 +1,7 @@
 ---
 name: Agriculture Department, Government of Maharashtra
 type: organisation
-schema_version: 1
+schema_version: 2
 aliases:
 - Maharashtra State Agriculture Department
 - State Agriculture Dept

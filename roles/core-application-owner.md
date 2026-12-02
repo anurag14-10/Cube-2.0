@@ -1,7 +1,7 @@
 ---
 name: Core Application Owner
 type: role
-schema_version: 1
+schema_version: 2
 aliases:
 - Deployment owner
 description: 'Owns the live service the model is deployed into (for example the State Agriculture Department''s

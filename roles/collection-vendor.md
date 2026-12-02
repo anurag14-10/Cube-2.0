@@ -1,7 +1,7 @@
 ---
 name: Collection vendor
 type: role
-schema_version: 1
+schema_version: 2
 description: 'The data collection agency contracted to collect speech and text: platform and apps, field
   task management, transcription, first-pass validation and dashboards. Out of scope: final validation
   sign-off and model building. Examples named: Karya, JoshTalks, Desicrew.'

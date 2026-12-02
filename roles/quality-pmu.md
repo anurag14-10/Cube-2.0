@@ -1,7 +1,7 @@
 ---
 name: Quality PMU
 type: role
-schema_version: 1
+schema_version: 2
 aliases:
 - PMU quality arm
 description: 'The PMU''s quality arm, kept independent of its management arm (procurement, vendor management,
@@ -39,5 +39,9 @@ From the Low-Resource Language AI material. A role, not a person: work is record
 - [Sustain: keep the loop, the order and the commons](../package-jobs/low-resource-language-ai-india--keep-it-running-and-improving.md) — responsible
 - [Track progress and quality separately](../package-jobs/low-resource-language-ai-india--measure-results.md) — responsible
 - [Run two independent layers of review](../package-jobs/low-resource-language-ai-india--set-up-the-review-chain.md) — consulted
+
+**Personas**
+
+- [PMU](../personas/pmu.md)
 
 <!-- END GENERATED LINKS -->

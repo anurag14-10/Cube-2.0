@@ -1,7 +1,7 @@
 ---
 name: Nodal Officer
 type: role
-schema_version: 1
+schema_version: 2
 aliases:
 - DSAO
 description: Runs the district project day to day and is accountable for it; named by post so the role

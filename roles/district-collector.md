@@ -1,7 +1,7 @@
 ---
 name: District Collector
 type: role
-schema_version: 1
+schema_version: 2
 aliases:
 - Collector
 description: 'Champion of a district language project: confirms the target language in writing, names

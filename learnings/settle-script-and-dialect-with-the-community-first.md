@@ -1,7 +1,7 @@
 ---
 name: Reach community consensus before standardising the language
 type: learning
-schema_version: 1
+schema_version: 2
 job: decide-script-and-dialect
 statement: For a language with no established authority, community buy-in is the standard. Script, spelling
   and dialect are decided during the project, by a Linguistic Expert after community meetings; decisions

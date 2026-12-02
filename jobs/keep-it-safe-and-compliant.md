@@ -1,7 +1,7 @@
 ---
 name: Keep it safe and compliant
 type: job
-schema_version: 1
+schema_version: 2
 seed: true
 work_area: Solution
 job_types:

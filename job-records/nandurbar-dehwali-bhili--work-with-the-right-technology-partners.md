@@ -1,7 +1,7 @@
 ---
 name: Brought in ecosystem expertise instead of working alone
 type: job_record
-schema_version: 1
+schema_version: 2
 job: work-with-the-right-technology-partners
 journey: nandurbar-dehwali-bhili
 status: done

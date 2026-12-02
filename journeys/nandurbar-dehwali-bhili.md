@@ -1,10 +1,11 @@
 ---
 name: 'Nandurbar: Dehwali Bhili (Project Astitva)'
 type: journey
-schema_version: 1
+schema_version: 2
 aliases:
 - Project Astitva
 - Bhili in Nandurbar
+summary: "A voice advisory service that answers farmers' questions in Dehwali Bhili"
 use_case: reach-people-in-a-low-resource-language-through-voice-ai
 organisations:
 - slug: district-administration-nandurbar

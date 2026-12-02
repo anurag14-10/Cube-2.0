@@ -1,7 +1,7 @@
 ---
 name: A hard summit date ended the drift
 type: job_record
-schema_version: 1
+schema_version: 2
 job: lead-and-govern-the-initiative
 journey: nandurbar-dehwali-bhili
 status: not documented

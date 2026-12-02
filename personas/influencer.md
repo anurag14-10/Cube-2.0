@@ -1,7 +1,7 @@
 ---
 name: Influencer
 type: persona
-schema_version: 1
+schema_version: 2
 aliases:
 - The Influencer, who opens the door
 - NGO adopter
@@ -24,6 +24,26 @@ cube_actions:
   use: '[ASSUMPTION] Needs it: to precedents and to orchestrators'
 likely_surface: '[ASSUMPTION] Casual: plain-language, shareable briefs, possibly by voice and in the regional
   language'
+answer_register: plain
+avoid_terms:
+- Stage Explore
+- Stage Define
+- Stage Pilot
+- Stage Scale
+- Status active
+- Status paused
+- Status completed
+- Status stopped
+- Journey
+- Use case
+- Job
+- Job record
+- Package
+- Work area
+- Job type
+- Gate
+- RACI
+- Documentation maturity
 must_solve: Not being able to explain a use case to government in plain terms
 must_enable: 'Making the case: who did this, where, what it took, what the government would need to do'
 must_work_within: Low technical literacy; no orchestration capacity

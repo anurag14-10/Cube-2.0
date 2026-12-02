@@ -1,7 +1,7 @@
 ---
 name: Low-Resource Language AI Adoption Package — India Version
 type: package
-schema_version: 1
+schema_version: 2
 aliases:
 - Low-Resource Language AI Adoption Package
 - Voice AI Adoption Package
