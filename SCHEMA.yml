@@ -23,8 +23,12 @@
 #     {slug, roles: [..], note} mappings.
 #   - "not documented" is the unknown sentinel: nobody has looked, or the
 #     source is silent. Distinct from blank (not yet considered).
+#   - How Cube ANSWERS from these records (depth, per-persona register,
+#     citation) is in CONVENTIONS.md, "Answering from the brain". The fields it
+#     reads are journey.summary and persona.answer_register / avoid_terms /
+#     typical_roles (all added in v2).
 
-schema_version: 1
+schema_version: 2
 
 unknown_sentinel: "not documented"
 
@@ -134,6 +138,7 @@ entities:
       type:                { type: str, required: true }
       schema_version:      { type: int, required: true }
       aliases:             { type: list }
+      summary:             { type: str }                     # v2: one plain sentence on what was implemented; no framework terms, no IDs; blank rather than restating name
       use_case:            { type: str, required: true, ref: use-cases }
       organisations:       { type: list, edge: organisations }  # [{slug, roles: [..], note}] — master 12
       stage:               { type: str, vocab: "1" }
@@ -365,6 +370,8 @@ entities:
       for them. A design hypothesis with a stated confidence, drawn from
       descriptions and programme material rather than interviews; never cite
       it as research findings about real people. Persona is separate from role.
+      Its answer register and avoid terms set how Cube words an answer for
+      this persona, never what the answer says or how deep it goes.
     orphan_exempt: true
     fields:
       name:                { type: str, required: true }
@@ -373,9 +380,11 @@ entities:
       aliases:             { type: list }
       summary:             { type: str }
       confidence:          { type: str, vocab: "20" }
-      typical_roles:       { type: list, list_ref: roles }
+      typical_roles:       { type: list, list_ref: roles }   # expected from v2: roles that usually indicate this persona
       cube_actions:        { type: list }                    # [{action, use}] — master 17
       likely_surface:      { type: str }
+      answer_register:     { type: str, vocab: "26" }        # v2: plain | working | expert
+      avoid_terms:         { type: list }                    # v2: framework terms not to use in the plain register
       must_solve:          { type: str }
       must_enable:         { type: str }
       must_work_within:    { type: str }
@@ -423,6 +432,7 @@ vocabularies:
     - "government stakeholder"
     - "implementation partner"
     - "initiative"
+    - "programme management unit"
     - "technology partner"
   "13":
     - "NGO"
@@ -506,6 +516,10 @@ vocabularies:
     - ">="
     - "in"
     - "not in"
+  "26":
+    - "expert"
+    - "plain"
+    - "working"
   "3":
     - "Decide"
     - "Deliver"
@@ -568,6 +582,17 @@ rules:
     when: { field: gates_passed, present: true }
     require: follows_package
     message: "gates are a package's checkpoints; a journey that follows no package has none to pass"
+
+  # -- Personas (v2) -------------------------------------------------------
+  - id: persona-without-answer-register
+    applies_to: [personas]
+    require: answer_register
+    message: "a persona needs an answer register, or Cube cannot word answers for it"
+
+  - id: persona-without-typical-roles
+    applies_to: [personas]
+    require: typical_roles
+    message: "no typical roles: Cube cannot infer this persona from who is asking"
 
   # -- Jobs ----------------------------------------------------------------
   - id: approved-job-without-result

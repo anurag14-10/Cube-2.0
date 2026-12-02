@@ -139,9 +139,13 @@ journey stopped at Pilot can be well-evidenced, which makes it valuable.
 ## 12. Organisation role in a journey
 
 The role sits on the journey's edge, never on the organisation.
+`programme management unit` added in schema v2 so the body running a PMU can be
+recorded on the journey edge; an organisation can hold it alongside
+`initiative`.
 
 - adopter
 - initiative
+- programme management unit
 - technology partner
 - implementation partner
 - funder
@@ -309,3 +313,15 @@ chosen from drop-downs.
 - >=
 - in
 - not in
+
+---
+
+## 26. Answer register
+
+How Cube words an answer for a persona (`persona.answer_register`). Added in
+schema v2; CONVENTIONS.md, "Answering from the brain", says what each reads
+like. It changes the wording, never the facts or the depth.
+
+- plain
+- working
+- expert
