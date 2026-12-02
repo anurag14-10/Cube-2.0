@@ -36,6 +36,10 @@ sources:
   method: document
   date: '2026-12-02'
   ref: Meeting Notes – Dec 2
+- source: cube_design_docs
+  method: document
+  date: '2026-12-02'
+  ref: 'Low-Resource Language AI: potential use cases for Cube to enable'
 logged_on: '2026-12-02'
 last_updated: '2026-12-02'
 ---
@@ -87,6 +91,13 @@ release is designed for (Dec 2).
 ## Pulls against
 - **Tracking vs learning.** The PMU must track and report, but Cube is not a
   project tracker. [OPEN: what does the PMU keep in Cube, and what in its own tools?]
+
+## Jobs Cube could take on (Language AI note)
+The note's PMU list, in its own order: get onboarded by the initiative team;
+clarity on jobs to be done during execution; onboard and support data
+collection vendors; draft the data collection scope document; draft the RFP;
+draft the execution plan; draft weekly agendas and progress updates; a quality
+metrics report (marked with a question mark in the note).
 
 ## Interview next
 Two PMU members (PxD): how long the last scope document or RFP took; what they

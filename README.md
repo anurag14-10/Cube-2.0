@@ -35,9 +35,17 @@ notes and the 6Cs persona doc:
 - eight roles;
 - the **four primary-user personas**: Adopter, PMU, Orchestrator, Influencer.
 
-Use cases, journeys, job records, learnings, packages, package jobs,
-organisations and people are
-deliberately **empty**: they are filled as the team feeds the brain.
+Then fed (2 Dec 2026) from the Low-Resource Language AI material — the
+adoption package (V5 and the August rebuild), the district checklist, the
+district workshop deck, EkStep's know-how and review decks, the costing
+worksheet and the data-safety protocols:
+
+- one use case, **reach people in a low-resource language through voice AI**;
+- two journeys, **Nandurbar Dehwali Bhili** (with six job records) and
+  **Maharashtra's ten tribal languages**;
+- the **adoption package** with its three gates and 17 package jobs;
+- seven emerging learnings, eight organisations, five people and twelve more
+  roles.
 
 ## Checking it
 

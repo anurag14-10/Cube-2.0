@@ -4,7 +4,9 @@ type: role
 schema_version: 1
 aliases:
 - DSAO
-description: Runs the district project day to day and is accountable for it; reviews the team weekly.
+description: Runs the district project day to day and is accountable for it; named by post so the role
+  survives a transfer. Runs the weekly review with the team and community, tracks the progress and quality
+  dashboard, escalates to the Collector, and chases script disputes and standards sign-off.
 level: district
 sources:
 - source: cube_design_docs
@@ -15,13 +17,26 @@ sources:
   method: document
   date: '2026-12-02'
   ref: 'Cube 2.0: the primary users (6Cs personas), 2 Dec 2026'
+- source: initiative_material
+  method: document
+  date: '2026-12-02'
+  ref: 'Tribal Language Data Collection Checklist (Checklist of DC Meeting – MahaPMU: Master Checklist,
+    DC Checklist, task sheets, agenda)'
+- source: initiative_material
+  method: document
+  date: '2026-12-02'
+  ref: 'Language AI in your district: who does what, and by when (Raigad district workshop deck)'
+- source: initiative_material
+  method: document
+  date: '2026-12-02'
+  ref: 'Voice AI: Low-Resource Language AI Adoption Package — India Version, V5 (28 Oct 2026)'
 logged_on: '2026-12-02'
 last_updated: '2026-12-02'
 ---
 
 # Nodal Officer
 
-Runs the district project day to day and is accountable for it; reviews the team weekly.
+Runs the district project day to day and is accountable for it; named by post so the role survives a transfer. Runs the weekly review with the team and community, tracks the progress and quality dashboard, escalates to the Collector, and chases script disputes and standards sign-off.
 
 ---
 
@@ -33,6 +48,20 @@ Runs the district project day to day and is accountable for it; reviews the team
 **Jobs**
 
 - [Set up the review chain](../jobs/set-up-the-review-chain.md) — accountable
+
+**Package jobs**
+
+- [Drive awareness so the community uses the service](../package-jobs/low-resource-language-ai-india--bring-users-on-board.md) — consulted
+- [Identify the community roles](../package-jobs/low-resource-language-ai-india--build-the-team-and-capability.md) — responsible
+- [Commit a deployment application before any data is collected](../package-jobs/low-resource-language-ai-india--choose-and-define-the-use-cases.md) — responsible
+- [Record the script and dialect decision](../package-jobs/low-resource-language-ai-india--decide-script-and-dialect.md) — responsible
+- [Collect: pilot first, then full collection in tranches](../package-jobs/low-resource-language-ai-india--get-the-data-right.md) — accountable
+- [Take informed consent and protect contributors' data](../package-jobs/low-resource-language-ai-india--keep-it-safe-and-compliant.md) — accountable
+- [Name the Nodal Officer and issue the departmental order](../package-jobs/low-resource-language-ai-india--lead-and-govern-the-initiative.md) — responsible
+- [Track progress and quality separately](../package-jobs/low-resource-language-ai-india--measure-results.md) — responsible
+- [Profile the language and its speakers](../package-jobs/low-resource-language-ai-india--understand-the-people-served.md) — accountable
+- [Convene the community in person, three to four times](../package-jobs/low-resource-language-ai-india--win-community-support.md) — responsible
+- [Scope collection and contract the data collection agency](../package-jobs/low-resource-language-ai-india--work-with-the-right-technology-partners.md) — responsible
 
 **Personas**
 
