@@ -319,8 +319,9 @@ chosen from drop-downs.
 ## 26. Answer register
 
 How Cube words an answer for a persona (`persona.answer_register`). Added in
-schema v2; CONVENTIONS.md, "Answering from the brain", says what each reads
-like. It changes the wording, never the facts or the depth.
+schema v2; CONVENTIONS.md, "Answering from the brain", § 2, says what each
+reads like. With the persona's `lead_with`, `answer_shape` and `offer_next` it
+frames the answer; it never changes the facts, the consent rules or the depth.
 
 - plain
 - working

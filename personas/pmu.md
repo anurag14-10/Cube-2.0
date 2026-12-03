@@ -24,7 +24,33 @@ cube_actions:
 - action: Connect
   use: Some; much comes through the orchestrator's ecosystem
 likely_surface: '[ASSUMPTION] Power: in their own tools, such as Claude'
+identification_cues:
+- Asks for the next step during execution, or what a step involves
+- 'Mentions working documents: scope document, RFP, work order, execution plan, weekly agenda, progress or
+  quality report'
+- Mentions vendors, data collection, validators, the technical partner or the hosting platform
+- Works across several districts and asks what changes for a new one
+- Uses framework terms (job, package, gate, stage) comfortably
+onboarding_option: I run the day-to-day work with partners across districts, in a programme team or PMU
 answer_register: working
+lead_with:
+- Stage and status
+- The package it follows, if any
+- The partners and their roles
+wants_to_see:
+- want: The next step and what it needs
+  drawn_from: 'package jobs: `comes_after` / `comes_before`, `time_box`, `done_when`'
+- want: Documents and assets they can reuse, by name
+  drawn_from: package and package job `assets`; job record `assets_created`
+- want: Who does what in that step, by role
+  drawn_from: package job `raci`
+- want: Whether another district has a record of the same step
+  drawn_from: job records for the same job
+answer_shape: 'Working notes: bullets, framework terms allowed, names files and assets, cites entries'
+offer_next:
+- The package job for this step
+- How another district did the same job
+- A draft of the document they need (scope, RFP, execution plan, weekly update)
 must_solve: Rebuilding scope, RFP, plans and reports per district; unclear next steps mid-execution
 must_enable: Doing jobs faster, from packages and assets
 must_work_within: No authority of its own; many districts in parallel
@@ -43,8 +69,17 @@ sources:
   method: document
   date: '2026-12-02'
   ref: 'Low-Resource Language AI: potential use cases for Cube to enable'
+- source: conversation
+  method: stated
+  date: '2026-12-03'
+  ref: 'Decision, 3 Dec 2026: Cube identifies the persona in each conversation and answers persona-wise'
+- source: cube_design_docs
+  method: derived
+  date: '2026-12-03'
+  ref: Identification cues, onboarding option, lead, answer shape and offers derived from this persona's 6Cs
+    and must_ fields
 logged_on: '2026-12-02'
-last_updated: '2026-12-02'
+last_updated: '2026-12-03'
 ---
 
 # PMU — who does the work
@@ -103,6 +138,10 @@ draft the execution plan; draft weekly agendas and progress updates; a quality
 metrics report (marked with a question mark in the note).
 
 ## Interview next
+Also check the identification cues, the lead and what they want to see in the
+frontmatter: they are read from the 6Cs above and are as hypothetical as they
+are.
+
 Two PMU members (PxD): how long the last scope document or RFP took; what they
 had to explain again to a new district; where their tracker lives.
 

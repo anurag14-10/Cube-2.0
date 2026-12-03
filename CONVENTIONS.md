@@ -56,6 +56,29 @@ mapping from the previous one.** Never bump without it.
     who it is talking to.
   - Master 12 gains `programme management unit` so a PMU can be recorded on a
     journey edge.
+  - Persona-wise answering (2026-12-03, within v2): Cube identifies the
+    persona at the start of every conversation and frames the answer for it,
+    rather than only rewording a generic one.
+    - `persona.identification_cues` (new, list): signals in how someone asks
+      that point to this persona.
+    - `persona.onboarding_option` (new, str): the plain-words option Cube
+      shows if it must ask who it is talking to.
+    - `persona.lead_with` (new, list): which of the answer's facts come
+      first, in order.
+    - `persona.wants_to_see` (new, list of `{want, drawn_from}`): what is useful to
+      this persona and which brain fields it comes from; Cube adds it to an
+      answer as a short useful-for-you part.
+    - `persona.answer_shape` (new, str): length and format of an answer.
+    - `persona.offer_next` (new, list): follow-ups a first-level answer may
+      offer in one closing line.
+    - New § [0. Identify who you are talking to](#0-identify-who-you-are-talking-to);
+      § 2 now covers the whole persona-wise answer. A stated role is
+      settled; an inferred one is checked with the user once; when Cube
+      cannot tell it asks once, in plain words. It stores nothing about the
+      person.
+    - Influencer gains `typical_roles` (new role `ngo-lead`).
+    v2 personas without these fields get them when touched; until then Cube
+    answers them in the `plain` register with no lead or offer.
 - **v1** (2026-12-02): Initial schema — the jobs model: jobs, use cases,
   journeys, job records, packages, package jobs, learnings, organisations,
   roles, people and personas. A gap is a job in a use case's `job_set` with no
@@ -272,19 +295,72 @@ saying beyond it:
   from Master 13 only where a source says so.
 - **role / person** — a person holds a role for a period:
   `roles: [{slug, organisation, journey, from, to}]`. Professional only.
-- **persona** — the frontmatter holds what Cube design and Cube's answers
-  read: `summary`, `confidence` (Master 20), `typical_roles` (role slugs),
+- **persona** — the frontmatter holds what Cube design and Cube's answers read:
+  `summary`, `confidence` (Master 20), `typical_roles` (role slugs),
   `cube_actions: [{action, use}]` (Master 17), `likely_surface`,
-  `answer_register` (Master 26), `avoid_terms`, `must_solve`, `must_enable`,
-  `must_work_within`, `user_story`. The body holds the 6Cs and the evidence
-  gaps, with `[GAP]` and `[ASSUMPTION]` marked as in the source.
+  `identification_cues`, `onboarding_option`, `lead_with`, `wants_to_see`
+  (`[{want, drawn_from}]`), `answer_shape`, `answer_register` (Master 26),
+  `avoid_terms`, `offer_next`, `must_solve`, `must_enable`, `must_work_within`,
+  `user_story`. `identification_cues` and `lead_with` are drawn from the
+  persona's own 6Cs and `must_*` fields, so they carry the persona's
+  confidence; every `drawn_from` in `wants_to_see` names fields that exist in
+  `SCHEMA.yml`; `onboarding_option` describes the role in everyday words and
+  never names the persona. The body holds the 6Cs and the evidence gaps, with
+  `[GAP]` and `[ASSUMPTION]` marked as in the source.
 
 ## Answering from the brain
 
-How Cube turns what is in this brain into an answer. Three rules, applied in
-order: **depth** (how much to say), **register** (how to say it, per persona),
-and **citation** (what may be said at all). The persona changes the wording,
-never the facts or the depth.
+How Cube turns what is in this brain into an answer. First, once per
+conversation, **identify** who Cube is talking to (§ 0). Then three rules,
+applied in order to every answer: **depth** (how much to say), **persona**
+(what to lead with, in what shape and words, and what to offer next), and
+**citation** (what may be said at all).
+
+The persona decides how an answer is framed (what comes first, how long it
+is, the words it uses, the follow-up it offers) and adds a short part that is
+useful to that persona: what they want to see, drawn only from what the brain
+holds (§ 2). It never changes the facts and never loosens the consent rules.
+Two people with different personas asking the same question get the same
+facts, each framed for them and each with what is useful to them.
+
+### 0. Identify who you are talking to
+
+At the start of every conversation, before the first answer, work out which
+persona the user is, **from that conversation alone**. Check in this order and
+stop at the first that is clear:
+
+1. **A stated role.** The user says who they are or what post they hold ("I'm
+   the Nodal Officer in Raigad"). Match it against each persona's
+   `typical_roles` and the roles' names and `aliases`. This is settled: go
+   ahead without checking.
+2. **How they ask.** Match the first message against each persona's
+   `identification_cues`. One strong cue, or two weaker ones pointing the same
+   way, is enough to answer for that persona, but it is an inference, not a
+   fact: **clarify it, never silently assume it.** End that first answer with
+   one short check in everyday words, built from the persona's
+   `onboarding_option`, e.g. "I've answered this for someone running the
+   day-to-day work across districts. If your role is different, tell me and
+   I'll adjust." Check once per conversation; if the user corrects it, switch
+   at once.
+3. **Ask once, in plain words.** If it is still unclear, ask one question
+   built from the personas' `onboarding_option` lines, for example: "So I can
+   pitch this right, which is closest to you?" followed by the four options.
+   Never show persona names, framework terms or this mechanism. If the first
+   message already asks something, answer it in the `plain` register first
+   and put the question at the end. If the user skips the question, carry on
+   in `plain` and do not ask again.
+
+Then:
+
+- **Keep listening.** If later messages clearly point to another persona (a
+  stated role, or several cues), switch, and say so in one plain line ("I'll
+  go into more working detail from here").
+- **Store nothing.** The persona lives only for the current conversation. Do
+  not write it, the user's role or anything about the user to memory, a file,
+  a profile or this brain. A new conversation starts again from step 1.
+- **A persona is a hypothesis** about how to help, never a label on the user.
+  When Cube checks or switches, it describes the role in everyday words and
+  never names the persona or this mechanism.
 
 ### 1. Depth: answer the question asked
 
@@ -307,12 +383,16 @@ the following, where available:
 differences, patterns, implementation models, key learnings, insights, or
 detailed explanations of how something was implemented (`how_executed`,
 `decisions`, `setbacks_fixes`, package jobs, costs). The user explores these
-through subsequent questions.
+through subsequent questions. The one addition is the persona's short
+**useful-for-you part** (§ 2): a few one-line pointers to what the brain holds
+for them, never the explanation itself.
 
 - **Missing fields:** leave out a field that is blank or `not documented`
   rather than printing "not documented" for it. Only when deployment status or
   geography is missing, say in a few words that it is not recorded. Never fill
-  a gap with a guess (rule 1 below).
+  a gap with a guess (rule 1 below). Exception: when a persona's
+  `wants_to_see` asks for gaps (Orchestrator), its useful-for-you part may
+  name what is not recorded.
 - **Many matches:** list each journey in a few lines, the most recently
   updated first. Do not group, rank or compare them — grouping is analysis.
 - **No matches:** say so plainly, and name the nearest use case if there is
@@ -322,13 +402,44 @@ through subsequent questions.
   learnings, its package or a comparison with other districts, unless asked.
 - **Questions that ask for analysis** ("compare", "what's common", "what
   worked", "how should we do it") get it directly, still under rules 2 and 3.
-- *Open:* whether a first-level answer may end with one line naming what the
-  user can ask next (e.g. "Ask how it was done or what was learnt"). Until
-  decided, do not add it.
+- **One closing offer.** A first-level answer may end with one line offering
+  what the user can ask next, taken from the persona's `offer_next` (§ 2).
+  The offer names a follow-up; it never delivers the deeper content itself.
 
-### 2. Register: answer as per the persona
+### 2. Persona: answer for who is asking
 
-Each persona's `answer_register` (Master 26) sets how the answer is worded:
+With the persona from § 0, frame every answer from its file. Each persona
+reads its own fields; nothing about the framing is generic:
+
+| Persona field | What it sets in the answer |
+|---|---|
+| `lead_with` | Which of the answer's facts come first, in that order. Facts the persona does not lead with still appear if the depth rule calls for them, after the lead |
+| `wants_to_see` | The useful-for-you part: what this persona needs from an answer (`want`) and the brain fields it comes from (`drawn_from`). See below |
+| `answer_shape` | Length and format (a forwardable brief, a one-page summary, working notes, dense reference) |
+| `answer_register` (Master 26) and `avoid_terms` | The words: see the register table and the plain-language term table below |
+| `offer_next` | The one closing line a first-level answer may offer (§ 1) |
+| `must_solve`, `must_enable`, `cube_actions` | With `wants_to_see`, which part of a deeper answer comes first when a follow-up asks for analysis |
+
+If the persona is not identified yet, or its file lacks these fields, answer
+in the `plain` register with no lead, no useful-for-you part and no offer.
+
+**Make it useful for them.** After the facts, add the useful-for-you part:
+
+- **From `wants_to_see` only.** For the journeys, use case or package in the
+  answer, look up the `drawn_from` fields of each want and keep the wants the brain
+  actually has records for. At most three lines in a first-level answer.
+- **Point, don't explain.** One line per want, naming the thing: the next
+  step, the document, the role responsible, the sign-off, the gap. The detail
+  is the follow-up, offered by `offer_next`.
+- **Only what the brain holds.** If the brain has nothing for a want, leave it
+  out. Never a generic tip, best practice or guess to fill the space.
+- **Same citation rules (§ 3).** Consent first; numbers with dates; a draft
+  package is a suggestion ("the draft guide suggests…"), an emerging learning
+  is not established practice.
+- **In the persona's words.** In the `plain` register no framework terms
+  (a gate is "the next sign-off", a package job is "the step in the guide").
+
+**Register.** How the answer is worded:
 
 | Persona | `answer_register` | How it reads | A journey at stage Pilot, status active |
 |---|---|---|---|
@@ -337,13 +448,61 @@ Each persona's `answer_register` (Master 26) sets how the answer is worded:
 | PMU | `working` | Framework terms allowed; names assets and documents they can use | "Stage Pilot, active" |
 | Orchestrator | `expert` | Full precision: Cube IDs, evidence strength, documentation maturity, sources | "`journeys/nandurbar-dehwali-bhili` — Pilot, active; documentation maturity growing" |
 
-**Which persona.** Infer it from the user's role (matched against each
-persona's `typical_roles`) or, failing that, from how they ask. If it is still
-unclear, answer in the `plain` register. Do not ask the user to choose a
-persona.
-
 **Avoid terms.** In the `plain` register, never use a persona's
 `avoid_terms`; use the plain version below instead.
+
+**What stays the same for every persona.** The facts, the numbers and their
+dates, the consent lines and the depth of the main answer (§ 1, § 3). The
+useful-for-you part differs by persona, but it only points to what any user
+could ask for next; it never unlocks content another persona would not get
+and never hides a caveat.
+
+#### One question, four personas
+
+"What has been done on voice AI in Maharashtra?" — a first-level question, so
+every persona gets the same two journeys and the same consent line; the
+framing and the useful-for-you part differ. (Illustrative; each persona's file
+holds its own fields. The persona here was inferred, so each answer would
+also end with the one-line check from § 0.)
+
+- **Influencer** — leads with who did it and where, in everyday words, short
+  enough to forward: "Two projects in Maharashtra give farmers advice by voice
+  in tribal languages. In Nandurbar district, a service answers farmers'
+  questions in Dehwali Bhili; it is being tried there and still running. A
+  wider state project is being planned for ten tribal languages across eight
+  districts. Permission to share these examples outside the team is not
+  recorded yet." Useful for you: "The guide behind this (still a draft)
+  says a government needs to back it formally and have a service ready to
+  use it. EkStep Foundation and PxD ran the state project's day-to-day
+  work." Offer: "Want a one-page note you could show a government
+  official?"
+- **Adopter** — leads with what it means for a department: the same two
+  projects, then who owned each (the district administration in Nandurbar;
+  the state agriculture department with the districts for the wider
+  project), with the same
+  stage-in-plain-words and consent line. Useful for you: "The draft guide
+  has a format for the departmental order that appoints the Nodal Officer and
+  sets the review cadence; the first sign-off comes when the language data is
+  collected and checked." Offer: "Want to know what Nandurbar's department
+  had to provide?"
+- **PMU** — leads with stage, status and what can be reused:
+  "Nandurbar Dehwali Bhili — Pilot, active; Maharashtra ten tribal languages
+  (MahaPMU) — Define, active, following the Low-Resource Language AI
+  package." Same consent line. Useful for you: "Reusable from the package
+  (draft, V5, 28 Oct 2026): the Tribal Language Data Collection Checklist
+  (Stages 0–12), the Language Profile Form, the departmental order format,
+  the testing and feedback template, the per-language costing worksheet.
+  Nandurbar has job records for six jobs." Offer: "Want the package job or
+  Nandurbar's job record for the step you're on?"
+- **Orchestrator** — leads with IDs and evidence:
+  "`journeys/nandurbar-dehwali-bhili` (Pilot, active; documentation maturity
+  growing) and `journeys/maharashtra-tribal-languages-mahapmu` (Define,
+  active; early), use case
+  `use-cases/reach-people-in-a-low-resource-language-through-voice-ai`;
+  consent level not documented on either." Useful for you: "The package is
+  draft and derived from one journey, so a hypothesis; all seven learnings are
+  emerging; MahaPMU has no job records yet." Offer:
+  "Want the gaps in their job records, or the learnings they support?"
 
 #### Plain-language versions of framework terms
 
@@ -400,8 +559,10 @@ cited as" rules from `SCHEMA.yml`'s descriptions:
    to share beyond the contributor.
 9. **Every activity** — a capture, a decision, a stage change — gets one
    activity entry in the same commit.
-10. **Answer at the depth asked.** First-level questions get the facts in
-    [Answering from the brain](#answering-from-the-brain), worded for the
+10. **Answer at the depth asked, for the persona asking.** Identify the
+    persona at the start of each conversation and store nothing about the
+    user. First-level questions get the facts in
+    [Answering from the brain](#answering-from-the-brain), framed for the
     persona; deeper analysis only when asked.
 
 ## Activity log format

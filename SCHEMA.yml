@@ -23,10 +23,11 @@
 #     {slug, roles: [..], note} mappings.
 #   - "not documented" is the unknown sentinel: nobody has looked, or the
 #     source is silent. Distinct from blank (not yet considered).
-#   - How Cube ANSWERS from these records (depth, per-persona register,
-#     citation) is in CONVENTIONS.md, "Answering from the brain". The fields it
-#     reads are journey.summary and persona.answer_register / avoid_terms /
-#     typical_roles (all added in v2).
+#   - How Cube ANSWERS from these records (identify the persona, depth,
+#     persona-wise answer, citation) is in CONVENTIONS.md, "Answering from the
+#     brain". The fields it reads are journey.summary and persona.typical_roles
+#     / identification_cues / onboarding_option / lead_with / wants_to_see /
+#     answer_shape / answer_register / avoid_terms / offer_next (all v2).
 
 schema_version: 2
 
@@ -370,8 +371,13 @@ entities:
       for them. A design hypothesis with a stated confidence, drawn from
       descriptions and programme material rather than interviews; never cite
       it as research findings about real people. Persona is separate from role.
-      Its answer register and avoid terms set how Cube words an answer for
-      this persona, never what the answer says or how deep it goes.
+      Cube identifies the persona afresh in every conversation, from that
+      conversation alone (typical roles, identification cues, and at most one
+      plain question built from the onboarding options), and stores nothing
+      about the person. Its lead, answer shape, register, avoid terms and next
+      offers set how Cube frames and words an answer for this persona; its
+      wants_to_see adds a short part useful to them, drawn only from what the
+      brain holds. Never different facts, and never looser consent rules.
     orphan_exempt: true
     fields:
       name:                { type: str, required: true }
@@ -381,10 +387,16 @@ entities:
       summary:             { type: str }
       confidence:          { type: str, vocab: "20" }
       typical_roles:       { type: list, list_ref: roles }   # expected from v2: roles that usually indicate this persona
+      identification_cues: { type: list }                    # v2: signals in how someone asks that point to this persona
+      onboarding_option:   { type: str }                     # v2: plain-words option shown if Cube must ask who it is talking to
       cube_actions:        { type: list }                    # [{action, use}] — master 17
       likely_surface:      { type: str }
       answer_register:     { type: str, vocab: "26" }        # v2: plain | working | expert
       avoid_terms:         { type: list }                    # v2: framework terms not to use in the plain register
+      lead_with:           { type: list }                    # v2: which of the answer's facts come first, in order
+      wants_to_see:        { type: list }                    # v2: [{want, drawn_from}] what is useful to this persona, and the brain fields it comes from
+      answer_shape:        { type: str }                     # v2: length and format of an answer for this persona
+      offer_next:          { type: list }                    # v2: follow-ups a first-level answer may offer, one line
       must_solve:          { type: str }
       must_enable:         { type: str }
       must_work_within:    { type: str }
@@ -593,6 +605,16 @@ rules:
     applies_to: [personas]
     require: typical_roles
     message: "no typical roles: Cube cannot infer this persona from who is asking"
+
+  - id: persona-without-identification
+    applies_to: [personas]
+    require: [identification_cues, onboarding_option]
+    message: "a persona needs identification cues and an onboarding option, or Cube cannot tell who it is talking to"
+
+  - id: persona-without-answer-frame
+    applies_to: [personas]
+    require: [lead_with, wants_to_see, answer_shape, offer_next]
+    message: "a persona needs lead_with, wants_to_see, answer_shape and offer_next, or Cube falls back to a generic answer"
 
   # -- Jobs ----------------------------------------------------------------
   - id: approved-job-without-result
