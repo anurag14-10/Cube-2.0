@@ -10,8 +10,8 @@ statement: For a language with no established authority, community buy-in is the
 context_variety: AI4Bharat's low-resource lessons and the district checklist, which marks script disputes
   as the most common cause of delay in Stages 2 and 4.
 strength: emerging
-first_seen: not documented
-last_confirmed: not documented
+first_seen:
+last_confirmed:
 sources:
 - source: initiative_material
   method: document
@@ -49,9 +49,5 @@ before Cube cites it is still open, so `approved_by` is blank.
 **Job**
 
 - [Decide script and dialect](../jobs/decide-script-and-dialect.md)
-
-**Package jobs**
-
-- [Record the script and dialect decision](../package-jobs/low-resource-language-ai-india--decide-script-and-dialect.md)
 
 <!-- END GENERATED LINKS -->

@@ -10,8 +10,8 @@ supporting_journeys:
 - nandurbar-dehwali-bhili
 context_variety: Nandurbar, and the package's pre-start checklist and sustaining stage.
 strength: emerging
-first_seen: not documented
-last_confirmed: not documented
+first_seen:
+last_confirmed:
 sources:
 - source: initiative_material
   method: document
@@ -49,13 +49,5 @@ before Cube cites it is still open, so `approved_by` is blank.
 **Job**
 
 - [Secure a lasting owner](../jobs/secure-a-lasting-owner.md)
-
-**Supporting journeys**
-
-- [Nandurbar: Dehwali Bhili (Project Astitva)](../journeys/nandurbar-dehwali-bhili.md)
-
-**Package jobs**
-
-- [Confirm an institutional anchor for two to three years](../package-jobs/low-resource-language-ai-india--secure-a-lasting-owner.md)
 
 <!-- END GENERATED LINKS -->

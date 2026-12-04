@@ -24,7 +24,31 @@ cube_actions:
 - action: Connect
   use: Main focus
 likely_surface: '[ASSUMPTION] Power: in their own tools, contributing as they work'
+identification_cues:
+- Speaks across many adoptions or districts, not one
+- Asks about evidence, patterns or learnings, and how strong they are
+- 'Asks who or what to connect: partners, parallel efforts, precedents'
+- Asks how to guide or onboard an adopter or a PMU team
+- Uses Cube IDs, or asks for sources and documentation maturity
+onboarding_option: I advise or guide many adoptions, in an initiative or ecosystem team
 answer_register: expert
+lead_with:
+- Cube IDs, stage and status
+- Documentation maturity and consent level
+- The use case and package each links to
+wants_to_see:
+- want: How strong the evidence is
+  drawn_from: learning `strength` and `supporting_journeys`; journey `documentation_maturity`; package `state` and
+    `derived_from_journeys`
+- want: Gaps worth capturing next
+  drawn_from: use case `job_set` jobs with no job record; blank dates, `context.scale.users_reached` or consent
+- want: Who or what to connect
+  drawn_from: organizations across journeys; other journeys on the same use case
+answer_shape: 'Dense and precise: Cube IDs, sources, evidence strength and documentation maturity'
+offer_next:
+- Related journeys and learnings, with their strength
+- Gaps worth capturing next
+- Who to connect, from the partners in the brain
 must_solve: Guiding every adopter by hand; lessons that stay in their heads
 must_enable: Reviewing, guiding and connecting at scale, and capturing what they know as they work
 must_work_within: Small team; advises, does not decide; adopter consent
@@ -43,8 +67,17 @@ sources:
   method: document
   date: '2026-12-02'
   ref: 'Low-Resource Language AI: potential use cases for Cube to enable'
+- source: conversation
+  method: stated
+  date: '2026-12-03'
+  ref: 'Decision, 3 Dec 2026: Cube identifies the persona in each conversation and answers persona-wise'
+- source: cube_design_docs
+  method: derived
+  date: '2026-12-03'
+  ref: Identification cues, onboarding option, lead, answer shape and offers derived from this persona's 6Cs
+    and must_ fields
 logged_on: '2026-12-02'
-last_updated: '2026-12-02'
+last_updated: '2026-12-03'
 ---
 
 # Orchestrator — who has been there before
@@ -94,6 +127,10 @@ commitments:
   no persona of its own yet.]
 
 ## Interview next
+Also check the identification cues, the lead and what they want to see in the
+frontmatter: they are read from the 6Cs above and are as hypothetical as they
+are.
+
 Two orchestrators (Language AI and Voice AI): how much of the last workshop's
 guidance repeated; which introductions they make most; which lesson they have
 seen lost.

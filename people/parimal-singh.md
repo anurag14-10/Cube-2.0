@@ -6,8 +6,8 @@ roles:
 - slug: line-secretary
   organisation: maharashtra-agriculture-department
   journey: maharashtra-tribal-languages-mahapmu
-  from: not documented
-  to: not documented
+  from:
+  to:
 sources:
 - source: initiative_material
   method: document

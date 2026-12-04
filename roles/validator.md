@@ -46,8 +46,4 @@ Community member who checks transcriptions and translation pairs for accuracy an
 
 - [Set up the review chain](../jobs/set-up-the-review-chain.md) — responsible
 
-**Package jobs**
-
-- [Run two independent layers of review](../package-jobs/low-resource-language-ai-india--set-up-the-review-chain.md) — responsible
-
 <!-- END GENERATED LINKS -->

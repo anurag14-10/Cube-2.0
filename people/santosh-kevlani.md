@@ -6,8 +6,8 @@ roles:
 - slug: ecosystem-orchestrator
   organisation: ekstep-foundation
   journey: maharashtra-tribal-languages-mahapmu
-  from: not documented
-  to: not documented
+  from:
+  to:
 sources:
 - source: initiative_material
   method: document

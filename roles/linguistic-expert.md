@@ -47,11 +47,4 @@ Decides script and dialect, with feedback from the community — the single most
 
 - [Set up the review chain](../jobs/set-up-the-review-chain.md) — consulted
 
-**Package jobs**
-
-- [Build, benchmark, host openly, integrate and field-test](../package-jobs/low-resource-language-ai-india--build-and-test-the-solution.md) — consulted
-- [Record the script and dialect decision](../package-jobs/low-resource-language-ai-india--decide-script-and-dialect.md) — accountable
-- [Run two independent layers of review](../package-jobs/low-resource-language-ai-india--set-up-the-review-chain.md) — consulted
-- [Profile the language and its speakers](../package-jobs/low-resource-language-ai-india--understand-the-people-served.md) — consulted
-
 <!-- END GENERATED LINKS -->

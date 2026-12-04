@@ -9,8 +9,8 @@ statement: Contributors disengage after launch. The strongest counter is to let 
 context_variety: The package's first documented failure pattern and the checklist's Stage 7; not yet evidenced
   from a specific journey record.
 strength: emerging
-first_seen: not documented
-last_confirmed: not documented
+first_seen:
+last_confirmed:
 sources:
 - source: initiative_material
   method: document
@@ -48,9 +48,5 @@ before Cube cites it is still open, so `approved_by` is blank.
 **Job**
 
 - [Win community support](../jobs/win-community-support.md)
-
-**Package jobs**
-
-- [Convene the community in person, three to four times](../package-jobs/low-resource-language-ai-india--win-community-support.md)
 
 <!-- END GENERATED LINKS -->

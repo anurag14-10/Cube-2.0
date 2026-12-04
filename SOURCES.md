@@ -105,7 +105,7 @@ No source can fill these. A person decides them:
 ```yaml
 never_automated:
   - journeys.provenance        # consent is given by the contributor, never inferred
-  - job-records.provenance
+  - job_record.provenance      # nested in journeys/<slug>/job-records/
   - learnings.approved_by      # who may let Cube cite a learning is a human call
   - use-cases.change_history   # approvals are recorded as they happen
 ```

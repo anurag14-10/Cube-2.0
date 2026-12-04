@@ -88,7 +88,7 @@ last_updated: '2026-12-02'
 
 # Reach people in a low-resource language through voice AI
 
-The use case behind the [Low-Resource Language AI Adoption Package](../packages/low-resource-language-ai-india.md):
+The use case behind the [Low-Resource Language AI Adoption Package](../packages/low-resource-language-ai-india/index.md):
 bringing a low-resource, often oral-only language onto voice AI and into a
 live public service. A low-resource language is "a different problem, not a
 smaller version" of an official one: multiple scripts or none, scarce written
@@ -142,14 +142,5 @@ district checklist — it prompts, it does not require. `change_history` and
 - [Steer the pilot and decide on scale](../jobs/steer-the-pilot-and-decide-on-scale.md)
 - [Bring users on board](../jobs/bring-users-on-board.md)
 - [Keep it running and improving](../jobs/keep-it-running-and-improving.md)
-
-**Journeys**
-
-- [Maharashtra: ten tribal languages (MahaPMU)](../journeys/maharashtra-tribal-languages-mahapmu.md)
-- [Nandurbar: Dehwali Bhili (Project Astitva)](../journeys/nandurbar-dehwali-bhili.md)
-
-**Packages**
-
-- [Low-Resource Language AI Adoption Package — India Version](../packages/low-resource-language-ai-india.md)
 
 <!-- END GENERATED LINKS -->

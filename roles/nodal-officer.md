@@ -49,20 +49,6 @@ Runs the district project day to day and is accountable for it; named by post so
 
 - [Set up the review chain](../jobs/set-up-the-review-chain.md) — accountable
 
-**Package jobs**
-
-- [Drive awareness so the community uses the service](../package-jobs/low-resource-language-ai-india--bring-users-on-board.md) — consulted
-- [Identify the community roles](../package-jobs/low-resource-language-ai-india--build-the-team-and-capability.md) — responsible
-- [Commit a deployment application before any data is collected](../package-jobs/low-resource-language-ai-india--choose-and-define-the-use-cases.md) — responsible
-- [Record the script and dialect decision](../package-jobs/low-resource-language-ai-india--decide-script-and-dialect.md) — responsible
-- [Collect: pilot first, then full collection in tranches](../package-jobs/low-resource-language-ai-india--get-the-data-right.md) — accountable
-- [Take informed consent and protect contributors' data](../package-jobs/low-resource-language-ai-india--keep-it-safe-and-compliant.md) — accountable
-- [Name the Nodal Officer and issue the departmental order](../package-jobs/low-resource-language-ai-india--lead-and-govern-the-initiative.md) — responsible
-- [Track progress and quality separately](../package-jobs/low-resource-language-ai-india--measure-results.md) — responsible
-- [Profile the language and its speakers](../package-jobs/low-resource-language-ai-india--understand-the-people-served.md) — accountable
-- [Convene the community in person, three to four times](../package-jobs/low-resource-language-ai-india--win-community-support.md) — responsible
-- [Scope collection and contract the data collection agency](../package-jobs/low-resource-language-ai-india--work-with-the-right-technology-partners.md) — responsible
-
 **Personas**
 
 - [Adopter](../personas/adopter.md)
