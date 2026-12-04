@@ -9,8 +9,8 @@ statement: Linguists and bilingual validators are scarce, and losing one can sta
 context_variety: The package's documented failure pattern "the language expert bottleneck" and the checklist's
   Stage 7 check.
 strength: emerging
-first_seen: not documented
-last_confirmed: not documented
+first_seen:
+last_confirmed:
 sources:
 - source: initiative_material
   method: document
@@ -48,9 +48,5 @@ before Cube cites it is still open, so `approved_by` is blank.
 **Job**
 
 - [Build the team and capability](../jobs/build-the-team-and-capability.md)
-
-**Package jobs**
-
-- [Identify the community roles](../package-jobs/low-resource-language-ai-india--build-the-team-and-capability.md)
 
 <!-- END GENERATED LINKS -->

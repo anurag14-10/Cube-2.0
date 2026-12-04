@@ -63,7 +63,7 @@ wants_to_see:
 - want: What the government would need to do
   drawn_from: package `applies_where` (backing, a service to put it to use); package job `raci` for government roles
 - want: Who could run it once the government says yes
-  drawn_from: journey `organisations` with the role initiative or programme management unit
+  drawn_from: journey `organizations` with the role initiative or programme management unit
 answer_shape: A short brief in everyday words, easy to forward on WhatsApp; no framework terms, IDs or acronyms;
   in the regional language when asked
 offer_next:

@@ -48,10 +48,6 @@ done-when checks, deliverables, approaches and RACI are not yet written.
 
 - [Keep a distributed pool of trained validators](../learnings/keep-a-distributed-validator-pool.md)
 
-**Package jobs**
-
-- [Identify the community roles](../package-jobs/low-resource-language-ai-india--build-the-team-and-capability.md)
-
 **Use cases (job set)**
 
 - [Reach people in a low-resource language through voice AI](../use-cases/reach-people-in-a-low-resource-language-through-voice-ai.md)

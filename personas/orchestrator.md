@@ -43,7 +43,7 @@ wants_to_see:
 - want: Gaps worth capturing next
   drawn_from: use case `job_set` jobs with no job record; blank dates, `context.scale.users_reached` or consent
 - want: Who or what to connect
-  drawn_from: organisations across journeys; other journeys on the same use case
+  drawn_from: organizations across journeys; other journeys on the same use case
 answer_shape: 'Dense and precise: Cube IDs, sources, evidence strength and documentation maturity'
 offer_next:
 - Related journeys and learnings, with their strength

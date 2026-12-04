@@ -7,9 +7,9 @@ aliases:
 roles:
 - slug: technical-partner
   organisation: ai4bharat
-  journey: not documented
-  from: not documented
-  to: not documented
+  journey:
+  from:
+  to:
 sources:
 - source: initiative_material
   method: document

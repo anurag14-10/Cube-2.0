@@ -47,8 +47,4 @@ Independent auditor of the validators' work and of data quality — for example 
 
 - [Set up the review chain](../jobs/set-up-the-review-chain.md) — consulted
 
-**Package jobs**
-
-- [Run two independent layers of review](../package-jobs/low-resource-language-ai-india--set-up-the-review-chain.md) — accountable
-
 <!-- END GENERATED LINKS -->

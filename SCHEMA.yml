@@ -5,8 +5,9 @@
 # entity type or a constraint is an edit here, never an edit to scripts/.
 #
 # Drawn from "Cube 2.0 brain schema: use cases, journeys, packages, jobs"
-# (2 Dec 2026), its schema map, the Dec 2 meeting decisions and the 6Cs persona
-# doc. The model in one line: the JOB is the core. A use case selects jobs; a
+# (2 Dec 2026), its schema map, the Dec 2 meeting decisions, the 6Cs persona
+# doc and the CONVENTIONS draft v0.1 (4 Dec 2026), which set the v2 folder
+# layout, one-way links, offers, terms and blank unknowns. The model in one line: the JOB is the core. A use case selects jobs; a
 # journey records how each was lived (job records); a package makes them
 # repeatable (package jobs). One job, three layers: defined, lived, repeatable.
 #
@@ -17,12 +18,20 @@
 #   - Every entity carries name, type, schema_version, logged_on, last_updated
 #     and sources. `name` is the design's "title".
 #   - The slug (file name) IS the stable ID. A Cube ID reads <folder>/<slug>.
-#   - References run ONE way. A journey names its use case; the use case does
-#     not list its journeys. build_backlinks.py derives the reverse direction.
+#   - References run ONE way, with no exceptions: a journey names its use case,
+#     a sub-job its parent, a package job the package jobs it comes after. The
+#     reverse (a use case's journeys, a job's feeds-into, what comes next) is
+#     worked out when needed, never stored.
+#   - Job records live inside their journey (journeys/<slug>/job-records/) and
+#     package jobs inside their package (packages/<slug>/package-jobs/). The
+#     bundled scripts cannot read a type nested inside another's folder, so
+#     those two are declared under `nested_entities:` below and checked by
+#     scripts/local/rules.py.
 #   - An edge (a reference that carries a role) is a list of
 #     {slug, roles: [..], note} mappings.
-#   - "not documented" is the unknown sentinel: nobody has looked, or the
-#     source is silent. Distinct from blank (not yet considered).
+#   - Unknowns are left BLANK in frontmatter; prose says "Not documented in the
+#     source". There is no unknown sentinel. ("not documented" survives only as
+#     a value of Master 9, job record status.)
 #   - How Cube ANSWERS from these records (identify the persona, depth,
 #     persona-wise answer, citation) is in CONVENTIONS.md, "Answering from the
 #     brain". The fields it reads are journey.summary and persona.typical_roles
@@ -31,7 +40,6 @@
 
 schema_version: 2
 
-unknown_sentinel: "not documented"
 
 entities:
 
@@ -69,8 +77,7 @@ entities:
       typical_approaches:  { type: list }
       raci:                { type: list, edge: roles }       # [{slug, roles: [R/A/C/I]}] — roles, not people
       reusable_assets:     { type: list }                    # [{title, kind, link}] — master 21
-      depends_on:          { type: list, list_ref: jobs }
-      feeds_into:          { type: list, list_ref: jobs }
+      depends_on:          { type: list, list_ref: jobs }   # one way: feeds-into is derived, never stored
       version:             { type: str }
       state:               { type: str, vocab: "5" }
       created:             { type: str }
@@ -125,6 +132,8 @@ entities:
 
   journey:
     folder: journeys
+    layout: dir                  # journeys/<slug>/index.md; its job records in journeys/<slug>/job-records/
+    entity_file: index.md
     description: >
       One real adoption against a use case: what an adopter, its partners and
       an initiative team actually did. It can start thin and grow. Stage (where the
@@ -141,7 +150,7 @@ entities:
       aliases:             { type: list }
       summary:             { type: str }                     # v2: one plain sentence on what was implemented; no framework terms, no IDs; blank rather than restating name
       use_case:            { type: str, required: true, ref: use-cases }
-      organisations:       { type: list, edge: organisations }  # [{slug, roles: [..], note}] — master 12
+      organizations:       { type: list, edge: organizations }  # [{slug, roles: [..], note}] — master 12; the role lives on this edge
       stage:               { type: str, vocab: "1" }
       stage_history:       { type: list }                    # [{stage, started, ended}]
       status:              { type: str, vocab: "7" }
@@ -161,51 +170,12 @@ entities:
       last_updated:        { type: str }
       sources:             { type: list }
 
-  job_record:
-    folder: job-records
-    description: >
-      A job as lived in one journey: the catalogue job, extended with what
-      actually happened — how it was executed, decisions, setbacks and fixes,
-      assets made, the result and what was learnt. It inherits the job's
-      definition and never changes it. It is evidence from ONE journey: a
-      pattern across journeys is a learning, and a recommendation is a package
-      job. Status "done" says the journey did the job, not that it was done
-      well; read `result` for that.
-    rollup: { group_by: status }
-    fields:
-      name:                { type: str, required: true }     # a short headline of what happened
-      type:                { type: str, required: true }
-      schema_version:      { type: int, required: true }
-      job:                 { type: str, required: true, ref: jobs }   # the most specific job that fits
-      journey:             { type: str, required: true, ref: journeys }
-      package_job:         { type: str, ref: package-jobs }  # only if the journey follows a package
-      stages:              { type: list, list_vocab: "1" }
-      status:              { type: str, vocab: "9" }
-      start_date:          { type: str }
-      end_date:            { type: str }
-      effort:              { type: str }
-      what_why:            { type: str }
-      how_executed:        { type: str }
-      alternatives:        { type: list }                    # [{alternative, why_not}]
-      decisions:           { type: list }                    # [{choice, reason, by_role, date}]
-      setbacks_fixes:      { type: list }                    # [{setback, fix, revealed}]
-      assets_created:      { type: list }                    # [{title, kind, link}]
-      result:              { type: str }
-      evidence:            { type: list }                    # [{item, source}]
-      learnings:           { type: list }
-      applies_when:        { type: list }                    # [condition]
-      fails_when:          { type: list }                    # [condition]
-      actors:              { type: list, edge: roles }       # the RACI as it actually happened
-      open_questions:      { type: list }
-      provenance:          { type: map }
-      logged_on:           { type: str }
-      last_updated:        { type: str }
-      sources:             { type: list }
-
   # ---------------------------------------------------------------- repeatable
 
   package:
     folder: packages
+    layout: dir                  # packages/<slug>/index.md; its package jobs in packages/<slug>/package-jobs/
+    entity_file: index.md
     description: >
       An opinionated, executable playbook for one use case, derived from one or
       more journeys: which jobs, in what order, with which assets and gates,
@@ -222,8 +192,9 @@ entities:
       schema_version:      { type: int, required: true }
       aliases:             { type: list }
       use_case:            { type: str, required: true, ref: use-cases }  # one use case per package
-      owner:               { type: str, ref: organisations } # the initiative that builds and owns it
-      contributors:        { type: list, list_ref: organisations }
+      owner:               { type: str, ref: organizations } # the initiative that builds and owns it
+      contributors:        { type: list, list_ref: organizations }
+      offers:              { type: list, list_ref: offers }  # the offers this package points adopters to
       version:             { type: str }
       state:               { type: str, vocab: "10" }
       derived_from_journeys:  { type: list, list_ref: journeys }
@@ -245,38 +216,6 @@ entities:
       last_updated:        { type: str }
       sources:             { type: list }
 
-  package_job:
-    folder: package-jobs
-    description: >
-      A catalogue job as a package recommends a new adopter execute it: its
-      place in the sequence (a graph of before/after links, not a position
-      number), time box, roles, recommended approach, alternatives, done-when
-      checks, assets, known risks and the evidence behind it. Extends the job a
-      second time and never changes it. Roles, not people, so it survives
-      transfers. A recommendation, not a record of anything done.
-    rollup: { group_by: package }
-    fields:
-      name:                { type: str, required: true }
-      type:                { type: str, required: true }
-      schema_version:      { type: int, required: true }
-      package:             { type: str, required: true, ref: packages }
-      job:                 { type: str, required: true, ref: jobs }
-      comes_after:         { type: list, list_ref: package-jobs }
-      comes_before:        { type: list, list_ref: package-jobs }
-      time_box:            { type: map }                     # {duration, starts}
-      raci:                { type: list, edge: roles }
-      recommended_approach: { type: str }
-      alternatives:        { type: list }                    # [{approach, when}]
-      done_when:           { type: list }
-      assets:              { type: list }                    # [{title, kind, link}]
-      learnings:           { type: list, list_ref: learnings }
-      known_risks:         { type: list }                    # [{risk, early_sign}]
-      applies_when:        { type: list }                    # [condition] — only where it differs from the package's
-      evidence:            { type: list, list_ref: job-records }
-      logged_on:           { type: str }
-      last_updated:        { type: str }
-      sources:             { type: list }
-
   learning:
     folder: learnings
     description: >
@@ -293,7 +232,8 @@ entities:
       schema_version:      { type: int, required: true }
       job:                 { type: str, required: true, ref: jobs }
       statement:           { type: str }
-      supporting_journeys: { type: list, list_ref: journeys }
+      supporting_job_records: { type: list }                 # job record slugs (nested; checked by scripts/local/rules.py)
+      supporting_journeys: { type: list, list_ref: journeys } # alias, kept while it is read; derivable from the job records
       context_variety:     { type: str }
       counter_evidence:    { type: list }
       strength:            { type: str, vocab: "11" }
@@ -305,14 +245,63 @@ entities:
       sources:             { type: list }
 
   # ---------------------------------------------------------------- supporting
+  offer:
+    folder: offers
+    description: >
+      What an organisation offers adopters: a service, a tool or DPG (digital
+      public good), data, hosting or funding, with its terms and where it
+      applies (as conditions). It belongs to its organisation, which it names;
+      packages name the offers they point to. An offer is what the organisation
+      says it provides, not a record that anyone used it and not an endorsement.
+    fields:
+      name:                { type: str, required: true }
+      type:                { type: str, required: true }
+      schema_version:      { type: int, required: true }
+      aliases:             { type: list }
+      organization:        { type: str, required: true, ref: organizations }
+      kind:                { type: str, vocab: "27" }
+      description:         { type: str }
+      terms:               { type: str }
+      applies_where:       { type: list }                    # [condition]
+      logged_on:           { type: str }
+      last_updated:        { type: str }
+      sources:             { type: list }
+
+  term:
+    folder: terms
+    description: >
+      A glossary entry for an acronym or specialist word (WER, ULCA, RFP, Nodal
+      Officer): the full form, a short meaning for practitioners and a plain
+      meaning for everyone else, with translations where needed. Every skill
+      and surface reads the same entries: agents spell a term out on first use,
+      the web shows it on hover, and the reader's persona decides which meaning
+      they see. A meaning, not a claim about any journey.
+    orphan_exempt: true
+    fields:
+      name:                { type: str, required: true }     # the term as written, e.g. WER
+      type:                { type: str, required: true }
+      schema_version:      { type: int, required: true }
+      aliases:             { type: list }
+      full_form:           { type: str }
+      short_meaning:       { type: str }                     # for practitioners
+      plain_meaning:       { type: str }                     # for everyone else
+      translations:        { type: list }                    # [{language, meaning}]
+      related_terms:       { type: list, list_ref: terms }
+      logged_on:           { type: str }
+      last_updated:        { type: str }
+      sources:             { type: list }
+
 
   organisation:
-    folder: organisations
+    folder: organizations
     description: >
-      Any body that takes part in a journey or owns a package. Its role is set
-      per journey on the edge, never here, because the same body can be the
-      adopter in one journey and a partner in another. An entry says the body
-      took part; it is not an endorsement or a claim of partnership.
+      Any organisation in the collective: adopters, partners, funders,
+      initiatives, independent of any journey or package. An entry says the
+      body exists in the collective, not what it is to any piece of work: its
+      role lives on the edge (a journey's organizations, with roles), because
+      the same body can be the adopter in one journey and a partner in another.
+      It is not an endorsement or a claim of partnership. Its offers are not
+      listed here: each offer names its organisation.
     rollup: { group_by: org_type }
     fields:
       name:                { type: str, required: true }
@@ -397,10 +386,102 @@ entities:
       wants_to_see:        { type: list }                    # v2: [{want, drawn_from}] what is useful to this persona, and the brain fields it comes from
       answer_shape:        { type: str }                     # v2: length and format of an answer for this persona
       offer_next:          { type: list }                    # v2: follow-ups a first-level answer may offer, one line
+      trying_to_do:        { type: str }                     # v2 (2026-12-04): what this persona comes to Cube to get done
+      good_answer:         { type: str }                     # v2 (2026-12-04): what a good answer gives them
+      tone:                { type: str }                     # v2 (2026-12-04): how Cube sounds to this persona
+      language:            { type: str }                     # v2 (2026-12-04): which words and terms, and how terms are explained
+      term_swaps:          { type: list }                    # v2 (2026-12-04): [{term, say}] plain words used in place of a term, in any register
+      detail_level:        { type: str }                     # v2 (2026-12-04): which specifics are kept
+      answer_structure:    { type: list }                    # v2 (2026-12-04): the parts of an answer, in order
+      gaps_and_conflicts:  { type: str }                     # v2 (2026-12-04): how gaps, conflicting sources and estimates are shown
+      never:               { type: list }                    # v2 (2026-12-04): what an answer to this persona must never do
       must_solve:          { type: str }
       must_enable:         { type: str }
       must_work_within:    { type: str }
       user_story:          { type: str }
+      logged_on:           { type: str }
+      last_updated:        { type: str }
+      sources:             { type: list }
+
+# Types that live inside another type's directory. The bundled scripts read one
+# folder per type, so they do not see these; scripts/local/rules.py loads them
+# and checks their required fields, references, vocabularies and placement.
+# `parent` is the containing type (declared `layout: dir` above); `subfolder`
+# is the folder inside each parent's directory. The slug stays globally unique
+# (<journey-slug>--<job-slug>, <package-slug>--<job-slug>), so a reference is
+# the bare slug wherever it appears.
+nested_entities:
+
+  job_record:
+    parent: journey              # lives in journeys/<journey>/job-records/<slug>.md
+    subfolder: job-records
+    description: >
+      A job as lived in one journey: the catalogue job, extended with what
+      actually happened — how it was executed, decisions, setbacks and fixes,
+      assets made, the result and what was learnt. It inherits the job's
+      definition and never changes it. It is evidence from ONE journey: a
+      pattern across journeys is a learning, and a recommendation is a package
+      job. Status "done" says the journey did the job, not that it was done
+      well; read `result` for that.
+    rollup: { group_by: status }
+    fields:
+      name:                { type: str, required: true }     # a short headline of what happened
+      type:                { type: str, required: true }
+      schema_version:      { type: int, required: true }
+      job:                 { type: str, required: true, ref: jobs }   # the most specific job that fits
+      journey:             { type: str, required: true, ref: journeys }   # must be the journey it sits in
+      package_job:         { type: str, nested_ref: package_job }  # only if the journey follows a package
+      stages:              { type: list, list_vocab: "1" }
+      status:              { type: str, vocab: "9" }
+      start_date:          { type: str }
+      end_date:            { type: str }
+      effort:              { type: str }
+      what_why:            { type: str }
+      how_executed:        { type: str }
+      alternatives:        { type: list }                    # [{alternative, why_not}]
+      decisions:           { type: list }                    # [{choice, reason, by_role, date}]
+      setbacks_fixes:      { type: list }                    # [{setback, fix, revealed}]
+      assets_created:      { type: list }                    # [{title, kind, link}]
+      result:              { type: str }
+      evidence:            { type: list }                    # [{item, source}]
+      learnings:           { type: list }
+      applies_when:        { type: list }                    # [condition]
+      fails_when:          { type: list }                    # [condition]
+      actors:              { type: list, edge: roles }       # the RACI as it actually happened
+      open_questions:      { type: list }
+      provenance:          { type: map }
+      logged_on:           { type: str }
+      last_updated:        { type: str }
+      sources:             { type: list }
+
+  package_job:
+    parent: package              # lives in packages/<package>/package-jobs/<slug>.md
+    subfolder: package-jobs
+    description: >
+      A catalogue job as a package recommends a new adopter execute it: its
+      place in the sequence (a graph: each package job names the ones it comes
+      after; what comes next is worked out, never stored), time box, roles, recommended approach, alternatives, done-when
+      checks, assets, known risks and the evidence behind it. Extends the job a
+      second time and never changes it. Roles, not people, so it survives
+      transfers. A recommendation, not a record of anything done.
+    rollup: { group_by: package }
+    fields:
+      name:                { type: str, required: true }
+      type:                { type: str, required: true }
+      schema_version:      { type: int, required: true }
+      package:             { type: str, required: true, ref: packages }   # must be the package it sits in
+      job:                 { type: str, required: true, ref: jobs }
+      comes_after:         { type: list, nested_ref: package_job }   # one way: comes-before is derived
+      time_box:            { type: map }                     # {duration, starts}
+      raci:                { type: list, edge: roles }
+      recommended_approach: { type: str }
+      alternatives:        { type: list }                    # [{approach, when}]
+      done_when:           { type: list }
+      assets:              { type: list }                    # [{title, kind, link}]
+      learnings:           { type: list, list_ref: learnings }
+      known_risks:         { type: list }                    # [{risk, early_sign}]
+      applies_when:        { type: list }                    # [condition] — only where it differs from the package's
+      evidence:            { type: list, nested_ref: job_record }
       logged_on:           { type: str }
       last_updated:        { type: str }
       sources:             { type: list }
@@ -411,10 +492,9 @@ checks: []
 
 # Which MASTERS.md master each edge's roles come from.
 role_masters:
-  journeys.organisations: "12"
+  journeys.organizations: "12"
   jobs.raci: "18"
-  job-records.actors: "18"
-  package-jobs.raci: "18"
+  # job_record.actors and package_job.raci (Master 18) are nested: rules.py checks them.
 
 # Nothing here may point outside the brain.
 external_edges: []
@@ -532,6 +612,12 @@ vocabularies:
     - "expert"
     - "plain"
     - "working"
+  "27":
+    - "data"
+    - "funding"
+    - "hosting"
+    - "service"
+    - "tool or DPG"
   "3":
     - "Decide"
     - "Deliver"
@@ -581,7 +667,7 @@ rules:
     applies_to: [journeys]
     when: { field: status, in: [completed, stopped] }
     require: end_date
-    message: "a completed or stopped journey needs its end date (or `not documented`)"
+    message: "a completed or stopped journey needs its end date; if it is unknown, say so in the body"
 
   - id: active-journey-with-end-date
     applies_to: [journeys]

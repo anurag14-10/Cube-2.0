@@ -8,12 +8,14 @@ statement: 'Collect from the channel, speakers and speech style the service will
   read speech, from rural districts as well as capitals, with prompts designed natively in the language.'
 supporting_journeys:
 - nandurbar-dehwali-bhili
+supporting_job_records:
+- nandurbar-dehwali-bhili--get-the-data-right
 context_variety: Nandurbar (models tuned on clean audio failed on telephony) and AI4Bharat's 22 scheduled
   languages (IndicVoices was 74% extempore; capital-city-only collection failed on rural dialects; English-centric
   prompts carried English structure). AI4Bharat's work is not a journey in this brain yet.
 strength: emerging
-first_seen: not documented
-last_confirmed: not documented
+first_seen:
+last_confirmed:
 sources:
 - source: initiative_material
   method: document
@@ -51,13 +53,5 @@ before Cube cites it is still open, so `approved_by` is blank.
 **Job**
 
 - [Get the data right](../jobs/get-the-data-right.md)
-
-**Supporting journeys**
-
-- [Nandurbar: Dehwali Bhili (Project Astitva)](../journeys/nandurbar-dehwali-bhili.md)
-
-**Package jobs**
-
-- [Collect: pilot first, then full collection in tranches](../package-jobs/low-resource-language-ai-india--get-the-data-right.md)
 
 <!-- END GENERATED LINKS -->

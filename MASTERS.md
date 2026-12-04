@@ -18,8 +18,11 @@ These are read by people *and* by scripts:
 ## Leaving a field blank is legitimate
 
 If nothing fits, propose adding a term. Do not invent one: an uncontrolled tag
-looks authoritative and matches nothing. Where a source is silent, write
-`not documented` (the brain's unknown marker) rather than guessing.
+looks authoritative and matches nothing. Where a source is silent, leave the
+field blank rather than guessing; in prose, write "Not documented in the
+source". There is no placeholder value: a blank field is the honest unknown.
+The one exception is Master 9, where `not documented` is a real status of a
+job record (the source does not say whether the job was done).
 
 ---
 
@@ -326,3 +329,18 @@ frames the answer; it never changes the facts, the consent rules or the depth.
 - plain
 - working
 - expert
+
+---
+
+## 27. Offer kind
+
+What an organisation offers adopters (`offer.kind`). Added in schema v2 (the
+December 2026 restructure); the values are the Cube 2.0 brain schema doc's
+own list. An offer is what the organisation says it provides, not a record of
+use.
+
+- service
+- tool or DPG
+- data
+- hosting
+- funding
