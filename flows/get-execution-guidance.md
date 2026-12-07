@@ -331,9 +331,9 @@ an orchestrator, and plain next steps for an influencer.
 - **Know-how.** The design doc asks for guidance grounded in *approved*
   know-how; the brain has none approved yet. Guidance draws on all of it,
   each piece with its standing.
-- **Gaps.** Where the brain holds nothing — the doc's own example,
-  code-switching in data collection, is one — Cube says so and suggests
-  raising it with the initiative team, naming no one.
+- **Gaps.** Where the brain holds nothing on what was asked, Cube says so
+  and suggests raising it with the initiative team, naming no one. Whether
+  the brain holds something is found by reading it, never from this note.
 - **Context.** Within one conversation only; nothing about the person is
   stored.
 
