@@ -82,9 +82,11 @@ What every flow's steps come down to:
      - **A required fact is still missing → ask, and stop.** One to three
        short questions about the missing facts only, in the persona's words,
        plus at most one line on what you will give once you know. No
-       guidance, options, sequence or know-how in that reply, not even "the
-       short answer is…". A fact the person implied but did not state (where
-       their district is in the sequence) is missing.
+       guidance, options, sequence or know-how in that reply: no overview of
+       the guide, its steps, sign-offs or assets, no "what I can tell you
+       now", not even "the short answer is…". The whole reply fits in a few
+       lines. A fact the person implied but did not state (where their
+       district is in the sequence) is missing.
      - **Every required fact is known → guide now.** Do not hold the answer
        back to ask for detail the need does not require. A question that
        would sharpen the guidance goes at the end, after the guidance.
@@ -187,10 +189,8 @@ to the brain, and neither is anything about them.
   "so I'll ask before going further"). Its first sentence is about the
   person's situation or answers them: "Raigad's workshop is done; three
   things decide what comes next:", "Wait for the script — here is why.".
-- If you introduce yourself, say where your knowledge comes from in the
-  reader's register: for `plain`, "real projects and a
-  step-by-step guide", never "use case", "journeys", "package" or any of the
-  persona's `avoid_terms`.
+- Do not introduce yourself or describe what you know: the app already
+  shows it. Start with their situation.
 - If the companion closes answers with one thing worth considering, use it
   for the most important open item from the converge step; if it offers
   follow-up questions, make them the person's natural next moves in this

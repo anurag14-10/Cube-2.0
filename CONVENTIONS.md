@@ -541,10 +541,12 @@ On the web, terms also show on hover.
 **Companions.** A companion's name, introduction, knowledge scope, jobs and
 character come from its configuration (a proposed `agents.md`, one entry per
 companion). Its character stays the same for every reader; the persona
-settings adapt how it speaks. A companion introduces itself by where its
-knowledge comes from and says what it does not know, in the reader's register:
-in `plain`, real projects and a step-by-step guide, never "use case",
-"journeys", "package" or the persona's other `avoid_terms`. A companion job that
+settings adapt how it speaks. The surface shows the companion's
+introduction (where its knowledge comes from, what it does not know), so
+answers do not repeat it: a companion introduces itself only when asked who
+it is or what it knows, and then in the reader's register (in `plain`, real
+projects and a step-by-step guide, never "use case", "journeys", "package"
+or the persona's other `avoid_terms`). A companion job that
 guides someone through one of Cube's own jobs names its flow by slug
 (`flow: get-execution-guidance`), so one flow in this brain serves every
 companion and every use case; the companion supplies the use case and
