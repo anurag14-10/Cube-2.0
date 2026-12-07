@@ -78,11 +78,19 @@ What every flow's steps come down to:
      it may be recorded.
    - **Then from the conversation**, including the question itself ("how do
      we contract the vendor?" already names the current step).
+   - **Find where the guidance turns.** Before asking, locate the likely
+     package job (step 3, briefly) and see what its know-how depends on: the
+     package's `parameters` and conditions (a target or approach that differs
+     by band, type or place), a dependency in `comes_after`, a count or a
+     point in time the recommendation differs by. These, with the required
+     facts, are what to ask for, and only these. Ask for the thing the
+     guidance turns on itself, not something that stands in for it.
    - **The rule cuts both ways; apply it strictly:**
-     - **A required fact is still missing → ask, and stop.** One to three
-       short questions about the missing facts only, in the persona's words,
-       plus at most one line on what you will give once you know. No
-       guidance, options, sequence or know-how in that reply: no overview of
+     - **A required fact is still missing → ask, and stop.** One question
+       covering every missing fact, in the persona's words; its parts may be
+       joined in one sentence, never a numbered list. No greeting or
+       preamble ("two quick questions"), no line on what you will give once
+       you know. No guidance, options, sequence or know-how in that reply: no overview of
        the guide, its steps, sign-offs or assets, no "what I can tell you
        now", not even "the short answer is…". The whole reply fits in a few
        lines. A fact the person implied but did not state (where their
@@ -110,7 +118,11 @@ What every flow's steps come down to:
    body. Note each piece's standing (section 4 below).
 5. **The guidance.** Give the need's `outcome`, in the form the persona's
    entry in `persona_outcomes` sets (section 3). Fit it to the situation you
-   said back: their step, place, people, partners and constraints.
+   said back: their step, place, people, partners and constraints. Use every
+   fact they gave: measure it against what the know-how recommends (a count
+   against the recommended number, a time against the time box, a step
+   against the sequence) or let it pick which part of the know-how applies.
+   A detail they gave that the answer ignores is a miss.
 6. **What else matters.** At most three things the brain holds that they may
    not have considered: a dependency not yet met, a known risk with its early
    sign, a gate ahead, a decision that will come up, a precedent in another

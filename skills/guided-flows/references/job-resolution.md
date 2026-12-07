@@ -52,6 +52,10 @@ For each relevant package job (`packages/<package>/package-jobs/`):
   between them can run in parallel.
 - **Gates:** the package's `gates` whose `after_jobs` include it, with their
   `criteria`. In the `plain` register a gate is "the next sign-off".
+- **Who does what:** the package job's `raci` is for that job only. For
+  who chairs, decides or signs off something, read the role entries
+  (`roles/`) and the package job that sets it up; never carry a role from
+  one job's `raci` into another job or meeting.
 - **Its own fields:** `time_box`, `raci` (roles), `recommended_approach`,
   `alternatives` (`approach`, `when`), `done_when`, `assets`,
   `known_risks` (`risk`, `early_sign`), `learnings`, `evidence`.

@@ -33,7 +33,7 @@ steps:
   name: Situate it in the adoption context
   does: Know the context facts the need requires before guiding (CONVENTIONS.md § 4, Ask before guiding)
     — resolve each from the brain's record of their adoption, then from the conversation; ask for what
-    is still missing, one to three short questions, and stop there; once known, say the situation back
+    is still missing, and for what the relevant know-how turns on, in one question, and stop there; once known, say the situation back
     in one line. Never ask them to describe the whole journey.
   reads:
   - journey.summary
