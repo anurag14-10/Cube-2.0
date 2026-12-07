@@ -415,7 +415,8 @@ entities:
       One of Cube's own jobs for the people it serves, as the initiative team
       designs it (Get execution guidance; Explore a new adoption): its purpose,
       starting point and intended outcome, the steps Cube reasons through, the
-      needs people bring and the outcome each gets, what each persona can
+      needs people bring or the points a conversation can converge on and the
+      outcome each gets, where to start for what a person arrives with, what each persona can
       expect, and the design rules it keeps. A flow is NOT an adoption job: a
       `job` is what an adopter must get done; a flow is how Cube helps a person
       with it. It is a design decision about Cube, never know-how and never a
@@ -438,8 +439,10 @@ entities:
       cube_actions:        { type: list, list_vocab: "17" }
       offered_to:          { type: list, list_ref: personas }  # who the flow is designed for
       steps:               { type: list }                    # [{id, name, does, reads: [type.field]}], in order; internal to Cube
-      needs:               { type: list }                    # [{need (master 28), asked_as: [..], requires: [master 30], outcome, draws_on: [type.field]}]
-      persona_outcomes:    { type: list }                    # [{persona (one of offered_to), typical_needs: [master 28], outcome, artifacts: [..], may (master 29)}]
+      entry_points:        { type: list }                    # [{starts_with, begin_at (a step id)}] — where to start for what a person arrives with
+      needs:               { type: list }                    # [{need (master 28), asked_as: [..], requires: [master 30], outcome, draws_on: [type.field]}] — a flow shaped by what people ask
+      convergences:        { type: list }                    # [{point (master 31), when, requires: [master 30], outcome, artifacts: [..], draws_on: [type.field]}] — a flow shaped by where the conversation ends
+      persona_outcomes:    { type: list }                    # [{persona (one of offered_to), typical_needs: [master 28] or typical_points: [master 31], outcome, artifacts: [..], may (master 29)}]
       design_rules:        { type: list }                    # what Cube keeps to in every run of the flow
       converges_when:      { type: list }                    # what is true when a run of the flow has done its job
       not_for:             { type: list }                    # [{situation, instead}] — what the flow must not become, and where that goes
@@ -696,11 +699,18 @@ vocabularies:
     - "constraint"
     - "current step"
     - "options"
+    - "organisation"
     - "people served"
     - "place"
     - "problem"
     - "symptom"
     - "trigger"
+  "31":
+    - "context sufficient"
+    - "early exploration"
+    - "not suitable"
+    - "possibility identified"
+    - "ready for engagement"
   "4":
     - "primary"
     - "secondary"
@@ -783,8 +793,8 @@ rules:
   # -- Flows ---------------------------------------------------------------
   - id: flow-without-shape
     applies_to: [flows]
-    require: [offered_to, steps, needs, persona_outcomes]
-    message: "a flow needs offered_to, steps, needs and persona_outcomes, or Cube has nothing to run"
+    require: [offered_to, steps, persona_outcomes]
+    message: "a flow needs offered_to, steps and persona_outcomes (and needs or convergences, checked locally), or Cube has nothing to run"
 
   - id: flow-without-approval-role
     applies_to: [flows]

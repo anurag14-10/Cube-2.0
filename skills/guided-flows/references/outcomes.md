@@ -45,6 +45,32 @@ terms (CONVENTIONS.md § 2).
 - Risks showing early signs; dependencies the next steps need.
 - How strong the evidence is behind the recommendations they rely on.
 
+## By convergence point (Master 31)
+
+For a flow that converges, the point reached sets the outcome. Each builds on
+the one before; the conversation stops wherever it honestly can.
+
+**early exploration** — clarity on relevant possibilities
+- What they told you, in a line (their work, the people, the barrier).
+- The one to three possibilities the brain holds that fit, each with what it
+  rests on (a use case, a journey somewhere similar) and why it may fit.
+- What would decide between them — the one question that matters most.
+
+**possibility identified** — a brief adoption proposition
+- A few lines: who it is for, what it would change for them, the similar
+  adoption it draws on, and what it would need to be true (the package's
+  `applies_where`) — with what is known and what is not yet.
+
+**context sufficient** — a contextualised adoption case (skeleton below)
+
+**ready for engagement** — the adoption case and a conversation brief
+(skeleton below), for the stakeholder they will talk to next.
+
+**not suitable** — clarity on why adoption may not be relevant now
+- Which condition is not met (the package's `applies_where` or `not_where`,
+  said plainly), what would change that, and anything else the brain holds
+  that may fit better. Said plainly: it is a useful outcome, not a failure.
+
 ## By persona
 
 The flow's `persona_outcomes` sets the outcome; in short:
@@ -110,3 +136,30 @@ it rests on, and that it is theirs to finish.
 - What would change (package job, learning) — Why (the records it rests on)
   — Standing of that evidence — For the owning team to approve; Cube does
   not write it.
+
+**Adoption case** (built up over the conversation)
+- **The context** — organisation, people and problem (from what they said).
+- **The opportunity** — what AI adoption could enable (from the use case and
+  similar journeys).
+- **The value** — why it matters to the organisation and the people it
+  serves.
+- **Relevant experience** — what similar adoptions learnt (journeys, job
+  records, learnings — each with its standing and consent).
+- **What it would take** — capabilities, partnerships and enabling
+  conditions (the package's `applies_where`, its accountable roles, the
+  first package jobs).
+- **Considerations** — risks, assumptions and open questions, each marked as
+  such.
+- **Taking it forward** — suggested next steps and conversations.
+Every line says whether it is established, documented experience, an
+assumption or an open question; anything not yet known is `[to confirm: …]`.
+
+**Brief adoption proposition** (a few lines)
+- For whom — what it would change — drawing on which similar adoption —
+  what would need to be true — what is still unknown.
+
+**Conversation brief** (for one stakeholder conversation)
+- Who it is with (role) and what they will care about — The ask, in one
+  line — Three points from the adoption case that matter most to them —
+  Likely questions and honest answers (gaps said as gaps) — What a good
+  outcome of the conversation looks like.

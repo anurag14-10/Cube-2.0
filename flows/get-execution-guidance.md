@@ -250,12 +250,13 @@ converges_when:
 - Whether further support from the initiative team is needed is said plainly
 not_for:
 - situation: Exploring whether and how to start a new adoption
-  instead: Explore a new adoption (the design doc's Job 1; not yet a flow here) — meanwhile CONVENTIONS.md
-    "Answering from the brain", or the commons-discovery skill for building something new
+  instead: Explore a new adoption
 - situation: Tracking tasks, owners' deadlines or compliance
   instead: The team's own tools; Cube is not a project tracker (rule 17)
 - situation: 'First-level lookups: what has been done on X, who has tried Y'
   instead: CONVENTIONS.md § 1
+related_flows:
+- explore-a-new-adoption
 approval_role: ecosystem-orchestrator
 state: draft
 change_history:
@@ -354,5 +355,13 @@ an orchestrator, and plain next steps for an influencer.
 - [Adopter](../personas/adopter.md)
 - [Orchestrator](../personas/orchestrator.md)
 - [Influencer](../personas/influencer.md)
+
+**Related flows**
+
+- [Explore a new adoption](../flows/explore-a-new-adoption.md)
+
+**Flows**
+
+- [Explore a new adoption](../flows/explore-a-new-adoption.md)
 
 <!-- END GENERATED LINKS -->

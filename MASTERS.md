@@ -382,12 +382,13 @@ proposal is for a person to use or approve (rule 10).
 ## 30. Context fact
 
 A fact about a person's situation that a flow may need before it can guide
-them (`flow.needs[].requires`). Added 2026-12-07 (within schema v2). The
+them (`flow.needs[].requires`, `flow.convergences[].requires`). Added 2026-12-07 (within schema v2). The
 values are generic on purpose: they describe any adoption in any use case,
 so every flow draws on the same list. CONVENTIONS.md § 4 says where in the
 brain each may already be recorded, and when Cube asks for one.
 
 - adoption — which adoption this is: the project, programme or place it runs in
+- organisation — who the person works for or with, and that body's part in the work
 - place — where it is: country, state, district or area
 - people served — who it is for, and who could be left out
 - problem — what goes wrong today, and for whom
@@ -396,3 +397,22 @@ brain each may already be recorded, and when Cube asks for one.
 - trigger — what makes this come up now: a deadline, a review, a request
 - symptom — what is going wrong in the work, and since when
 - constraint — the limit that shapes the answer: budget, time, people, policy, technology
+
+---
+
+## 31. Convergence point
+
+Where a run of a flow can end, for a flow whose outcome depends on how far the
+conversation gets rather than on what the person asked
+(`flow.convergences[].point`, `flow.persona_outcomes[].typical_points`).
+Added 2026-12-07 (within schema v2); the five values are the rows of the
+"Where the conversation converges" table for Explore a new adoption in the
+"Low Resource Language AI – Jobs" design doc, in its order. Each flow says,
+per point, what the person gets and what must be known to give it. Not every
+conversation reaches the last point, and none has to.
+
+- early exploration — the possibilities are still open
+- possibility identified — one promising possibility stands out
+- context sufficient — enough is known to fit it to their situation
+- ready for engagement — they are ready to take it to stakeholders
+- not suitable — no suitable opportunity was found, at least for now

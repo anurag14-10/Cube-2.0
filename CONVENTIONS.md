@@ -197,6 +197,20 @@ mapping from the previous one.** Never bump without it.
     - § 4 gains [Ask before guiding](#ask-before-guiding): resolve each
       required fact from the brain, then the conversation; ask for what is
       still missing before guiding; say the situation back in one line.
+  - Flows that converge (2026-12-07, within v2; source: Job 1, "Explore a
+    new adoption", of the same design doc). Additions only.
+    - `flow.convergences` (new, `[{point, when, requires, outcome,
+      artifacts, draws_on}]`): for a flow whose outcome depends on how far
+      the conversation gets, not on what was asked. A flow has `needs` or
+      `convergences` (`rules.py`: `flow-without-aim`).
+    - `flow.entry_points` (new, `[{starts_with, begin_at}]`): which step to
+      start at for what a person arrives with, so nobody is walked through
+      steps they do not need. `begin_at` must be a step id.
+    - `flow.persona_outcomes[].typical_points` (new, Master 31).
+    - New Master 31 (convergence point: early exploration, possibility
+      identified, context sufficient, ready for engagement, not suitable);
+      Master 30 gains `organisation`.
+    - § 4 gains [Flows that converge](#flows-that-converge).
 - **v1** (2026-12-02): Initial schema — the jobs model: jobs, use cases,
   journeys, job records, packages, package jobs, learnings, organisations,
   roles, people and personas. A gap is a job in a use case's `job_set` with no
@@ -808,7 +822,7 @@ the skill the procedure.
 
 **When a flow runs.** When the person picked a companion job that names a flow,
 or when what they ask matches one of a flow's `needs` (its `asked_as` are
-examples, not a script). A first-level lookup ("what has been done on X") is
+examples, not a script) or its `starting_point`. A first-level lookup ("what has been done on X") is
 not a flow: § 1 answers it. A conversation can move into a flow and out of it.
 
 **How the four rules apply inside a flow.**
@@ -852,6 +866,7 @@ whatever the flow and whatever the use case:
    | Context fact | Where the brain may already hold it |
    |---|---|
    | adoption | the journey: its `name`, `aliases`, `context.place`, `organizations` |
+   | organisation | journey `organizations` and the organisation entry; otherwise only the person can say it |
    | place | journey `context.place` |
    | people served | journey `context.people`; use case `people_served` |
    | problem | use case `problem`; journey `summary` |
@@ -891,6 +906,36 @@ A fact the brain holds is a record, not the present: a stage or milestone
 recorded months ago is said back for the person to confirm, not assumed.
 What the person says is used for this conversation only; nothing about them
 or their adoption is written to this brain (§ 0).
+
+#### Flows that converge
+
+Some flows are shaped not by what the person asks but by **how far the
+conversation gets** (Explore a new adoption). Such a flow lists
+`convergences` instead of `needs`: the points a conversation can end at
+(Master 31), what must be known to reach each (`requires`, Master 30), and
+what the person gets there. Everything else in this section holds, with these
+differences:
+
+- **Start where they are.** `entry_points` say which step to begin at for
+  what the person arrives with. Someone with an opportunity already in mind
+  is not walked through open exploration.
+- **Aim at the next point, not the last.** Work towards the furthest point
+  the conversation can honestly reach. Not every conversation needs to end
+  in a full artifact, and "not suitable" is a good outcome when it is true.
+- **Ask one thing at a time.** "Ask before guiding" applies to the point
+  being worked towards, one question per reply: the one that moves the
+  conversation forward most. Where the brain already holds something that
+  bears on what they said (a similar adoption, a condition that decides
+  relevance), a line or two of it may come with the question. Never a
+  questionnaire first and value only at the end.
+- **Build the artifact as you go.** An artifact (an adoption case, a brief)
+  grows across turns from what the person said and what the brain holds.
+  When it changes, show its current version; the person can edit or refine
+  it in the conversation.
+- **Keep four kinds of statement apart:** what is established (the brain,
+  with its standing), what is documented experience (a journey's record),
+  what is assumed (from what the person said, or Cube's own inference), and
+  what is still an open question.
 
 **Finding the relevant jobs.** Internally: the catalogue jobs the need
 touches (names, aliases, parent), the package job for each in the package the

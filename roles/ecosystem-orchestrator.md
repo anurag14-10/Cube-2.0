@@ -38,6 +38,7 @@ From the Low-Resource Language AI material. A role, not a person: work is record
 
 **Flows**
 
+- [Explore a new adoption](../flows/explore-a-new-adoption.md)
 - [Get execution guidance](../flows/get-execution-guidance.md)
 
 **People**

@@ -193,6 +193,7 @@ Officer, or both.
 
 **Flows**
 
+- [Explore a new adoption](../flows/explore-a-new-adoption.md)
 - [Get execution guidance](../flows/get-execution-guidance.md)
 
 <!-- END GENERATED LINKS -->

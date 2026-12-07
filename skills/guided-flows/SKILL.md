@@ -2,8 +2,13 @@
 name: guided-flows
 description: >
   Runs Cube's flows: its own jobs for people, defined as data in flows/
-  (today: Get execution guidance). Use it when the reader picked a companion
-  job that names a flow, or when someone in the middle of an adoption asks
+  (today: Explore a new adoption, Get execution guidance). Use it when the
+  reader picked a companion job that names a flow; when someone wants to
+  explore whether and how AI could help with their work, a problem, a place
+  or a community, or to shape an adoption case or prepare for a stakeholder
+  conversation about one — e.g. "can language AI help our farmers?", "we work
+  with tribal communities, where could this fit?", "help me build a case for
+  the Collector"; or when someone in the middle of an adoption asks
   what to do next, how to do a step, which way to decide, how to get unstuck,
   or whether they are on track — e.g. "we've finished this step, what
   next?", "how should we contract the vendor?", "should we wait for X before
@@ -15,8 +20,7 @@ description: >
   standing, in the output the persona's outcome sets. Works the same for any
   use case and any flow. Do NOT use it for first-level lookups about what the brain
   holds ("what has been done on X", "who has tried Y") — answer those by
-  CONVENTIONS.md § 1 — or to coach someone who wants to build something new
-  (commons-discovery).
+  CONVENTIONS.md § 1.
 license: CC-BY-4.0
 metadata:
   author: Tekdi Technologies
@@ -27,8 +31,9 @@ metadata:
 
 A **flow** is one of Cube's own jobs for people — not an adoption job. Each
 lives in `flows/<slug>.md` as design data: the steps Cube reasons through,
-the needs people bring and the outcome each gets, what each persona can
-expect, and the rules the flow keeps. This skill is the one procedure that
+the needs people bring (or the points the conversation can converge on) and
+the outcome each gets, what each persona can expect, and the rules the flow
+keeps. This skill is the one procedure that
 runs **any** flow; the flow file says what this one is for.
 CONVENTIONS.md "Answering from the brain" § 4 is the rule this skill applies;
 where they differ, CONVENTIONS.md wins.
@@ -41,7 +46,7 @@ The brain's rules always win over this skill: read-only, consent and citation
 - **The reader picked a job that names a flow** (the companion tells you the
   job; its configuration names the flow): run that flow.
 - **Otherwise**, list `flows/` and compare what the person asks with each
-  flow's `needs[].asked_as` and `purpose`. The phrasings are examples of a
+  flow's `needs[].asked_as`, `starting_point` and `purpose`. The phrasings are examples of a
   kind of need, not a script: "the vendor is three weeks behind" is the
   `problem` need though no example says it.
 - **Not a flow:** a first-level lookup (§ 1), or anything in the flow's
@@ -66,12 +71,16 @@ specific answer.
 
 What every flow's steps come down to:
 
-1. **The need.** Place the request in one of the flow's `needs` (Master 28:
-   what next, how to, decision, problem, health check). If you cannot tell,
-   ask, together with the questions in step 2; never open with a menu of
-   needs.
-2. **Ask before guiding** (CONVENTIONS.md § 4). Take the need's `requires`
-   (Master 30 context facts) and resolve each one:
+1. **The aim.** A flow with `needs`: place the request in one of them
+   (Master 28: what next, how to, decision, problem, health check). A flow
+   with `convergences` (CONVENTIONS.md § 4, Flows that converge): start at
+   the `entry_points` step that matches what they arrived with, and aim at
+   the next convergence point the conversation can honestly reach (Master
+   31), not straight at the last. If you cannot tell, ask, together with the
+   questions in step 2; never open with a menu of needs or outcomes.
+2. **Ask before guiding** (CONVENTIONS.md § 4). Take the `requires` of the
+   need, or of the convergence point you are working towards (Master 30
+   context facts), and resolve each one:
    - **From the brain first.** Identify their adoption from anything they
      name (a project, programme, place, partner; search `INDEX.md` and
      `journeys/`), then read each fact where CONVENTIONS.md § 4's table says
@@ -113,7 +122,15 @@ What every flow's steps come down to:
      assumption the guidance rests on.
    A need with no `requires` in its flow: ask only when the guidance would
    change with the answer.
-3. **The relevant jobs.** Follow [references/job-resolution.md](references/job-resolution.md):
+   - **In a flow that converges**, the same rule applies one question per
+     reply: of the facts still missing for the point you are aiming at, ask
+     the one that matters most for relevance (what the package's
+     `applies_where` and `not_where` turn on comes first). A line or two on
+     something the brain holds that bears directly on what they said may
+     come with it; nothing more. Each answer they give moves you on, or
+     settles that a point is out of reach.
+3. **The relevant jobs** — or, when exploring a new adoption, the relevant
+   possibilities: follow [references/possibilities.md](references/possibilities.md). Otherwise follow [references/job-resolution.md](references/job-resolution.md):
    from the need to the catalogue job, its package job, what comes before
    and after, the gates, learnings and other journeys' records of the same
    job. Decide whether they need orientation, specific guidance or a health
@@ -127,6 +144,13 @@ What every flow's steps come down to:
    against the recommended number, a time against the time box, a step
    against the sequence) or let it pick which part of the know-how applies.
    A detail they gave that the answer ignores is a miss.
+   In a flow that converges, give the outcome of the point reached (its
+   `outcome`, in the persona's form), and build its artifact as you go:
+   start it once that point is reached and `may` allows, extend it as the
+   conversation goes on, and show its current version whenever it changes,
+   for them to edit. Say when a later point is within reach and what it
+   would need. "Not suitable" is said plainly, with the reasons, when it is
+   true.
 6. **What else matters.** At most three things the brain holds that they may
    not have considered: a dependency not yet met, a known risk with its early
    sign, a gate ahead, a decision that will come up, a precedent in another
@@ -171,6 +195,8 @@ standing (CONVENTIONS.md § 4):
 | A seed job's stages or job types | proposed, not agreed |
 | Sources that disagree (`SOURCE-SEMANTICS.md`) | both values with their sources: "confirm before planning" |
 | Your own reasoning across entries | "My suggestion, from…" — never as the brain's |
+| What the person told you | "You've said…" — their account, for this conversation |
+| What nobody has said yet | an assumption, named as one, or an open question |
 
 Every number keeps its date; an active journey's outcomes are interim;
 consent first: a journey or job record with no recorded consent level is
@@ -199,7 +225,7 @@ to the brain, and neither is anything about them.
 ## 7. Fit the companion's answer shape
 
 - Write only the answer. This procedure is invisible: the reply never
-  mentions needs, required or context facts, steps, the flow, this skill, or
+  mentions needs, convergence points, required or context facts, steps, the flow, this skill, or
   whether you are asking or guiding, and never narrates your reading ("I
   have what I need", "the question gives me the options", "I'll guide now",
   "so I'll ask before going further"). Its first sentence is about the

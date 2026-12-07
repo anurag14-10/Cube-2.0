@@ -14,7 +14,9 @@ description: >
   holds ("what has been done on X", "explain the package", "how did Nandurbar
   collect data"): answer those by CONVENTIONS.md as usual. Do NOT use it for
   help with an adoption already under way (what next, how to do a step, a
-  decision, a problem, are we on track): that is the guided-flows skill.
+  decision, a problem, are we on track), or for exploring whether and how
+  the initiative could help someone's work, problem or community and
+  building an adoption case: both are the guided-flows skill.
 license: CC-BY-4.0
 metadata:
   author: Tekdi Technologies
@@ -43,7 +45,9 @@ conversation. Check first:
   persona, citation) and ignore the rest of this skill.
 - **Do not apply it** to someone already executing an adoption who asks what
   to do next, how to do a step, which way to decide, how to get unstuck or
-  whether they are on track: load the `guided-flows` skill instead.
+  whether they are on track, nor to someone exploring whether the
+  initiative's approach could help their work or community, or building an
+  adoption case: load the `guided-flows` skill instead.
 - **Switch into it mid-conversation** if a lookup turns into "so how would we
   do this here?". Say in one plain line that you'd like to understand their
   situation first.

@@ -71,6 +71,9 @@ NESTED_VOCAB = [
     ("flows", "persona_outcomes", "typical_needs", "28"),
     ("flows", "persona_outcomes", "may", "29"),
     ("flows", "needs", "requires", "30"),
+    ("flows", "convergences", "point", "31"),
+    ("flows", "convergences", "requires", "30"),
+    ("flows", "persona_outcomes", "typical_points", "31"),
 ]
 
 # Edge fields on nested types -> the master their `roles` draw from.
@@ -341,6 +344,30 @@ def _check_flow(schema: dict, ents: dict, fm: dict, rel: str, out: list) -> None
         elif ids.index(sid) != i:
             out.append(("warn", "flow-step-id-repeated", rel, f"step id `{sid}` is used more than once"))
 
+    # A flow is shaped either by what people ask (needs) or by where the
+    # conversation ends (convergences); with neither, Cube has nothing to aim at.
+    if _blank(fm.get("needs")) and _blank(fm.get("convergences")):
+        out.append(("error", "flow-without-aim", rel,
+                    "a flow needs `needs` (what people ask) or `convergences` (where the conversation ends)"))
+
+    # A convergence point is described once, and says what must be known to
+    # give its outcome, as a need does.
+    points = [str(c.get("point") or "") for c in _entries(fm.get("convergences"))]
+    for point in sorted({c for c in points if c and points.count(c) > 1}):
+        out.append(("warn", "flow-convergence-repeated", rel, f"convergence `{point}` is described more than once"))
+    for i, c in enumerate(_entries(fm.get("convergences"))):
+        if _blank(c.get("requires")):
+            out.append(("warn", "flow-convergence-without-requires", rel,
+                        f"`convergences[{i}]` ({c.get('point') or 'unnamed'}) does not say which context facts "
+                        "(Master 30) must be known to give its outcome"))
+
+    # An entry point starts at one of the flow's own steps.
+    for i, e in enumerate(_entries(fm.get("entry_points"))):
+        b = str(e.get("begin_at") or "")
+        if not b or b not in ids:
+            out.append(("warn", "flow-entry-unknown-step", rel,
+                        f"`entry_points[{i}].begin_at` is `{b or 'blank'}`, which is not a step id"))
+
     # A need is described once, and says what Cube must know before guiding on
     # it (CONVENTIONS.md § 4, "Ask before guiding"); without that, Cube guides
     # blind or asks for everything.
@@ -359,6 +386,7 @@ def _check_flow(schema: dict, ents: dict, fm: dict, rel: str, out: list) -> None
     for where, items in (
         *((f"steps[{i}].reads", s.get("reads")) for i, s in enumerate(_entries(fm.get("steps")))),
         *((f"needs[{i}].draws_on", n.get("draws_on")) for i, n in enumerate(_entries(fm.get("needs")))),
+        *((f"convergences[{i}].draws_on", c.get("draws_on")) for i, c in enumerate(_entries(fm.get("convergences")))),
     ):
         for ref in _as_list(items):
             parts = str(ref).split(".")
