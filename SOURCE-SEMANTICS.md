@@ -80,8 +80,12 @@ journeys until contributors are asked for them directly.
   against $200K–500K per language. Do not quote one as the figure.
 - **Dataset minimums disagree.** Bhili practical minimum ~300 hrs audio and
   200K translation pairs (package); Gate 1 practical minimum ≈60–100 hrs and
-  25,000–40,000 sentences (checklist); Maharashtra 250–350 hrs and
-  1.5–2.5 lakh pairs by speaker band (district deck).
+  25,000–40,000 sentences (checklist #76); Maharashtra 250–350 hrs and
+  1.5–2.5 lakh pairs by speaker band (district deck). The deck's slide
+  heads its columns "<5L / >5L speakers" but labels them "> 3L / < 3 L";
+  the brain follows the 3 lakh labels, as the deck's language table does.
+  Give the target that fits the language's band, name the other figures with
+  their sources, and say to confirm which applies before planning.
 - **Deck quality labels are misordered.** The decks list Must / Good / Great
   quality as "Low / Good / Average"; V5 corrects it to Low / Average / Good.
 - **Ecosystem-wide figures are not journey figures.** "350+ hours collected",

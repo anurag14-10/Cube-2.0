@@ -33,12 +33,16 @@ recommended_approach: 'Layer 1: the vendor''s own first-pass validation, in its 
   recalibrate annotators. One programme office sets the rubric, guidelines and metadata schema for every
   team.'
 done_when:
-- Gate 1 signed off by the Super Reviewer
+- Super Reviewer's audit of the pilot batch, on a contract separate from the vendor's (checklist item 50)
+- A pool of five to ten trained validators in place (checklist items 67 and 73)
+- Gate 1 signed off by the Super Reviewer (checklist item 76)
 known_risks:
 - risk: Vendor grades its own work
   early_sign: Super Reviewer contracted through the vendor
 - risk: Quality checked only at the end
-  early_sign: No rejection-rate figures per layer before collection ends
+  early_sign: No rejection-rate figures per layer before collection ends (checklist items 59 and 65)
+- risk: Language-expert bottleneck (checklist item 73)
+  early_sign: Validator pool thinner than five to ten in months 4–6 of full collection (checklist item 67)
 learnings:
 - embed-quality-checks-throughout
 evidence:
@@ -58,8 +62,12 @@ sources:
   date: '2026-12-02'
   ref: 'Voice & Language AI in Action: lived experiences in building AI for low-resource languages (EkStep
     know-how sharing deck)'
+- source: initiative_material
+  method: document
+  date: '2026-12-07'
+  ref: 'Tribal Language Data Collection Checklist (MahaPMU), Master Checklist sheet: Stages 6–7 (#49–#50, #56–#59, #65, #67, #73, #76), item by item'
 logged_on: '2026-12-02'
-last_updated: '2026-12-02'
+last_updated: '2026-12-07'
 ---
 
 # Run two independent layers of review
@@ -70,6 +78,21 @@ recommendation from a draft package resting on one journey — not a record of
 anything done.
 
 Layer 1: the vendor's own first-pass validation, in its scope. Layer 2: an independent Super Reviewer (university linguist, Tribal Research Institute or credentialed expert) on a separate government contract. Data moves Audio Contributor → Transcriber → Validator → Super Reviewer (and Translator → Validator → Super Reviewer); rejections go back with specific correction guidance, and audit findings recalibrate annotators. One programme office sets the rubric, guidelines and metadata schema for every team.
+
+## In the district checklist
+
+Item numbers are the MahaPMU checklist's (#). Validators are identified once
+collection formally starts (#11). In the pilot, the vendor runs first-pass
+QC (#49) and the Super Reviewer audits a sample against the standard rubric
+on a separate contract, so no party grades its own work (#50). In full
+collection: escalation at every handoff of the chain (#56); rejections go
+back with specific correction guidance (#57); audit findings recalibrate
+contributors and annotators (#58); rejection rate at each layer tracked
+weekly, separately from progress (#59); rejection-rate trends reviewed in
+months 2–3, adjusting training where dialect confusion appears (#65); the
+validator pool checked against the five-to-ten target in months 4–6 (#67),
+because one language expert is a bottleneck (#73). Gate 1 is the Super
+Reviewer's sign-off (#76).
 
 ---
 

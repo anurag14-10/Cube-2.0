@@ -8,7 +8,7 @@ comes_after:
 - low-resource-language-ai-india--choose-and-define-the-use-cases
 - low-resource-language-ai-india--secure-a-lasting-owner
 time_box:
-  duration: Weeks 1–2
+  duration: Weeks 1–2 (checklist Stage 1, items 7–13)
   starts: after the language is confirmed
 raci:
 - slug: district-collector
@@ -32,7 +32,7 @@ alternatives:
     departments
   when: Several departments must hold the ground between phases
 done_when:
-- Departmental order issued and circulated
+- Departmental order issued and circulated (checklist items 10 and 13)
 - Review cadence running from day one
 known_risks:
 - risk: No urgency; the work drifts
@@ -51,8 +51,22 @@ sources:
   method: document
   date: '2026-12-02'
   ref: 'Language AI in your district: who does what, and by when (Raigad district workshop deck)'
+- source: initiative_material
+  method: document
+  date: '2026-12-07'
+  ref: 'Tribal Language Data Collection Checklist (MahaPMU), Master Checklist sheet: Stage 1 (#7–#13) and the Stage 7 reviews (#61–#63), item by item'
+- source: initiative_material
+  method: document
+  date: '2026-12-07'
+  ref: 'Language AI in your district (Raigad district workshop deck), slides "The review process" and
+    "Weeks 5 onwards: Data Collection Process starts"'
+- source: initiative_material
+  method: document
+  date: '2026-12-07'
+  ref: 'Voice AI: Low-Resource Language AI Adoption Package — India Version, V5 (28 Oct 2026), section
+    7.1 (standing review cadence)'
 logged_on: '2026-12-02'
-last_updated: '2026-12-02'
+last_updated: '2026-12-07'
 ---
 
 # Name the Nodal Officer and issue the departmental order
@@ -63,6 +77,27 @@ recommendation from a draft package resting on one journey — not a record of
 anything done.
 
 The champion personally names the Nodal Officer by post and issues a formal departmental order that sets the review mechanism: weekly (Nodal Officer, team and community), fortnightly (Collector), monthly (Line Secretary). The PMU sets up one coordination channel and walks each Nodal Officer through the checklist. The champion's time: 10–12 hours a week for the first 3–4 weeks, then 5–6.
+
+## The review cadence the order sets
+
+Checklist item numbers (#) are the MahaPMU checklist's; the package section
+is V5's.
+
+| Review | Chaired by | Covers |
+|---|---|---|
+| Weekly (#61) | Nodal Officer, with the project team and wider community | Collection progress, backlog through the review chain, dashboard figures for progress and quality |
+| Fortnightly (#62) | District Collector | Progress, resolution of escalated issues, and accountability |
+| Monthly (#63) | Line Secretary | Progress, outcomes and priorities across all district language projects |
+
+From the checklist (#10, #61–#63), the package (7.1) and the Raigad deck
+("The review process"). The order should be issued in week 1 or 2: a verbal
+understanding does not survive a transfer (#10). The Nodal Officer
+escalates what needs the Collector's input; the Collector chairs the
+fortnightly review and signs off at key milestones (Raigad deck, "Weeks 5
+onwards"). During full collection the checklist adds checks by month — see
+[Collect: reviews during full
+collection](low-resource-language-ai-india--get-the-data-right.md#reviews-during-full-collection).
+The cadence continues as maintenance after the foundation phase (#100).
 
 ---
 

@@ -8,7 +8,7 @@ comes_after:
 - low-resource-language-ai-india--lead-and-govern-the-initiative
 - low-resource-language-ai-india--understand-the-people-served
 time_box:
-  duration: Weeks 2–4
+  duration: Weeks 2–4 (checklist Stage 2)
   starts: after the Nodal Officer is named
 raci:
 - slug: district-collector
@@ -26,11 +26,15 @@ recommended_approach: The Collector personally chairs the first meeting with eld
   resources, resourceful people and preservation wishes. Clear "who hears my voice, can I withdraw" openly;
   frame contribution as pride and livelihood.
 done_when:
-- At least the first of three to four meetings held by the Collector in person
-- Directory of experts and willing contributors
+- At least the first of three to four meetings held by the Collector in person (checklist item 22)
+- Directory of experts and willing contributors (checklist item 17)
 known_risks:
 - risk: Rushed trust-building
-  early_sign: Meetings compressed under timeline pressure — the most common cause of later delay
+  early_sign: Meetings compressed under timeline pressure — the most common cause of later delay (checklist
+    item 16)
+- risk: The community cannot agree on script or dialect
+  early_sign: Disagreement still open after the meetings — escalate to the Linguistic Expert at once (checklist
+    item 21)
 - risk: Community disengages midway
   early_sign: Falling contributor activity after launch
 learnings:
@@ -49,8 +53,12 @@ sources:
   method: document
   date: '2026-12-02'
   ref: 'Voice AI: Low-Resource Language AI Adoption Package — India Version, V5 (28 Oct 2026)'
+- source: initiative_material
+  method: document
+  date: '2026-12-07'
+  ref: 'Tribal Language Data Collection Checklist (MahaPMU), Master Checklist sheet: Stage 2 (#14–#22), item by item'
 logged_on: '2026-12-02'
-last_updated: '2026-12-02'
+last_updated: '2026-12-07'
 ---
 
 # Convene the community in person, three to four times
@@ -61,6 +69,23 @@ recommendation from a draft package resting on one journey — not a record of
 anything done.
 
 The Collector personally chairs the first meeting with elders, language experts, tribal welfare associations, authors and researchers, and budgets three to four in all. Spread word through newspapers and local channels. Extract script preference, starting dialect, concerns, existing resources, resourceful people and preservation wishes. Clear "who hears my voice, can I withdraw" openly; frame contribution as pride and livelihood.
+
+## In the district checklist (Stage 2)
+
+The Collector personally convenes and chairs the first meeting — in person,
+not a Nodal Officer's invitation (#14); word spreads through newspapers and
+local channels (#15). Budget three to four meetings in all, and do not
+compress them under timeline pressure: rushed community trust-building is
+the single most common cause of later delay (#16). The meetings bring out
+script preference, the dialect to start with, concerns, existing resources,
+resourceful people, preservation wishes and a directory of experts and
+willing contributors (#17); the team collects what already exists with the
+community (#18). The script and dialect call that follows is the Linguistic
+Expert's (#20); if the community cannot agree quickly, escalate to the
+Linguistic Expert at once (#21) — see [Record the script and dialect
+decision](low-resource-language-ai-india--decide-script-and-dialect.md).
+Done when at least the first of the three to four meetings is held and the
+script and dialect are confirmed in writing (#22).
 
 ---
 

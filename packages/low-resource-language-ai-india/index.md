@@ -73,19 +73,21 @@ gates:
   - low-resource-language-ai-india--set-up-the-review-chain
   criteria: The phase-wise dataset is collected and validated through the full chain (Audio Contributor
     → Annotator/Transcriber/Translator → Validator → Super Reviewer) and meets scale and diversity targets.
-    Signed off by the Super Reviewer.
+    Signed off by the Super Reviewer. District checklist item 76, end of Stage 7; practical minimum ≈60–100
+    hrs speech and 25,000–40,000 translated sentences.
 - id: G2
   name: Model Building Complete
   after_jobs:
   - low-resource-language-ai-india--build-and-test-the-solution
   criteria: ASR, NMT and TTS models trained and meeting the WER, BLEU and MOS thresholds. Technical partner,
-    audited by the Quality PMU.
+    audited by the Quality PMU. District checklist item 81, end of Stage 8.
 - id: G3
   name: Application Integration & Feedback Complete
   after_jobs:
   - low-resource-language-ai-india--steer-the-pilot-and-decide-on-scale
   criteria: Current model version live and usable by the public; a use-case acceptance test passed; usage
-    gaps fed into the next round. Repeats every cycle; signed off by the Core Application Owner.
+    gaps fed into the next round. Repeats every cycle; signed off by the Core Application Owner. District
+    checklist item 95; two complete Gate 3 cycles are the definition of done (item 96).
 assets:
 - title: Tribal Language Data Collection Checklist (Stages 0–12)
   kind: checklist
@@ -143,8 +145,13 @@ sources:
   method: document
   date: '2026-12-02'
   ref: 'Voice and Language AI Review: March 2027 aspiration (EkStep deck)'
+- source: initiative_material
+  method: document
+  date: '2026-12-07'
+  ref: 'Tribal Language Data Collection Checklist (MahaPMU), Master Checklist sheet: Stages 0–12, items
+    #1–#101, and the three gates (#76, #81, #95–#96)'
 logged_on: '2026-12-02'
-last_updated: '2026-12-02'
+last_updated: '2026-12-07'
 ---
 
 # Low-Resource Language AI Adoption Package — India Version
@@ -169,6 +176,31 @@ sign-off. It runs as a loop: model building feeds data gaps back to
 collection; deployment feeds usage gaps back to model building. Collect in 2–3
 tranches, updating and testing the models after each.
 
+## The district checklist
+
+The MahaPMU district checklist (Master Checklist sheet, items #1–#101)
+breaks the work into Stages 0–12. Package jobs cite its item numbers as
+"checklist #n".
+
+| Stage | Items | Carried in |
+|---|---|---|
+| 0 Readiness and language confirmation, week 1 | #1–#6 | [Commit a deployment application](package-jobs/low-resource-language-ai-india--choose-and-define-the-use-cases.md), [Confirm an institutional anchor](package-jobs/low-resource-language-ai-india--secure-a-lasting-owner.md), [Profile the language](package-jobs/low-resource-language-ai-india--understand-the-people-served.md) |
+| 1 Team mobilisation and departmental order, weeks 1–2 | #7–#13 | [Name the Nodal Officer and issue the order](package-jobs/low-resource-language-ai-india--lead-and-govern-the-initiative.md), [Identify the community roles](package-jobs/low-resource-language-ai-india--build-the-team-and-capability.md) |
+| 2 Community engagement and script/dialect decision, weeks 2–4 | #14–#22 | [Convene the community](package-jobs/low-resource-language-ai-india--win-community-support.md), [Record the script and dialect decision](package-jobs/low-resource-language-ai-india--decide-script-and-dialect.md) |
+| 3 Scope, vendor selection and work order, weeks 4–6 | #23–#30 | [Scope collection and contract the agency](package-jobs/low-resource-language-ai-india--work-with-the-right-technology-partners.md) |
+| 4 Language survey, typically 1–2 months | #31–#38 | [Profile the language](package-jobs/low-resource-language-ai-india--understand-the-people-served.md); open script questions in [the script decision](package-jobs/low-resource-language-ai-india--decide-script-and-dialect.md) |
+| 5 Standards creation, typically 1–2 months | #39–#46 | [Record the script and dialect decision](package-jobs/low-resource-language-ai-india--decide-script-and-dialect.md) |
+| 6 Pilot collection, typically 1 month | #47–#53 | [Collect](package-jobs/low-resource-language-ai-india--get-the-data-right.md) |
+| 7 Full collection, annotation and validation, typically 6–9 months; Gate 1 | #54–#76 | [Collect](package-jobs/low-resource-language-ai-india--get-the-data-right.md), [Two layers of review](package-jobs/low-resource-language-ai-india--set-up-the-review-chain.md), [Track progress and quality](package-jobs/low-resource-language-ai-india--measure-results.md) |
+| 8 Model building and benchmarking; Gate 2 | #77–#81 | [Build, benchmark, host, integrate and field-test](package-jobs/low-resource-language-ai-india--build-and-test-the-solution.md) |
+| 9 Hosting (open release) | #82–#85 | same |
+| 10 Application integration and field testing, ~2 weeks | #86–#91 | same |
+| 11 Use-case acceptance and sign-off; Gate 3 | #92–#96 | [Accept the use case](package-jobs/low-resource-language-ai-india--steer-the-pilot-and-decide-on-scale.md) |
+| 12 Sustaining, ongoing | #97–#101 | [Sustain](package-jobs/low-resource-language-ai-india--keep-it-running-and-improving.md) |
+
+The checklist's stages are finer than the package's six (its Stage 1, data
+collection, is the checklist's Stages 4–7, each named "Data Collection —").
+
 What "solved" looks like: at 3 months a keyword-spotting model (20–30 terms,
 roughly 200–500 examples each) in a pilot service; at 6 months a live voice
 service answering in the language, with some errors; at 12 months dataset and
@@ -192,7 +224,9 @@ Quality = share of users rating the call as pass. Estimates for languages of
 Speaker mix: ages 6–18 20%, 18–45 40%, 45–60 30%, 60+ 10%; read 10%,
 spontaneous 45%, conversational 45%; generic 70%, domain 30%; 50% telephony;
 gender 50:50. Practical minimum for a zero-resource language like Bhili: about
-300 hours of audio and 200K translation pairs.
+300 hours of audio and 200K translation pairs. All of this is the package's
+section 3.4. Gate 1's practical minimum in the district checklist is lower:
+≈60–100 hours of speech and 25,000–40,000 translated sentences (#76).
 
 Maharashtra's district deck sets its own targets: above 3 lakh speakers, 250
 hrs speech, 25 hrs studio, 1,50,000 translation pairs, 20,000 glossary terms;

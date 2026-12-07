@@ -27,7 +27,7 @@ done_when:
 - Dashboards show progress and quality side by side
 known_risks:
 - risk: Healthy progress hides failing quality
-  early_sign: Volume reported without demographic breakdown
+  early_sign: Volume reported without demographic breakdown (checklist items 59 and 66)
 sources:
 - source: initiative_material
   method: document
@@ -38,8 +38,13 @@ sources:
   date: '2026-12-02'
   ref: 'Tribal Language Data Collection Checklist (Checklist of DC Meeting – MahaPMU: Master Checklist,
     DC Checklist, task sheets, agenda)'
+- source: initiative_material
+  method: document
+  date: '2026-12-07'
+  ref: 'Tribal Language Data Collection Checklist (MahaPMU), Master Checklist sheet: Stage 7 (#59, #65–#69),
+    item by item'
 logged_on: '2026-12-02'
-last_updated: '2026-12-02'
+last_updated: '2026-12-07'
 ---
 
 # Track progress and quality separately
@@ -50,6 +55,19 @@ recommendation from a draft package resting on one journey — not a record of
 anything done.
 
 Progress (Nodal Officer, weekly): hours and sentences against target, contributors onboarded, milestones against plan. Quality (Quality PMU and Super Reviewer, at every gate): rejection rate per layer, diversity-gate compliance, then WER, BLEU and MOS once a model exists. Review both together; the Collector scrutinises diversity, not just volume.
+
+## In the district checklist (Stage 7)
+
+Progress and quality metrics are tracked every week, separately — a project
+can be fully on schedule and still collecting the wrong thing (#59). What the
+reviews look at shifts with the month of full collection: rejection-rate
+trends in months 2–3 (#65); diversity-gate compliance in the Collector's
+fortnightly review, not just volume, and the validator pool against the
+five-to-ten target in months 4–6 (#66, #67); the Gate 1 documentation in
+months 6–9 (#69). Who chairs which review and what each covers: [Collect:
+reviews during full
+collection](low-resource-language-ai-india--get-the-data-right.md#reviews-during-full-collection).
+Item numbers are the MahaPMU checklist's (Master Checklist sheet).
 
 ---
 
