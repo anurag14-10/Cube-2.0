@@ -438,7 +438,7 @@ entities:
       cube_actions:        { type: list, list_vocab: "17" }
       offered_to:          { type: list, list_ref: personas }  # who the flow is designed for
       steps:               { type: list }                    # [{id, name, does, reads: [type.field]}], in order; internal to Cube
-      needs:               { type: list }                    # [{need (master 28), asked_as: [..], outcome, draws_on: [type.field]}]
+      needs:               { type: list }                    # [{need (master 28), asked_as: [..], requires: [master 30], outcome, draws_on: [type.field]}]
       persona_outcomes:    { type: list }                    # [{persona (one of offered_to), typical_needs: [master 28], outcome, artifacts: [..], may (master 29)}]
       design_rules:        { type: list }                    # what Cube keeps to in every run of the flow
       converges_when:      { type: list }                    # what is true when a run of the flow has done its job
@@ -691,6 +691,16 @@ vocabularies:
     - "Deliver"
     - "Discover"
     - "Operate"
+  "30":
+    - "adoption"
+    - "constraint"
+    - "current step"
+    - "options"
+    - "people served"
+    - "place"
+    - "problem"
+    - "symptom"
+    - "trigger"
   "4":
     - "primary"
     - "secondary"

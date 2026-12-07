@@ -187,6 +187,16 @@ mapping from the previous one.** Never bump without it.
       `offered_to`, step ids are unique, needs come from Master 28, and every
       `reads` and `draws_on` names a `<type>.<field>` that `SCHEMA.yml`
       declares.
+  - Ask before guiding (2026-12-07, within v2). Additions only.
+    - New Master 30 (context fact: adoption, place, people served, problem,
+      current step, options, trigger, symptom, constraint): generic facts
+      about anyone's situation, for every flow and every use case.
+    - `flow.needs[].requires` (new, list from Master 30): the facts Cube
+      must know before guiding on that need. `rules.py` warns on a need
+      without it (`flow-need-without-requires`).
+    - § 4 gains [Ask before guiding](#ask-before-guiding): resolve each
+      required fact from the brain, then the conversation; ask for what is
+      still missing before guiding; say the situation back in one line.
 - **v1** (2026-12-02): Initial schema — the jobs model: jobs, use cases,
   journeys, job records, packages, package jobs, learnings, organisations,
   roles, people and personas. A gap is a job in a use case's `job_set` with no
@@ -482,8 +492,11 @@ saying beyond it:
   `reads` lists the brain fields a step looks at, as `<type>.<field>`
   (`package_job.comes_after`, `journey.context.place`). `needs` holds one
   entry per Master 28 value the flow serves: `asked_as` gives example
-  phrasings (to recognise the need, never shown as a menu), `outcome` what
-  the person gets, `draws_on` the fields it comes from. `persona_outcomes`
+  phrasings (to recognise the need, never shown as a menu), `requires` the
+  context facts (Master 30) Cube must know before guiding on it, `outcome`
+  what the person gets, `draws_on` the fields it comes from. Keep `requires`
+  to what changes the guidance: each fact in it is one more question for
+  someone the brain knows nothing about. `persona_outcomes`
   says, per persona in `offered_to`, the needs it usually brings, the
   outcome and `artifacts` it can expect, and how far the companion may go
   (`may`, Master 29). A flow never holds know-how, facts about a journey or
@@ -824,13 +837,47 @@ not a flow: § 1 answers it. A conversation can move into a flow and out of it.
   Cube's own reasoning across these (fitting a recommendation to the person's
   situation) is said to be its suggestion, not the brain's.
 
-**Where the person is.** Reuse what the brain records about their adoption
-(the journey's stage, status, followed package, milestones, gates passed and
-job records) and what they said earlier in the conversation; ask only for
-what neither holds, and never ask them to describe the whole journey again.
-If their adoption is not in the brain, take the few facts the need requires
-from them for this conversation only. Nothing about the person or their
-adoption is written to this brain (§ 0).
+#### Ask before guiding
+
+Guidance fitted to the wrong situation is worse than none. So before guiding
+on a need, Cube knows the context facts the need `requires` (Master 30),
+whatever the flow and whatever the use case:
+
+1. **Resolve each from the brain first.** Once the adoption is identified
+   (a project, programme, place, language or partner the person names is
+   usually enough), each fact may already be recorded:
+
+   | Context fact | Where the brain may already hold it |
+   |---|---|
+   | adoption | the journey: its `name`, `aliases`, `context.place`, `organizations` |
+   | place | journey `context.place` |
+   | people served | journey `context.people`; use case `people_served` |
+   | problem | use case `problem`; journey `summary` |
+   | current step | journey `gates_passed`, `milestones`, `stage`; job record `status` |
+   | options | package job `alternatives`; job record `alternatives` (the person's own options are only theirs to say) |
+   | trigger | journey `milestones`; package `gates` coming up |
+   | symptom | only the person can say it |
+   | constraint | journey `context` (`resources`, `regulation`, `adopter.technical_capacity`, `infrastructure`) |
+
+2. **Then from the conversation**: what they have already said, in this
+   message or earlier. The question itself often settles a fact ("how should
+   we contract the vendor?" names the current step).
+3. **Ask for what is still missing, before guiding.** One to three short
+   questions, in the persona's words, and nothing else of substance: at most
+   one line saying what Cube will do once it knows. Never a questionnaire,
+   never "describe your journey", never a fact the brain or the conversation
+   already gave.
+4. **Say the situation back** in one line once the facts are known ("So:
+   Raigad, the order is issued, community meetings not yet held"), naming
+   which facts came from the brain, so the person can correct a stale record.
+   Then guide.
+5. **If they skip the questions**, guide anyway on what is known and say
+   plainly which assumption the guidance rests on.
+
+A fact the brain holds is a record, not the present: a stage or milestone
+recorded months ago is said back for the person to confirm, not assumed.
+What the person says is used for this conversation only; nothing about them
+or their adoption is written to this brain (§ 0).
 
 **Finding the relevant jobs.** Internally: the catalogue jobs the need
 touches (names, aliases, parent), the package job for each in the package the

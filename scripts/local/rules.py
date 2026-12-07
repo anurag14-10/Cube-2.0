@@ -70,6 +70,7 @@ NESTED_VOCAB = [
     ("flows", "needs", "need", "28"),
     ("flows", "persona_outcomes", "typical_needs", "28"),
     ("flows", "persona_outcomes", "may", "29"),
+    ("flows", "needs", "requires", "30"),
 ]
 
 # Edge fields on nested types -> the master their `roles` draw from.
@@ -340,10 +341,17 @@ def _check_flow(schema: dict, ents: dict, fm: dict, rel: str, out: list) -> None
         elif ids.index(sid) != i:
             out.append(("warn", "flow-step-id-repeated", rel, f"step id `{sid}` is used more than once"))
 
-    # A need is described once.
+    # A need is described once, and says what Cube must know before guiding on
+    # it (CONVENTIONS.md § 4, "Ask before guiding"); without that, Cube guides
+    # blind or asks for everything.
     needs = [str(n.get("need") or "") for n in _entries(fm.get("needs"))]
     for need in sorted({n for n in needs if n and needs.count(n) > 1}):
         out.append(("warn", "flow-need-repeated", rel, f"need `{need}` is described more than once"))
+    for i, n in enumerate(_entries(fm.get("needs"))):
+        if _blank(n.get("requires")):
+            out.append(("warn", "flow-need-without-requires", rel,
+                        f"`needs[{i}]` ({n.get('need') or 'unnamed'}) does not say which context facts "
+                        "(Master 30) Cube must know before guiding on it"))
 
     # `reads` and `draws_on` name brain fields as <type>.<field>[.<part>]; a
     # name that resolves to nothing sends Cube looking for a field no entry has.

@@ -376,3 +376,23 @@ proposal is for a person to use or approve (rule 10).
 - Answer — answers from the brain; makes nothing for the reader to keep
 - Draft — also drafts a document the reader will finish and own
 - Propose — also proposes a change to the brain's know-how, for the owning team to approve
+
+---
+
+## 30. Context fact
+
+A fact about a person's situation that a flow may need before it can guide
+them (`flow.needs[].requires`). Added 2026-12-07 (within schema v2). The
+values are generic on purpose: they describe any adoption in any use case,
+so every flow draws on the same list. CONVENTIONS.md § 4 says where in the
+brain each may already be recorded, and when Cube asks for one.
+
+- adoption — which adoption this is: the project, programme or place it runs in
+- place — where it is: country, state, district or area
+- people served — who it is for, and who could be left out
+- problem — what goes wrong today, and for whom
+- current step — the step they are on, or the last one they finished
+- options — the choices they are weighing
+- trigger — what makes this come up now: a deadline, a review, a request
+- symptom — what is going wrong in the work, and since when
+- constraint — the limit that shapes the answer: budget, time, people, policy, technology
