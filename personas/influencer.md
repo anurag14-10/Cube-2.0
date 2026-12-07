@@ -158,4 +158,8 @@ showed, what they could not answer, what happened after the government said yes.
 
 - [NGO Lead](../roles/ngo-lead.md)
 
+**Flows**
+
+- [Get execution guidance](../flows/get-execution-guidance.md)
+
 <!-- END GENERATED LINKS -->

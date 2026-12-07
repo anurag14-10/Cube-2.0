@@ -552,6 +552,11 @@ role_masters:
 # Nothing here may point outside the brain.
 external_edges: []
 
+# Folders that hold no entities, on purpose. `skills/` holds the brain's own
+# skills (guided-flows, commons-discovery), which the companion loads; they are
+# instructions for reading the brain, not records in it.
+excluded_paths: [skills]
+
 # The controlled vocabularies from MASTERS.md. Generated -- edit MASTERS.md and
 # run scripts/sync_schema_vocab.py; CI's --check fails when they drift.
 vocabularies:

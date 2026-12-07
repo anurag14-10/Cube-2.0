@@ -146,4 +146,8 @@ seen lost.
 
 - [Ecosystem Orchestrator](../roles/ecosystem-orchestrator.md)
 
+**Flows**
+
+- [Get execution guidance](../flows/get-execution-guidance.md)
+
 <!-- END GENERATED LINKS -->
