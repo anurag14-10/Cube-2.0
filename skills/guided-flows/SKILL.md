@@ -162,7 +162,12 @@ to the brain, and neither is anything about them.
 
 ## 7. Fit the companion's answer shape
 
-- Write only the answer; no narration of your tool calls or of the steps.
+- Write only the answer; no narration of your tool calls or of the steps,
+  and no line about having enough to answer.
+- If you introduce yourself, say where your knowledge comes from in the
+  reader's register: for `plain`, "real projects in districts and a
+  step-by-step guide", never "use case", "journeys", "package" or any of the
+  persona's `avoid_terms`.
 - If the companion closes answers with one thing worth considering, use it
   for the most important open item from the converge step; if it offers
   follow-up questions, make them the person's natural next moves in this

@@ -214,8 +214,9 @@ persona_outcomes:
   - what next
   outcome: 'In everyday words: what the government would need to do next, and who could run the work once
     it says yes. Anything deeper is for the people running the adoption.'
-  artifacts: []
-  may: Answer
+  artifacts:
+  - One-page note to show a government official
+  may: Draft
 design_rules:
 - Execution guidance is not a project management or compliance tracking system — no task status, deadlines,
   reminders or compliance checks.
@@ -258,8 +259,8 @@ sources:
 - source: cube_design_docs
   method: derived
   date: '2026-12-07'
-  ref: Persona outcomes and artifacts derived from each persona's trying_to_do, user_story, wants_to_see and
-    must_ fields
+  ref: Persona outcomes and artifacts derived from each persona's trying_to_do, user_story, wants_to_see,
+    offer_next and must_ fields
 - source: conversation
   method: stated
   date: '2026-12-07'
