@@ -19,6 +19,21 @@ established.
   not agreed. Seeded with `state: draft`.
 - **"Know and clarify"** in the persona doc covers two Cube actions, Know and
   Clarify (Master 17).
+- **"Jobs" in the "Low Resource Language AI – Jobs" doc** (read 2026-12-07)
+  are Cube's own jobs for people — "Explore a new adoption" and "Get
+  execution guidance" — not the adoption jobs in `jobs/`. The brain records
+  them as **flows** (`flows/`). Where that doc says "the relevant Jobs
+  framework", it does mean the adoption jobs.
+- **"Vaani"** in that doc is the Low Resource Language AI team's companion;
+  a flow is written for any companion, so flows say "Cube".
+- **"Approved Know-How"** in that doc: the brain has no approved package or
+  learning yet (the package is `draft`, every learning `emerging`). Decided
+  2026-12-07: guidance draws on all the know-how the brain holds, each piece
+  said with its standing (CONVENTIONS.md § 4), rather than only approved
+  content.
+- **"Help connect the user with someone who can assist"**: decided
+  2026-12-07 that, for now, Cube acknowledges the gap and suggests raising it
+  with the initiative team, without naming anyone.
 - **"The three primary users"** — the persona doc's link title says three; its
   current text describes four (Adopter, PMU, Orchestrator, Influencer). The
   Influencer was added on 2 Dec and rests on one description alone.

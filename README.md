@@ -17,6 +17,7 @@ packages/<slug>/package-jobs/<pjob>.md ──job──▶ jobs/           (a job
 learnings/ ──job──▶ jobs/, ──supporting_job_records──▶ job records
 offers/ ──organization──▶ organizations/        terms/ (glossary)
 roles/, people/, personas/ support the rest
+flows/ ──offered_to──▶ personas/     (how Cube guides people; run by skills/guided-flows)
 ```
 
 Links point one way (child to parent, specific to general); the reverse view is
@@ -32,6 +33,7 @@ package job inside its package's folder.
 | [`MASTERS.md`](MASTERS.md) | Every controlled vocabulary (stages, work areas, job types, statuses…) |
 | [`SOURCES.md`](SOURCES.md), [`SOURCE-SEMANTICS.md`](SOURCE-SEMANTICS.md) | What the brain may consult, and what each source means here |
 | [`INDEX.md`](INDEX.md) | Every entity, one line each — check it before creating anything |
+| [`skills/`](skills/) | The brain's own skills, which the companion loads: `guided-flows` runs any flow in `flows/`; `commons-discovery` coaches problem-first discovery |
 | `jobs.md`, `journeys.md`, … | Generated index pages, one per type |
 
 ## What it holds today (2 Dec 2026)

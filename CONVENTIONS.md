@@ -6,11 +6,13 @@ teammate can follow them without a particular assistant installed.
 every controlled vocabulary. Where this file and `SCHEMA.yml` disagree, fix one
 of them — never leave both.
 
-This file covers three things: how knowledge is **written** to the brain (most
+This file covers four things: how knowledge is **written** to the brain (most
 sections below), how agents **read** it and Cube **answers** from it (see
 [Reading and answering rules](#reading-and-answering-rules-proposed-brain-core)
-and [Answering from the brain](#answering-from-the-brain)), and what is **not**
-wiki content (see [Memory is not wiki content](#memory-is-not-wiki-content-proposed-brain-core)).
+and [Answering from the brain](#answering-from-the-brain)), how Cube **guides**
+someone through one of its own jobs (see
+[§ 4, Flows](#4-flows-guiding-someone-through-one-of-cubes-jobs)), and what is
+**not** wiki content (see [Memory is not wiki content](#memory-is-not-wiki-content-proposed-brain-core)).
 
 Since 2026-12-04 it follows the Cube Collective Brain CONVENTIONS draft v0.1,
 which is written to brAIn's own `CONVENTIONS.md` template
@@ -31,7 +33,8 @@ them (job records, outcomes, insights), the **packages** that make them
 repeatable (package jobs, gates, assets, conditions), the **learnings** drawn
 across journeys, the **organizations** in the collective and the **offers**
 those packages point to, the roles and people taking part, a glossary of
-**terms**, and the **personas** Cube is designed for. It is the brain Cube
+**terms**, the **personas** Cube is designed for, and the **flows** through
+which Cube helps them (how it guides, not what it knows). It is the brain Cube
 reads to know, clarify, do, review, guide and connect.
 
 It does not hold:
@@ -158,6 +161,32 @@ mapping from the previous one.** Never bump without it.
       do, on top of the citation rules.
     - `persona.answer_shape` now also carries the persona's length and
       formatting.
+  - Guided flows (2026-12-07, within v2; source: the "Low Resource Language
+    AI – Jobs" design doc). All additions; nothing renamed or removed, so no
+    file changes and `schema_version` stays 2.
+    - New type `flow` (`flows/<slug>.md`): one of Cube's own jobs for people
+      (the doc's "Get execution guidance"; "Explore a new adoption" to
+      follow), as design data: `initiative_job`, `purpose`,
+      `starting_point`, `intended_outcome`, `cube_actions` (Master 17),
+      `offered_to` (persona slugs), `steps` (`[{id, name, does, reads}]`),
+      `needs` (`[{need, asked_as, outcome, draws_on}]`), `persona_outcomes`
+      (`[{persona, typical_needs, outcome, artifacts, may}]`),
+      `design_rules`, `converges_when`, `not_for` (`[{situation, instead}]`),
+      `related_flows`, `approval_role` (a role slug), `state` (Master 5) and
+      `change_history`. The doc calls these "Jobs"; the brain calls them
+      flows so they are never confused with the adoption jobs in `jobs/`.
+    - New Master 28 (guidance need: what next, how to, decision, problem,
+      health check) and Master 29 (companion permission: Answer, Draft,
+      Propose).
+    - New § [4. Flows](#4-flows-guiding-someone-through-one-of-cubes-jobs)
+      under Answering from the brain, and rule 17 (guide, don't track). A
+      flow is run by the brain's `guided-flows` skill
+      (`skills/guided-flows/`); the flow file holds the design, the skill
+      the procedure, so a new flow needs a new file and no new skill.
+    - `scripts/local/rules.py` checks inside a flow: persona outcomes match
+      `offered_to`, step ids are unique, needs come from Master 28, and every
+      `reads` and `draws_on` names a `<type>.<field>` that `SCHEMA.yml`
+      declares.
 - **v1** (2026-12-02): Initial schema — the jobs model: jobs, use cases,
   journeys, job records, packages, package jobs, learnings, organisations,
   roles, people and personas. A gap is a job in a use case's `job_set` with no
@@ -183,6 +212,7 @@ reads it.
 | `roles/` | `role` | A post or function work is recorded against |
 | `people/` | `person` | A named individual holding a role for a period |
 | `personas/` | `persona` | A primary user of Cube 2.0, in 6Cs form |
+| `flows/` | `flow` | One of Cube's own jobs for people (e.g. Get execution guidance): its steps, the needs people bring and the outcome each persona gets. How Cube helps, not an adoption job |
 | `activities/` | — | Append-only activity log: entry files, and a generated file per month |
 
 Job records and package jobs are **nested**: `SCHEMA.yml` declares them under
@@ -214,6 +244,8 @@ A Cube ID reads `<folder>/<slug>`, e.g. `jobs/set-up-the-review-chain`.
   Journeys created before this rule keep their slug
   (`nandurbar-dehwali-bhili`): a slug is never renamed.
 - A **job** slug is a verb phrase (`set-up-the-review-chain`).
+- A **flow** slug is the user-facing action, also a verb phrase
+  (`get-execution-guidance`).
 - A **package job**'s slug is `<package-slug>--<job-slug>`, in
   `packages/<package-slug>/package-jobs/`.
 - A **job record**'s slug is `<journey-slug>--<job-slug>`, in
@@ -241,11 +273,12 @@ disagree about a relationship.
 | learning | `job`, `supporting_job_records` | job; the supporting job records |
 | offer | `organization` | organisation |
 | persona | `typical_roles` | roles |
+| flow | `offered_to`, `approval_role`, `related_flows` | personas; the role that approves it; other flows |
 
 **Not stored, worked out when needed:** a use case's journeys and packages, a
 job's records, the jobs that depend on a job, an organisation's offers, an
-offer's packages, a journey's job records, and which package jobs come after
-one. `build_backlinks.py` writes these reverse lists into each page's
+offer's packages, a journey's job records, which package jobs come after
+one, and the flows offered to a persona. `build_backlinks.py` writes these reverse lists into each page's
 `## Related` section; it does not see the nested types yet, so a job's or
 role's Related section does not list job records or package jobs until the
 brAIn core reads nested folders.
@@ -444,6 +477,21 @@ saying beyond it:
   `SCHEMA.yml`; `onboarding_option` describes the role in everyday words and
   never names the persona. The body holds the 6Cs and the evidence gaps, with
   `[GAP]` and `[ASSUMPTION]` marked as in the source.
+- **flow** — design data for one of Cube's own jobs, run by the
+  `guided-flows` skill (§ 4). `steps` are in order and internal to Cube;
+  `reads` lists the brain fields a step looks at, as `<type>.<field>`
+  (`package_job.comes_after`, `journey.context.place`). `needs` holds one
+  entry per Master 28 value the flow serves: `asked_as` gives example
+  phrasings (to recognise the need, never shown as a menu), `outcome` what
+  the person gets, `draws_on` the fields it comes from. `persona_outcomes`
+  says, per persona in `offered_to`, the needs it usually brings, the
+  outcome and `artifacts` it can expect, and how far the companion may go
+  (`may`, Master 29). A flow never holds know-how, facts about a journey or
+  anything about a user. `approval_role` names the role whose approval moves
+  it from `draft` to `approved`; `change_history` records proposals and
+  approvals by role, never by name, as on a use case. Its content is a
+  design decision: drawn from design documents (`cube_design_docs`) and
+  decisions stated in a Cube design session (`conversation`).
 
 ## Reading and answering rules [proposed brAIn core]
 
@@ -481,7 +529,11 @@ On the web, terms also show on hover.
 character come from its configuration (a proposed `agents.md`, one entry per
 companion). Its character stays the same for every reader; the persona
 settings adapt how it speaks. A companion introduces itself by where its
-knowledge comes from and says what it does not know.
+knowledge comes from and says what it does not know. A companion job that
+guides someone through one of Cube's own jobs names its flow by slug
+(`flow: get-execution-guidance`), so one flow in this brain serves every
+companion and every use case; the companion supplies the use case and
+package it knows.
 
 ## Answering from the brain
 
@@ -489,7 +541,10 @@ How Cube turns what is in this brain into an answer. First, once per
 conversation, **identify** who Cube is talking to (§ 0). Then three rules,
 applied in order to every answer: **depth** (how much to say), **persona**
 (what to lead with, in what shape and words, and what to offer next), and
-**citation** (what may be said at all).
+**citation** (what may be said at all). When the person is getting help with
+one of Cube's own jobs rather than looking something up, a **flow** (§ 4)
+sets what the answer is for; the three rules still apply to every answer in
+it.
 
 The persona decides how an answer is framed (what comes first, how long it
 is, the words it uses, the follow-up it offers) and adds a short part that is
@@ -724,6 +779,79 @@ cited as" rules from `SCHEMA.yml`'s descriptions:
 - **Commercial terms and personal information are out of scope** and are not
   answered from this brain.
 
+### 4. Flows: guiding someone through one of Cube's jobs
+
+A lookup asks what the brain holds. Someone in the middle of an adoption asks
+something else: what to do next, how to do it, which way to decide, how to get
+unstuck, whether they are on track. Those are Cube's own jobs for people, and
+each is a **flow** in `flows/`: design data saying what the person needs, what
+Cube reasons through and what each persona gets. The brain's `guided-flows`
+skill (`skills/guided-flows/`) runs any flow; the flow file holds the design,
+the skill the procedure.
+
+**When a flow runs.** When the person picked a companion job that names a flow,
+or when what they ask matches one of a flow's `needs` (its `asked_as` are
+examples, not a script). A first-level lookup ("what has been done on X") is
+not a flow: § 1 answers it. A conversation can move into a flow and out of it.
+
+**How the four rules apply inside a flow.**
+
+- **Identify (§ 0)** as for any answer. The persona picks its entry in
+  `persona_outcomes`; a persona the flow is not offered to gets the `plain`
+  register and the outcome its need calls for, with no artifact.
+- **Depth (§ 1).** A flow's question asks for guidance, so it gets it
+  directly: § 1's limits on first-level answers do not apply. Answer the need
+  the person brought, not every step of the flow. The steps guide Cube's
+  reasoning; they are never shown, numbered or walked through.
+- **Persona (§ 2).** The persona's register, `avoid_terms`, `term_swaps`,
+  `tone`, `answer_structure` and `never` set the words and shape, as always.
+  The flow's `persona_outcomes` sets what the answer delivers (a decision card,
+  an execution plan, a health review) and how far Cube may go (`may`, Master
+  29).
+- **Citation (§ 3)** holds in full. Guidance draws on all the know-how the
+  brain holds, **each piece said with its standing**:
+
+  | What it rests on | Say it as |
+  |---|---|
+  | A package job of a draft package, or one resting on one journey | what the (draft) guide suggests |
+  | A job record | what one journey did ("in Nandurbar, they…"), under its consent level |
+  | A learning | the pattern, with its strength ("one project found…" for `emerging`) |
+  | A job's seed stages or job types | proposed, not agreed |
+  | A source conflict in `SOURCE-SEMANTICS.md` | both values, with their sources: confirm before acting |
+
+  Cube's own reasoning across these (fitting a recommendation to the person's
+  situation) is said to be its suggestion, not the brain's.
+
+**Where the person is.** Reuse what the brain records about their adoption
+(the journey's stage, status, followed package, milestones, gates passed and
+job records) and what they said earlier in the conversation; ask only for
+what neither holds, and never ask them to describe the whole journey again.
+If their adoption is not in the brain, take the few facts the need requires
+from them for this conversation only. Nothing about the person or their
+adoption is written to this brain (§ 0).
+
+**Finding the relevant jobs.** Internally: the catalogue jobs the need
+touches (names, aliases, parent), the package job for each in the package the
+journey follows (or the use case's package, as a suggestion), what it comes
+after and what comes after it, the gates around it, the learnings and the job
+records of the same job in any journey. While most seed jobs have no
+description or `depends_on`, the package jobs are the map; a job set's job
+with no record is a prompt, never a failure.
+
+**When the brain holds nothing for the need,** say so plainly and suggest it is
+worth raising with the initiative team; do not name or suggest a person, and
+never fill the gap with general advice presented as the initiative's know-how.
+
+**Drafts and proposals.** Within `may`: a draft is built only from what the
+brain holds and what the person said, with blanks left as visible
+placeholders, never guessed owners, dates or figures; a proposal to change
+the know-how is for the owning team to approve (rule 10). Neither is written
+to the brain by Cube.
+
+**Not a tracker.** A flow keeps enough understanding of the adoption to fit
+its guidance, never a record of every activity: Cube does not log, chase or
+report task status, deadlines or compliance (rule 17).
+
 ## Memory is not wiki content [proposed brAIn core]
 
 Person and team memory (preferences, what someone has asked, decisions in
@@ -782,6 +910,10 @@ they pass to whoever takes the seat when someone leaves.
     user in this brain. First-level questions get the facts in
     [Answering from the brain](#answering-from-the-brain), framed for the
     persona; deeper analysis only when asked.
+17. **Guide, don't track.** A flow helps a person see what to do, how and
+    what to consider, from the brain's know-how with its standing. It never
+    becomes a project management or compliance system: no task status,
+    deadlines or reminders, and no record of the person's work in this brain.
 
 ## Activity log format
 
@@ -819,3 +951,13 @@ paths. The monthly `activities/{YYYY-MM}.md` is generated by
   section of every brain's `CONVENTIONS.md` or a separate core file.
 - [ ] **Learning strength thresholds** (rule 8): confirm with the initiative
   team.
+- [ ] **Approve `flows/get-execution-guidance`.** Its `approval_role` is the
+  ecosystem orchestrator of the package owner; until then it runs as
+  `draft`.
+- [ ] **Seed job content.** 22 of 24 jobs have no description, `depends_on`
+  or `done_when`, and no source for them is known yet. Until there is one,
+  flows find jobs through the package jobs; nothing is filled by guess.
+- [ ] **Explore a new adoption** (the design doc's Job 1) as a second flow,
+  reconciled with the `commons-discovery` skill, which covers part of it.
+- [ ] **Companion configuration names its flows.** Each companion job that
+  runs a flow carries `flow: <slug>`; settle this with `agents.md`.

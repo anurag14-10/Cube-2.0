@@ -344,3 +344,35 @@ use.
 - data
 - hosting
 - funding
+
+---
+
+## 28. Guidance need
+
+What a person needs when they come to Cube for help with an adoption already
+under way (`flow.needs[].need`, `flow.persona_outcomes[].typical_needs`).
+Added 2026-12-07 (within schema v2); the five values are the user needs in the
+"Low Resource Language AI – Jobs" design doc's table for Get execution
+guidance, in its order. Each flow says, per need, which outcome the person gets
+and which brain fields it draws on.
+
+- what next — "What should we do next?"
+- how to — "How should we do this?"
+- decision — "Help us make a decision"
+- problem — "Help us work through a problem"
+- health check — "Are we on the right track?"
+
+---
+
+## 29. Companion permission
+
+How far a companion may go for a reader in a flow or a companion job
+(`flow.persona_outcomes[].may`, and `may` on a companion's job in its
+configuration). Added 2026-12-07 (within schema v2); the values are the ones
+the companion configuration already uses. Each includes the ones above it.
+Whatever the level, a companion never writes to the brain: a draft or a
+proposal is for a person to use or approve (rule 10).
+
+- Answer — answers from the brain; makes nothing for the reader to keep
+- Draft — also drafts a document the reader will finish and own
+- Propose — also proposes a change to the brain's know-how, for the owning team to approve

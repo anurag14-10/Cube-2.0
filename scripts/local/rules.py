@@ -67,6 +67,9 @@ NESTED_VOCAB = [
     ("package_job", "assets", "kind", "21"),
     ("package_job", "applies_when", "operator", "25"),
     ("personas", "cube_actions", "action", "17"),
+    ("flows", "needs", "need", "28"),
+    ("flows", "persona_outcomes", "typical_needs", "28"),
+    ("flows", "persona_outcomes", "may", "29"),
 ]
 
 # Edge fields on nested types -> the master their `roles` draw from.
@@ -293,6 +296,69 @@ def _check_inside_values(wiki, key: str, fm: dict, rel: str, out: list) -> None:
                         f"`{where}: {v}` is not YYYY, YYYY-MM or YYYY-MM-DD"))
 
 
+def _schema_fields(schema: dict) -> dict[str, set[str]]:
+    """Every type's declared fields, top-level and nested, by type name."""
+    out: dict[str, set[str]] = {}
+    for group in ("entities", "nested_entities"):
+        for name, spec in (schema.get(group) or {}).items():
+            if isinstance(spec, dict):
+                out[name] = set((spec.get("fields") or {}).keys())
+    return out
+
+
+def _check_flow(schema: dict, ents: dict, fm: dict, rel: str, out: list) -> None:
+    """What the rules engine cannot reach inside a flow (CONVENTIONS.md § 4)."""
+    offered = {str(p) for p in _as_list(fm.get("offered_to"))}
+
+    # Each persona outcome is for a persona the flow is offered to, once; each
+    # persona offered to gets an outcome, or Cube has nothing to aim at for it.
+    seen: set[str] = set()
+    for i, po in enumerate(_entries(fm.get("persona_outcomes"))):
+        p = str(po.get("persona") or "")
+        if not p:
+            out.append(("error", "flow-outcome-without-persona", rel,
+                        f"`persona_outcomes[{i}]` names no persona"))
+            continue
+        if ("personas", p) not in ents:
+            out.append(("error", "dangling-reference", rel,
+                        f"`persona_outcomes[{i}].persona` names `{p}`, which is not in personas/"))
+        elif offered and p not in offered:
+            out.append(("warn", "flow-outcome-not-offered", rel,
+                        f"`persona_outcomes[{i}]` is for `{p}`, which is not in `offered_to`"))
+        if p in seen:
+            out.append(("warn", "flow-outcome-repeated", rel, f"`{p}` has more than one persona outcome"))
+        seen.add(p)
+    for p in sorted(offered - seen):
+        out.append(("warn", "flow-persona-without-outcome", rel,
+                    f"offered to `{p}`, but no `persona_outcomes` entry says what it gets"))
+
+    # Steps run in order, so each needs an id that is said once.
+    ids = [str(s.get("id") or "") for s in _entries(fm.get("steps"))]
+    for i, sid in enumerate(ids):
+        if not sid:
+            out.append(("warn", "flow-step-without-id", rel, f"`steps[{i}]` has no id"))
+        elif ids.index(sid) != i:
+            out.append(("warn", "flow-step-id-repeated", rel, f"step id `{sid}` is used more than once"))
+
+    # A need is described once.
+    needs = [str(n.get("need") or "") for n in _entries(fm.get("needs"))]
+    for need in sorted({n for n in needs if n and needs.count(n) > 1}):
+        out.append(("warn", "flow-need-repeated", rel, f"need `{need}` is described more than once"))
+
+    # `reads` and `draws_on` name brain fields as <type>.<field>[.<part>]; a
+    # name that resolves to nothing sends Cube looking for a field no entry has.
+    fields = _schema_fields(schema)
+    for where, items in (
+        *((f"steps[{i}].reads", s.get("reads")) for i, s in enumerate(_entries(fm.get("steps")))),
+        *((f"needs[{i}].draws_on", n.get("draws_on")) for i, n in enumerate(_entries(fm.get("needs")))),
+    ):
+        for ref in _as_list(items):
+            parts = str(ref).split(".")
+            if len(parts) < 2 or parts[0] not in fields or parts[1] not in fields[parts[0]]:
+                out.append(("warn", "flow-unknown-field", rel,
+                            f"`{where}` names `{ref}`, which is not a <type>.<field> in SCHEMA.yml"))
+
+
 def _related_jobs(ents, a, b) -> bool:
     """Same job, or one is the other's parent."""
     if not a or not b:
@@ -377,6 +443,10 @@ def check(wiki):
                     elif pj.parent != slug:
                         out.append(("warn", "gate-after-foreign-job", rel,
                                     f"gate `{gate.get('id')}` sits after `{after}`, from another package"))
+
+        # A flow's parts hang together, and every brain field it reads exists.
+        if folder == "flows":
+            _check_flow(schema, ents, fm, rel, out)
 
         # A learning's supporting records exist and come from its supporting journeys.
         if folder == "learnings":

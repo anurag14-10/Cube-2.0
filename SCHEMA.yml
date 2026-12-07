@@ -37,6 +37,10 @@
 #     brain". The fields it reads are journey.summary and persona.typical_roles
 #     / identification_cues / onboarding_option / lead_with / wants_to_see /
 #     answer_shape / answer_register / avoid_terms / offer_next (all v2).
+#   - How Cube GUIDES someone through one of its own jobs (Get execution
+#     guidance, and later Explore a new adoption) is a `flow` (flows/): design
+#     data that the brain's `guided-flows` skill runs, CONVENTIONS.md
+#     "Answering from the brain" § 4. A flow is not an adoption `job`.
 
 schema_version: 2
 
@@ -403,6 +407,55 @@ entities:
       last_updated:        { type: str }
       sources:             { type: list }
 
+  # ---------------------------------------------------------------- how Cube helps
+
+  flow:
+    folder: flows
+    description: >
+      One of Cube's own jobs for the people it serves, as the initiative team
+      designs it (Get execution guidance; Explore a new adoption): its purpose,
+      starting point and intended outcome, the steps Cube reasons through, the
+      needs people bring and the outcome each gets, what each persona can
+      expect, and the design rules it keeps. A flow is NOT an adoption job: a
+      `job` is what an adopter must get done; a flow is how Cube helps a person
+      with it. It is a design decision about Cube, never know-how and never a
+      record that anything was done: every fact in a flow's answer comes from
+      jobs, journeys, packages and learnings, under the citation rules. Its
+      steps guide Cube's reasoning internally; people never have to know or
+      navigate them. A draft flow is the team's current design, not yet
+      approved by its approval role.
+    orphan_exempt: true
+    rollup: { group_by: state }
+    fields:
+      name:                { type: str, required: true }     # the user-facing action, e.g. "Get execution guidance"
+      type:                { type: str, required: true }
+      schema_version:      { type: int, required: true }
+      aliases:             { type: list }
+      initiative_job:      { type: str }                     # the initiative team's job it serves, e.g. "Guide and support ongoing adoptions"
+      purpose:             { type: str }
+      starting_point:      { type: str }                     # what a person arrives with
+      intended_outcome:    { type: str }
+      cube_actions:        { type: list, list_vocab: "17" }
+      offered_to:          { type: list, list_ref: personas }  # who the flow is designed for
+      steps:               { type: list }                    # [{id, name, does, reads: [type.field]}], in order; internal to Cube
+      needs:               { type: list }                    # [{need (master 28), asked_as: [..], outcome, draws_on: [type.field]}]
+      persona_outcomes:    { type: list }                    # [{persona (one of offered_to), typical_needs: [master 28], outcome, artifacts: [..], may (master 29)}]
+      design_rules:        { type: list }                    # what Cube keeps to in every run of the flow
+      converges_when:      { type: list }                    # what is true when a run of the flow has done its job
+      not_for:             { type: list }                    # [{situation, instead}] — what the flow must not become, and where that goes
+      related_flows:       { type: list, list_ref: flows }
+      approval_role:       { type: str, ref: roles }         # the role whose approval moves it from draft to approved
+      state:               { type: str, vocab: "5" }
+      change_history:      { type: list }                    # [{date, change, proposed_by, approved_by}] — roles, never names
+      created:             { type: str }
+      last_reviewed:       { type: str }
+      superseded_by:       { type: str }
+      superseded_on:       { type: str }
+      supersession_note:   { type: str }
+      logged_on:           { type: str }
+      last_updated:        { type: str }
+      sources:             { type: list }
+
 # Types that live inside another type's directory. The bundled scripts read one
 # folder per type, so they do not see these; scripts/local/rules.py loads them
 # and checks their required fields, references, vocabularies and placement.
@@ -618,6 +671,16 @@ vocabularies:
     - "hosting"
     - "service"
     - "tool or DPG"
+  "28":
+    - "decision"
+    - "health check"
+    - "how to"
+    - "problem"
+    - "what next"
+  "29":
+    - "Answer"
+    - "Draft"
+    - "Propose"
   "3":
     - "Decide"
     - "Deliver"
@@ -701,6 +764,23 @@ rules:
     applies_to: [personas]
     require: [lead_with, wants_to_see, answer_shape, offer_next]
     message: "a persona needs lead_with, wants_to_see, answer_shape and offer_next, or Cube falls back to a generic answer"
+
+  # -- Flows ---------------------------------------------------------------
+  - id: flow-without-shape
+    applies_to: [flows]
+    require: [offered_to, steps, needs, persona_outcomes]
+    message: "a flow needs offered_to, steps, needs and persona_outcomes, or Cube has nothing to run"
+
+  - id: flow-without-approval-role
+    applies_to: [flows]
+    require: approval_role
+    message: "a flow needs an approval role, or nobody can move it out of draft"
+
+  - id: approved-flow-without-history
+    applies_to: [flows]
+    when: { field: state, equals: approved }
+    require: change_history
+    message: "an approved flow must record its approval in change_history"
 
   # -- Jobs ----------------------------------------------------------------
   - id: approved-job-without-result
