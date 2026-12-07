@@ -78,13 +78,17 @@ What every flow's steps come down to:
      it may be recorded.
    - **Then from the conversation**, including the question itself ("how do
      we contract the vendor?" already names the current step).
-   - **Find where the guidance turns.** Before asking, locate the likely
-     package job (step 3, briefly) and see what its know-how depends on: the
+   - **Find where the guidance turns — always before asking.** Never write a
+     question until you have read the package job (or jobs) the request
+     points to: what to ask depends on them. Locate it (step 3, briefly) and
+     see what its know-how depends on: the
      package's `parameters` and conditions (a target or approach that differs
      by band, type or place), a dependency in `comes_after`, a count or a
      point in time the recommendation differs by. These, with the required
      facts, are what to ask for, and only these. Ask for the thing the
-     guidance turns on itself, not something that stands in for it.
+     guidance turns on itself, not something that stands in for it. Anything
+     the brain can settle from what they said (the band a named language
+     falls in, the stage a named step belongs to) is read, never asked.
    - **The rule cuts both ways; apply it strictly:**
      - **A required fact is still missing → ask, and stop.** One question
        covering every missing fact, in the persona's words; its parts may be
