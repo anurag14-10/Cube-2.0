@@ -162,19 +162,29 @@ review process" slide:
 | Fortnightly (#62) | District Collector | Progress, resolution of escalated issues, and accountability |
 | Monthly (#63) | Line Secretary | Progress, outcomes and priorities across all district language projects |
 
-Tracked every week and brought to the reviews: progress metrics (hours or
-sentences against target, contributors onboarded, milestones against plan)
-and quality metrics (rejection rate at each layer, diversity-gate compliance
-on age, gender, dialect and channel), reported separately (#59);
-contributors paid directly and on time, framed as livelihood (#60). The
-Nodal Officer escalates issues that need the Collector's input; the
-Collector chairs the fortnightly review and signs off at key milestones
-(Raigad deck, "Weeks 5 onwards"). Which checks a review adds depends on the
-month of collection: months 2–3 rejection-rate trends (#65); months 4–6
-diversity compliance and the validator pool (#66, #67); months 6–9 the
-Gate 1 documentation (#69). The figures themselves come from the district's
-progress and quality dashboard (Raigad deck); the MahaPMU journey records
-none.
+Every review during full collection, whichever it is, brings:
+
+- **Progress and quality, reported separately** (#59): progress is hours
+  or sentences against target, contributors onboarded, milestones against
+  plan; quality is the rejection rate at each layer and diversity-gate
+  compliance on age, gender, dialect and channel.
+- **Contributor payments** — paid directly and on time, framed as
+  livelihood, not honorarium (#60).
+- **Escalations from the weekly review** (#61): the Nodal Officer brings
+  what needs the Collector's input; the Collector chairs the fortnightly
+  review and signs off at key milestones (Raigad deck, "Weeks 5 onwards").
+
+What a review adds turns on the month of full collection:
+
+| Month of full collection | Add to the review |
+|---|---|
+| 2–3 | Rejection-rate trends; adjust training where dialect confusion appears (#65) |
+| 4–6 | Diversity-gate compliance scrutinised in the Collector's fortnightly review, not just volume (#66); the validator pool against the five-to-ten target (#67) |
+| 6–9 | Final volume push (#68); the Gate 1 documentation for the Super Reviewer (#69) |
+
+The figures themselves come from the district's progress and quality
+dashboard (Raigad deck); the MahaPMU journey records none, so they are the
+district's to fill in.
 
 ## Targets
 
@@ -195,13 +205,17 @@ so it need not be asked:
 | Translation pairs (tribal language–Marathi) | 1,50,000 | 2,50,000 |
 | Glossary terms | 20,000 | 30,000 |
 
-Other figures in the sources, which disagree with the deck and with each
-other ([SOURCE-SEMANTICS](../../../SOURCE-SEMANTICS.md)): Gate 1's practical
-minimum is ≈60–100 hrs of speech and 25,000–40,000 translated sentences
-(checklist #76); for a zero-resource language like Bhili, the practical
-minimum for a first functional model is about 300 hrs of audio and 200K
-translation pairs, and the Must/Good/Great tiers run from 100 to 1,000+ hrs
-(package 3.4). Confirm which target applies before planning.
+The sources disagree on how much is enough
+([SOURCE-SEMANTICS](../../../SOURCE-SEMANTICS.md)); name all three with
+their sources and confirm which target applies before planning:
+
+| Source | Speech | Text |
+|---|---|---|
+| Raigad deck, by speaker band (table above) | 250 or 350 hrs | 1,50,000 or 2,50,000 translation pairs |
+| District checklist, Gate 1 practical minimum (#76) | ≈60–100 hrs | 25,000–40,000 translated sentences |
+| Package 3.4, practical minimum for a first functional model in a zero-resource language like Bhili | about 300 hrs | 200K translation pairs |
+
+Package 3.4's Must / Good / Great tiers run from 100 to 1,000+ hrs.
 
 Speaker mix (package 3.4): ages 6–18 20%, 18–45 40%, 45–60 30%, 60+ 10%;
 read 10%, spontaneous 45%, conversational 45%; generic 70%, domain 30%; 50%
