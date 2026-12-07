@@ -77,7 +77,8 @@ sources:
   method: document
   date: '2026-12-07'
   ref: 'Language AI in your district: who does what, and by when (Raigad district workshop deck), slides
-    "How much data is needed and what type of data is needed" and "The review process"'
+    "Languages and Districts", "How much data is needed and what type of data is needed" and "The review
+    process"'
 - source: initiative_material
   method: document
   date: '2026-12-07'
@@ -177,8 +178,15 @@ none.
 
 ## Targets
 
-Which targets apply turns on the language's speaker count. The MahaPMU
-journey records each language's band.
+Which targets apply turns on the language's speaker count. For
+Maharashtra's ten languages the band is known (Raigad deck, "Languages and
+Districts"; also the [MahaPMU journey](../../../journeys/maharashtra-tribal-languages-mahapmu/index.md)),
+so it need not be asked:
+
+- **Above 3 lakh:** Bhili / Bhil Mathvadi (Nandurbar), Gondi (Gadchiroli),
+  Korku (Amravati), Kokana-Kokani (Nashik), Varli (Palghar).
+- **Below 3 lakh:** Katkari (Raigad), Pawari (Dhule), Madia (Gadchiroli),
+  Kolam (Yavatmal), Mavachi (Nandurbar).
 
 | Per language (Raigad deck, "How much data is needed") | Above 3 lakh speakers | Below 3 lakh speakers |
 |---|---|---|
