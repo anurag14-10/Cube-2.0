@@ -77,12 +77,13 @@ it rests on, and that it is theirs to finish.
   accountable, time box, done when) — Dependencies — Gates and criteria —
   Assets to use — Risks and early signs — Open questions.
 
-**Data collection scope document**
-- Language and dialect (from the journey's context; the starting dialect
-  `[to confirm]`) — Targets by tier, with the source of each figure and the
-  disagreements between sources — Speaker and speech mix — Review chain and
-  quality bar — Safety and consent protocols — Deliverables and open formats
-  — Timeline `[to confirm]`.
+**Scope document** (for work an outside party will do)
+- What is in scope and what is not (from the package job's approach) —
+  Context it must fit (from the situation said back) — Targets, with the
+  source of each figure and any disagreement between sources — Quality bar
+  and who checks it (done-when checks, review roles) — Safety, consent and
+  data protection — Deliverables, formats and ownership — Timeline
+  `[to confirm]`.
 
 **Tender (RFP)**
 - Scope (from the scope document) — Deliverables and acceptance criteria

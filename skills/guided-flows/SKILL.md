@@ -5,14 +5,15 @@ description: >
   (today: Get execution guidance). Use it when the reader picked a companion
   job that names a flow, or when someone in the middle of an adoption asks
   what to do next, how to do a step, which way to decide, how to get unstuck,
-  or whether they are on track — e.g. "what comes after the district
-  workshop?", "how should we contract the data collection agency?", "should
-  we wait for the script decision before collecting?", "is the Maharashtra
-  programme on track?", "what should data collection take care of for
-  code-switching?". It reads the flow, works out the need and the person's
-  situation, finds the relevant adoption jobs internally, and answers from the
-  brain's know-how, each piece with its standing, in the output the persona's
-  outcome sets. Do NOT use it for first-level lookups about what the brain
+  or whether they are on track — e.g. "we've finished this step, what
+  next?", "how should we contract the vendor?", "should we wait for X before
+  starting Y?", "is our programme on track?", "what should we take care of
+  when collecting the data?". It reads the flow, works out the need, makes
+  sure it knows the person's situation (asking first for what neither the
+  brain nor the conversation holds), finds the relevant adoption jobs
+  internally, and answers from the brain's know-how, each piece with its
+  standing, in the output the persona's outcome sets. Works the same for any
+  use case and any flow. Do NOT use it for first-level lookups about what the brain
   holds ("what has been done on X", "who has tried Y") — answer those by
   CONVENTIONS.md § 1 — or to coach someone who wants to build something new
   (commons-discovery).
@@ -67,17 +68,37 @@ What every flow's steps come down to:
 
 1. **The need.** Place the request in one of the flow's `needs` (Master 28:
    what next, how to, decision, problem, health check). If you cannot tell,
-   answer the most likely one and ask one short question at the end; never
-   open with a menu of needs.
-2. **Where they are.** Find their adoption in the brain before asking
-   anything: a place, programme, language or partner they name is usually
-   enough (search `INDEX.md` and `journeys/`). From the journey take its
-   stage, status, followed package, milestones, gates passed and job
-   records; from the conversation, what they already told you. Ask only for
-   what neither holds — at most two short questions — and never ask them to
-   describe the whole journey. If their adoption is not in the brain, take
-   the few facts the need requires (place, stage, the step they are on) for
-   this conversation only.
+   ask, together with the questions in step 2; never open with a menu of
+   needs.
+2. **Ask before guiding** (CONVENTIONS.md § 4). Take the need's `requires`
+   (Master 30 context facts) and resolve each one:
+   - **From the brain first.** Identify their adoption from anything they
+     name (a project, programme, place, partner; search `INDEX.md` and
+     `journeys/`), then read each fact where CONVENTIONS.md § 4's table says
+     it may be recorded.
+   - **Then from the conversation**, including the question itself ("how do
+     we contract the vendor?" already names the current step).
+   - **The rule cuts both ways; apply it strictly:**
+     - **A required fact is still missing → ask, and stop.** One to three
+       short questions about the missing facts only, in the persona's words,
+       plus at most one line on what you will give once you know. No
+       guidance, options, sequence or know-how in that reply, not even "the
+       short answer is…". A fact the person implied but did not state (where
+       their district is in the sequence) is missing.
+     - **Every required fact is known → guide now.** Do not hold the answer
+       back to ask for detail the need does not require. A question that
+       would sharpen the guidance goes at the end, after the guidance.
+     Never ask for a fact you already have, never a questionnaire, never
+     "describe your journey". If their adoption is not in the brain, the
+     facts they give are for this conversation only.
+   - **Once known, say the situation back** in one line before guiding,
+     marking what came from the brain's record so they can correct it ("From
+     the record: the kick-off meeting is held. You've told me the order is
+     issued.").
+   - **If they skip the questions**, guide on what is known and name the
+     assumption the guidance rests on.
+   A need with no `requires` in its flow: ask only when the guidance would
+   change with the answer.
 3. **The relevant jobs.** Follow [references/job-resolution.md](references/job-resolution.md):
    from the need to the catalogue job, its package job, what comes before
    and after, the gates, learnings and other journeys' records of the same
@@ -86,8 +107,8 @@ What every flow's steps come down to:
 4. **The know-how.** Read every entry you will rely on, frontmatter and
    body. Note each piece's standing (section 4 below).
 5. **The guidance.** Give the need's `outcome`, in the form the persona's
-   entry in `persona_outcomes` sets (section 3). Fit it to their context:
-   their stage, district, language, partners, constraints.
+   entry in `persona_outcomes` sets (section 3). Fit it to the situation you
+   said back: their step, place, people, partners and constraints.
 6. **What else matters.** At most three things the brain holds that they may
    not have considered: a dependency not yet met, a known risk with its early
    sign, a gate ahead, a decision that will come up, a precedent in another
@@ -127,7 +148,7 @@ standing (CONVENTIONS.md § 4):
 | It rests on | Say it as (working / plain) |
 |---|---|
 | A package job of a draft package, or one resting on one journey | "The draft package recommends…" / "The draft guide suggests…" |
-| A job record | "In Nandurbar, they…" — one journey's account, shown only under its consent level |
+| A job record | "In <place>, they…" — one journey's account, shown only under its consent level |
 | A learning | "One project found…" (`emerging`); "Several projects found…" (`supported`, `strong`), with the journeys |
 | A seed job's stages or job types | proposed, not agreed |
 | Sources that disagree (`SOURCE-SEMANTICS.md`) | both values with their sources: "confirm before planning" |
@@ -141,15 +162,12 @@ recorded.
 
 ## 5. When the brain has nothing
 
-If the brain holds no know-how for the need — for example, code-switching in
-data collection has no package job, record or learning — say so plainly in
-one line, then give only what the brain does hold that is close and clearly
-labelled as adjacent (for that example: the emerging learning on collecting
-data that mirrors real use, which mentions prompts carrying another
-language's structure). Suggest it is worth raising with the initiative team.
-**Do not name or suggest a person**, and never fill the gap with general
-advice presented as the initiative's know-how. Name the gap in the converge
-part.
+If the brain holds no know-how for the need (no package job, job record or
+learning covers it), say so plainly in one line, then give only what the
+brain does hold that is close, clearly labelled as adjacent and with its
+standing. Suggest it is worth raising with the initiative team. **Do not name
+or suggest a person**, and never fill the gap with general advice presented as
+the initiative's know-how. Name the gap in the converge part.
 
 ## 6. Drafting with them
 
@@ -162,10 +180,15 @@ to the brain, and neither is anything about them.
 
 ## 7. Fit the companion's answer shape
 
-- Write only the answer; no narration of your tool calls or of the steps,
-  and no line about having enough to answer.
+- Write only the answer. This procedure is invisible: the reply never
+  mentions needs, required or context facts, steps, the flow, this skill, or
+  whether you are asking or guiding, and never narrates your reading ("I
+  have what I need", "the question gives me the options", "I'll guide now",
+  "so I'll ask before going further"). Its first sentence is about the
+  person's situation or answers them: "Raigad's workshop is done; three
+  things decide what comes next:", "Wait for the script — here is why.".
 - If you introduce yourself, say where your knowledge comes from in the
-  reader's register: for `plain`, "real projects in districts and a
+  reader's register: for `plain`, "real projects and a
   step-by-step guide", never "use case", "journeys", "package" or any of the
   persona's `avoid_terms`.
 - If the companion closes answers with one thing worth considering, use it

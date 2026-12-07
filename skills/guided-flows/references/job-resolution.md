@@ -11,16 +11,16 @@ Search, in this order, and stop when one job clearly fits:
 
 1. **Package job names and approaches.** For the package the journey follows
    (or the use case's package), read the package job names and
-   `recommended_approach`: they use the words people use ("contract the data
-   collection agency", "the departmental order", "convene the community").
+   `recommended_approach`: they use the words people use ("contract the
+   vendor", "issue the order", "convene the community").
    The package job's `job` is the catalogue job.
 2. **Job names and aliases** in `INDEX.md` and `jobs/`.
 3. **Terms** (`terms/`), when the question uses an acronym or specialist word.
 4. **Job records** whose `name` or `what_why` describes the same work.
 
 Prefer the most specific job: a sub-job (with `parent`) over its parent.
-Several jobs can fit ("start collecting before the script is settled?" touches
-`decide-script-and-dialect` and `get-the-data-right`): keep all that do.
+Several jobs can fit (a question about starting one piece of work before
+another is settled touches both jobs): keep all that do.
 
 Most seed jobs have no description, `depends_on` or `done_when` yet. Never
 fill that in: where the job file is thin, the package job is the source.
@@ -44,7 +44,9 @@ For each relevant package job (`packages/<package>/package-jobs/`):
 
 - **Before it:** its `comes_after`, and theirs one level further. These are
   dependencies: has the journey done them? Look for a job record of that job
-  and its `status`, a milestone, or what the person said.
+  and its `status`, a milestone, or what the person said. A dependency whose
+  state matters to the answer and is known from nowhere is a `current step`
+  fact still missing: ask (SKILL.md, step 2).
 - **After it:** the package jobs whose `comes_after` names it (worked out —
   never stored). That is "what comes next". Package jobs with no link
   between them can run in parallel.
@@ -56,10 +58,12 @@ For each relevant package job (`packages/<package>/package-jobs/`):
 
 ## 4. Where the journey is
 
-Put the journey on the package's sequence from, in this order of trust:
-`gates_passed`, job records with `status` done or partly done, `milestones`,
-`stage`, then what the person said. Where these disagree, say so and ask
-which is current. The package's own stage of a job is a recommendation; the
+Put the journey on the package's sequence from what the person said in this
+conversation (the present) and from the record: `gates_passed`, job records
+with `status` done or partly done, `milestones`, `stage`. The record may be
+out of date: say back what it shows and let them correct it. Where the record
+and what they said disagree, go with what they said and note the record may
+need updating. The package's own stage of a job is a recommendation; the
 journey's record is what happened.
 
 For a health check: the package jobs before the journey's current point that

@@ -26,15 +26,15 @@ steps:
 - id: need
   name: Understand the immediate need
   does: Establish what the person is trying to accomplish and the question, uncertainty or challenge they
-    face, and which of this flow's needs it is. Tell it from what they said; ask one short question only
-    when it cannot be told.
+    face, and which of this flow's needs it is. Tell it from what they said; when it cannot be told, ask
+    together with the step below, never as a menu of needs.
   reads: []
 - id: context
   name: Situate it in the adoption context
-  does: Work out which adoption they are on and where it stands — objectives, work already done, decisions
-    made, current circumstances and constraints. Reuse what the brain records for that journey and what
-    they said earlier in the conversation; ask only for what neither holds, and never ask them to describe
-    the whole journey again.
+  does: Know the context facts the need requires before guiding (CONVENTIONS.md § 4, Ask before guiding)
+    — resolve each from the brain's record of their adoption, then from the conversation; ask for what
+    is still missing, one to three short questions, and stop there; once known, say the situation back
+    in one line. Never ask them to describe the whole journey.
   reads:
   - journey.summary
   - journey.stage
@@ -107,6 +107,9 @@ needs:
   - What should we do next?
   - We've finished the workshop — now what?
   - What has to happen before the next sign-off?
+  requires:
+  - adoption
+  - current step
   outcome: Suggested next jobs, their rationale and important dependencies
   draws_on:
   - journey.stage
@@ -121,6 +124,8 @@ needs:
   - How should we do this?
   - What does this step involve, and is there a template?
   - Is there something data collection should take care of to handle code-switching?
+  requires:
+  - current step
   outcome: Practical guidance, approaches, methods or tools
   draws_on:
   - package_job.recommended_approach
@@ -135,6 +140,9 @@ needs:
   - Should we do A or B?
   - Help us decide which option fits our district
   - Can we start this before that is settled?
+  requires:
+  - options
+  - current step
   outcome: Options, trade-offs and considerations
   draws_on:
   - package_job.alternatives
@@ -147,6 +155,9 @@ needs:
   - We're stuck on this
   - The vendor is behind schedule
   - Contributors are dropping out
+  requires:
+  - symptom
+  - current step
   outcome: Possible ways to address the challenge
   draws_on:
   - package_job.known_risks
@@ -158,6 +169,8 @@ needs:
   - Are we on the right track?
   - What are we missing?
   - Is this adoption in good shape?
+  requires:
+  - adoption
   outcome: Observations on adoption health, gaps and risks
   draws_on:
   - journey.stage
@@ -227,6 +240,8 @@ design_rules:
   § 4).
 - When the brain holds no guidance for the need, say so plainly and suggest raising it with the initiative
   team, without naming anyone; never fill the gap with general advice presented as know-how.
+- 'Know the situation before guiding: what each need requires is asked for when neither the brain nor
+  the conversation holds it, and said back once known (CONVENTIONS.md § 4).'
 - Answer the need the person brought; do not force them through steps they do not need.
 - A use case's job set is a thesis — a job with no record is a prompt, never a failure.
 converges_when:
@@ -247,6 +262,11 @@ change_history:
 - date: '2026-12-07'
   change: Created from Job 2 of the "Low Resource Language AI – Jobs" design doc, with the persona outcomes
     and the design decisions of 7 Dec 2026
+  proposed_by: Cube design team
+  approved_by:
+- date: '2026-12-07'
+  change: What each need requires before guiding (Master 30), after test runs in which Cube guided without
+    knowing the current step
   proposed_by: Cube design team
   approved_by:
 created: '2026-12-07'
@@ -295,6 +315,12 @@ approves it, recorded in `change_history`.
 | Help us make a decision | Options, trade-offs and considerations |
 | Help us work through a problem | Possible ways to address the challenge |
 | Are we on the right track? | Observations on adoption health, gaps and risks |
+
+Before guiding, Cube knows what the need requires (`requires`, Master 30):
+which adoption and the current step for what next; the current step for how
+to; the options and the current step for a decision; the symptom and the
+current step for a problem; which adoption for a health check. It takes them
+from the brain and the conversation first, and asks only for the rest.
 
 The same need gets a different output per persona: working guidance and
 drafts for a PMU, a one-page decision card for an adopter, a health review for
