@@ -9,11 +9,20 @@ each was lived (job records); a package makes them repeatable (package jobs).
 One job, three layers: defined, lived, made repeatable.
 
 ```
-use-cases/ ──job_set──▶ jobs/ ◀──job── job-records/ ──journey──▶ journeys/ ──use_case──▶ use-cases/
-                          ▲                                         │
-                          └──job── package-jobs/ ──package──▶ packages/ ◀──follows_package
-learnings/ ──job──▶ jobs/        organisations/, roles/, people/, personas/ support the rest
+use-cases/ ──job_set──▶ jobs/
+journeys/<slug>/index.md ──use_case──▶ use-cases/
+journeys/<slug>/job-records/<record>.md ──job──▶ jobs/          (a job as lived)
+packages/<slug>/index.md ──use_case──▶ use-cases/   ◀──follows_package── journeys/
+packages/<slug>/package-jobs/<pjob>.md ──job──▶ jobs/           (a job made repeatable)
+learnings/ ──job──▶ jobs/, ──supporting_job_records──▶ job records
+offers/ ──organization──▶ organizations/        terms/ (glossary)
+roles/, people/, personas/ support the rest
+flows/ ──offered_to──▶ personas/     (how Cube guides people; run by skills/guided-flows)
 ```
+
+Links point one way (child to parent, specific to general); the reverse view is
+worked out, never stored. A job record lives inside its journey's folder and a
+package job inside its package's folder.
 
 ## Start here
 
@@ -24,6 +33,7 @@ learnings/ ──job──▶ jobs/        organisations/, roles/, people/, pers
 | [`MASTERS.md`](MASTERS.md) | Every controlled vocabulary (stages, work areas, job types, statuses…) |
 | [`SOURCES.md`](SOURCES.md), [`SOURCE-SEMANTICS.md`](SOURCE-SEMANTICS.md) | What the brain may consult, and what each source means here |
 | [`INDEX.md`](INDEX.md) | Every entity, one line each — check it before creating anything |
+| [`skills/`](skills/) | The brain's own skills, which the companion loads: `guided-flows` runs any flow in `flows/`; `commons-discovery` coaches problem-first discovery |
 | `jobs.md`, `journeys.md`, … | Generated index pages, one per type |
 
 ## What it holds today (2 Dec 2026)
@@ -44,7 +54,7 @@ worksheet and the data-safety protocols:
 - two journeys, **Nandurbar Dehwali Bhili** (with six job records) and
   **Maharashtra's ten tribal languages**;
 - the **adoption package** with its three gates and 17 package jobs;
-- seven emerging learnings, eight organisations, five people and twelve more
+- seven emerging learnings, eight organizations, five people and twelve more
   roles.
 
 ## Checking it
@@ -59,6 +69,13 @@ python3 scripts/sync_schema_vocab.py .          # after editing MASTERS.md
 After a batch of changes, regenerate the derived pages:
 `build_rollups.py`, `build_backlinks.py`, `build_index.py`,
 `build_activity_log.py` (CI does this on every push to `main`).
+
+The vendored scripts read one folder per type, so they do not see the nested
+job records and package jobs: `validate_wiki.py` checks them only through
+`scripts/local/rules.py`, the rollups and `INDEX.md` do not list them, and
+`build_backlinks.py` does not add them to a job's or role's Related links.
+This is open until the brAIn core reads nested types (CONVENTIONS.md, "Open
+items").
 
 `scripts/` is the company-brain-capture skill's core, vendored unmodified at the
 version in `.skill-vendor.json` — never edit it in place. This brain's own

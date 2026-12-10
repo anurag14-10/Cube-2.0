@@ -46,13 +46,14 @@ Its weakness is that it is unrepeatable, not that it is unreliable. Record as
 
 | | |
 |---|---|
-| **What** | The Cube 2.0 design documents: the design note, the brain schema doc (use cases, journeys, packages, jobs), the schema map, and the 6Cs persona doc |
+| **What** | The Cube 2.0 design documents: the design note, the brain schema doc (use cases, journeys, packages, jobs), the schema map, the 6Cs persona doc, and the "Low Resource Language AI – Jobs" doc (the companion's jobs: Explore a new adoption, Get execution guidance) |
 | **Access** | `read` |
 | **Cost** | cheap |
 | **Probe** | The document opens and contains the section being cited (a heading or table, not just its title) |
 
 **Trust for:** the model itself — definitions, the 22 seed jobs, vocabularies,
-the worked example — and persona drafts.
+the worked example — persona drafts, and the design of Cube's flows (purpose,
+steps, user needs and outcomes, design considerations).
 
 **Do not trust for:** the seed jobs' job types and stages (marked "our first
 reading" in the source, pending team correction); persona cares, concerns and
@@ -99,13 +100,14 @@ level, not the document's availability.
 | Journey facts (organisations, stage, dates, context, figures) | `initiative_material` |
 | Why a decision was taken, by which role | `conversation`, `initiative_material` |
 | Persona content | `cube_design_docs`, until interviews exist |
+| Flow design (steps, needs, outcomes, design rules) | `cube_design_docs`, then `conversation` for design decisions stated in a Cube design session |
 
 No source can fill these. A person decides them:
 
 ```yaml
 never_automated:
   - journeys.provenance        # consent is given by the contributor, never inferred
-  - job-records.provenance
+  - job_record.provenance      # nested in journeys/<slug>/job-records/
   - learnings.approved_by      # who may let Cube cite a learning is a human call
   - use-cases.change_history   # approvals are recorded as they happen
 ```

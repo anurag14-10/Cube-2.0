@@ -7,14 +7,16 @@ statement: Commit a live deployment application, and its owner, before any data 
   without one tends never to be deployed, and does not fit the domain it is later used in.
 supporting_journeys:
 - nandurbar-dehwali-bhili
+supporting_job_records:
+- nandurbar-dehwali-bhili--choose-and-define-the-use-cases
 context_variety: One journey (Nandurbar), plus the package's documented failure pattern "data is collected
   but never deployed" and the checklist's warning against contracting collection before a deployment owner
   is in the room.
 counter_evidence:
 - Nandurbar first collected without a use case and had to correct course; the correction worked.
 strength: emerging
-first_seen: not documented
-last_confirmed: not documented
+first_seen:
+last_confirmed:
 sources:
 - source: initiative_material
   method: document
@@ -52,13 +54,5 @@ before Cube cites it is still open, so `approved_by` is blank.
 **Job**
 
 - [Choose and define the use cases](../jobs/choose-and-define-the-use-cases.md)
-
-**Supporting journeys**
-
-- [Nandurbar: Dehwali Bhili (Project Astitva)](../journeys/nandurbar-dehwali-bhili.md)
-
-**Package jobs**
-
-- [Commit a deployment application before any data is collected](../package-jobs/low-resource-language-ai-india--choose-and-define-the-use-cases.md)
 
 <!-- END GENERATED LINKS -->

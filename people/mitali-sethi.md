@@ -9,8 +9,8 @@ roles:
 - slug: district-collector
   organisation: district-administration-nandurbar
   journey: nandurbar-dehwali-bhili
-  from: not documented
-  to: not documented
+  from:
+  to:
 sources:
 - source: initiative_material
   method: document

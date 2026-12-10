@@ -48,12 +48,10 @@ raci:
   - informed
 depends_on:
 - decide-script-and-dialect
-feeds_into:
-- build-and-test-the-solution
 version: v0.1
 state: draft
-created: not documented
-last_reviewed: not documented
+created:
+last_reviewed:
 sources:
 - source: cube_design_docs
   method: document
@@ -81,10 +79,6 @@ not the writer's view.
 
 - [Decide script and dialect](../jobs/decide-script-and-dialect.md)
 
-**Feeds into**
-
-- [Build and test the solution](../jobs/build-and-test-the-solution.md)
-
 **Parent**
 
 - [Get the data right](../jobs/get-the-data-right.md)
@@ -102,17 +96,9 @@ not the writer's view.
 
 - [Build and test the solution](../jobs/build-and-test-the-solution.md)
 
-**Jobs (feeds into)**
-
-- [Decide script and dialect](../jobs/decide-script-and-dialect.md)
-
 **Learnings**
 
 - [Embed quality checks throughout, against one central rubric](../learnings/embed-quality-checks-throughout.md)
-
-**Package jobs**
-
-- [Run two independent layers of review](../package-jobs/low-resource-language-ai-india--set-up-the-review-chain.md)
 
 **Use cases (job set)**
 

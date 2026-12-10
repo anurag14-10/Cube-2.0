@@ -19,6 +19,21 @@ established.
   not agreed. Seeded with `state: draft`.
 - **"Know and clarify"** in the persona doc covers two Cube actions, Know and
   Clarify (Master 17).
+- **"Jobs" in the "Low Resource Language AI – Jobs" doc** (read 2026-12-07)
+  are Cube's own jobs for people — "Explore a new adoption" and "Get
+  execution guidance" — not the adoption jobs in `jobs/`. The brain records
+  them as **flows** (`flows/`). Where that doc says "the relevant Jobs
+  framework", it does mean the adoption jobs.
+- **"Vaani"** in that doc is the Low Resource Language AI team's companion;
+  a flow is written for any companion, so flows say "Cube".
+- **"Approved Know-How"** in that doc: the brain has no approved package or
+  learning yet (the package is `draft`, every learning `emerging`). Decided
+  2026-12-07: guidance draws on all the know-how the brain holds, each piece
+  said with its standing (CONVENTIONS.md § 4), rather than only approved
+  content.
+- **"Help connect the user with someone who can assist"**: decided
+  2026-12-07 that, for now, Cube acknowledges the gap and suggests raising it
+  with the initiative team, without naming anyone.
 - **"The three primary users"** — the persona doc's link title says three; its
   current text describes four (Adopter, PMU, Orchestrator, Influencer). The
   Influencer was added on 2 Dec and rests on one description alone.
@@ -65,8 +80,12 @@ journeys until contributors are asked for them directly.
   against $200K–500K per language. Do not quote one as the figure.
 - **Dataset minimums disagree.** Bhili practical minimum ~300 hrs audio and
   200K translation pairs (package); Gate 1 practical minimum ≈60–100 hrs and
-  25,000–40,000 sentences (checklist); Maharashtra 250–350 hrs and
-  1.5–2.5 lakh pairs by speaker band (district deck).
+  25,000–40,000 sentences (checklist #76); Maharashtra 250–350 hrs and
+  1.5–2.5 lakh pairs by speaker band (district deck). The deck's slide
+  heads its columns "<5L / >5L speakers" but labels them "> 3L / < 3 L";
+  the brain follows the 3 lakh labels, as the deck's language table does.
+  Give the target that fits the language's band, name the other figures with
+  their sources, and say to confirm which applies before planning.
 - **Deck quality labels are misordered.** The decks list Must / Good / Great
   quality as "Low / Good / Average"; V5 corrects it to Low / Average / Good.
 - **Ecosystem-wide figures are not journey figures.** "350+ hours collected",

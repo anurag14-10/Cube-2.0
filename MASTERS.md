@@ -18,8 +18,11 @@ These are read by people *and* by scripts:
 ## Leaving a field blank is legitimate
 
 If nothing fits, propose adding a term. Do not invent one: an uncontrolled tag
-looks authoritative and matches nothing. Where a source is silent, write
-`not documented` (the brain's unknown marker) rather than guessing.
+looks authoritative and matches nothing. Where a source is silent, leave the
+field blank rather than guessing; in prose, write "Not documented in the
+source". There is no placeholder value: a blank field is the honest unknown.
+The one exception is Master 9, where `not documented` is a real status of a
+job record (the source does not say whether the job was done).
 
 ---
 
@@ -319,9 +322,97 @@ chosen from drop-downs.
 ## 26. Answer register
 
 How Cube words an answer for a persona (`persona.answer_register`). Added in
-schema v2; CONVENTIONS.md, "Answering from the brain", says what each reads
-like. It changes the wording, never the facts or the depth.
+schema v2; CONVENTIONS.md, "Answering from the brain", § 2, says what each
+reads like. With the persona's `lead_with`, `answer_shape` and `offer_next` it
+frames the answer; it never changes the facts, the consent rules or the depth.
 
 - plain
 - working
 - expert
+
+---
+
+## 27. Offer kind
+
+What an organisation offers adopters (`offer.kind`). Added in schema v2 (the
+December 2026 restructure); the values are the Cube 2.0 brain schema doc's
+own list. An offer is what the organisation says it provides, not a record of
+use.
+
+- service
+- tool or DPG
+- data
+- hosting
+- funding
+
+---
+
+## 28. Guidance need
+
+What a person needs when they come to Cube for help with an adoption already
+under way (`flow.needs[].need`, `flow.persona_outcomes[].typical_needs`).
+Added 2026-12-07 (within schema v2); the five values are the user needs in the
+"Low Resource Language AI – Jobs" design doc's table for Get execution
+guidance, in its order. Each flow says, per need, which outcome the person gets
+and which brain fields it draws on.
+
+- what next — "What should we do next?"
+- how to — "How should we do this?"
+- decision — "Help us make a decision"
+- problem — "Help us work through a problem"
+- health check — "Are we on the right track?"
+
+---
+
+## 29. Companion permission
+
+How far a companion may go for a reader in a flow or a companion job
+(`flow.persona_outcomes[].may`, and `may` on a companion's job in its
+configuration). Added 2026-12-07 (within schema v2); the values are the ones
+the companion configuration already uses. Each includes the ones above it.
+Whatever the level, a companion never writes to the brain: a draft or a
+proposal is for a person to use or approve (rule 10).
+
+- Answer — answers from the brain; makes nothing for the reader to keep
+- Draft — also drafts a document the reader will finish and own
+- Propose — also proposes a change to the brain's know-how, for the owning team to approve
+
+---
+
+## 30. Context fact
+
+A fact about a person's situation that a flow may need before it can guide
+them (`flow.needs[].requires`, `flow.convergences[].requires`). Added 2026-12-07 (within schema v2). The
+values are generic on purpose: they describe any adoption in any use case,
+so every flow draws on the same list. CONVENTIONS.md § 4 says where in the
+brain each may already be recorded, and when Cube asks for one.
+
+- adoption — which adoption this is: the project, programme or place it runs in
+- organisation — who the person works for or with, and that body's part in the work
+- place — where it is: country, state, district or area
+- people served — who it is for, and who could be left out
+- problem — what goes wrong today, and for whom
+- current step — the step they are on, or the last one they finished
+- options — the choices they are weighing
+- trigger — what makes this come up now: a deadline, a review, a request
+- symptom — what is going wrong in the work, and since when
+- constraint — the limit that shapes the answer: budget, time, people, policy, technology
+
+---
+
+## 31. Convergence point
+
+Where a run of a flow can end, for a flow whose outcome depends on how far the
+conversation gets rather than on what the person asked
+(`flow.convergences[].point`, `flow.persona_outcomes[].typical_points`).
+Added 2026-12-07 (within schema v2); the five values are the rows of the
+"Where the conversation converges" table for Explore a new adoption in the
+"Low Resource Language AI – Jobs" design doc, in its order. Each flow says,
+per point, what the person gets and what must be known to give it. Not every
+conversation reaches the last point, and none has to.
+
+- early exploration — the possibilities are still open
+- possibility identified — one promising possibility stands out
+- context sufficient — enough is known to fit it to their situation
+- ready for engagement — they are ready to take it to stakeholders
+- not suitable — no suitable opportunity was found, at least for now

@@ -25,6 +25,14 @@ cube_actions:
 - action: Connect
   use: Receives it
 likely_surface: '[ASSUMPTION] Casual: short briefs and review summaries on the web or WhatsApp'
+identification_cues:
+- Speaks as the department or district that owns or approves the project ("our district", "my department",
+  "the Collector wants")
+- Asks what a decision or sign-off needs, or what to raise at a review
+- Asks what is done, what is blocking the next step, or who is responsible
+- 'Asks what the department must provide: people, access, approvals, orders'
+- Asks for a short summary rather than technical detail
+onboarding_option: I work in government and own or approve the project in my department or district
 answer_register: plain
 avoid_terms:
 - Stage Explore
@@ -45,6 +53,23 @@ avoid_terms:
 - Gate
 - RACI
 - Documentation maturity
+lead_with:
+- Who owned it, by department or post
+- Where, and how far it has got, in plain words
+- The main partners
+wants_to_see:
+- want: 'What the department or district would need to provide: people, access, approvals, orders'
+  drawn_from: package job `raci` (accountable roles); package `applies_where`; package `assets` of kind order
+- want: What is done and what is blocking the next step
+  drawn_from: journey `milestones` and `status_reason`; job record `status`
+- want: The next decision or sign-off
+  drawn_from: package `gates`, in plain words
+answer_shape: 'A one-page summary: a few short points in plain words, ending with a clear ask; readable just
+  before a review'
+offer_next:
+- What to raise at the next review
+- A short note to share with the department or the Collector
+- What a similar district needed from its department
 must_solve: Losing what was agreed when people transfer; not knowing what to ask
 must_enable: Confident decisions and sign-offs, in plain words
 must_work_within: Government process, orders and transfers; little time
@@ -64,8 +89,17 @@ sources:
   method: document
   date: '2026-12-02'
   ref: 'Low-Resource Language AI: potential use cases for Cube to enable'
+- source: conversation
+  method: stated
+  date: '2026-12-03'
+  ref: 'Decision, 3 Dec 2026: Cube identifies the persona in each conversation and answers persona-wise'
+- source: cube_design_docs
+  method: derived
+  date: '2026-12-03'
+  ref: Identification cues, onboarding option, lead, answer shape and offers derived from this persona's 6Cs
+    and must_ fields
 logged_on: '2026-12-02'
-last_updated: '2026-12-02'
+last_updated: '2026-12-03'
 ---
 
 # Adopter — who answers for it
@@ -136,6 +170,10 @@ commitments:
   involves and how to run it.
 
 ## Interview next
+Also check the identification cues, the lead and what they want to see in the
+frontmatter: they are read from the 6Cs above and are as hypothetical as they
+are.
+
 A secretary-level anchor; two district officers (Nandurbar, and a new district
 such as Raigad). Settle whether the delivery owner is the Collector, the Nodal
 Officer, or both.
@@ -152,5 +190,10 @@ Officer, or both.
 - [Line Secretary](../roles/line-secretary.md)
 - [District Collector](../roles/district-collector.md)
 - [Nodal Officer](../roles/nodal-officer.md)
+
+**Flows**
+
+- [Explore a new adoption](../flows/explore-a-new-adoption.md)
+- [Get execution guidance](../flows/get-execution-guidance.md)
 
 <!-- END GENERATED LINKS -->

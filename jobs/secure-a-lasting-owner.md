@@ -47,10 +47,6 @@ done-when checks, deliverables, approaches and RACI are not yet written.
 
 - [Anchor the work in an institution on the adopter side](../learnings/anchor-the-work-in-an-institution.md)
 
-**Package jobs**
-
-- [Confirm an institutional anchor for two to three years](../package-jobs/low-resource-language-ai-india--secure-a-lasting-owner.md)
-
 **Use cases (job set)**
 
 - [Reach people in a low-resource language through voice AI](../use-cases/reach-people-in-a-low-resource-language-through-voice-ai.md)

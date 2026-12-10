@@ -11,8 +11,8 @@ supporting_journeys:
 context_variety: AI4Bharat's 22 languages (centralised in-house QC never outsourced; three-level review)
   and Nandurbar (multi-layer validation answered poor data quality).
 strength: emerging
-first_seen: not documented
-last_confirmed: not documented
+first_seen:
+last_confirmed:
 sources:
 - source: initiative_material
   method: document
@@ -50,13 +50,5 @@ before Cube cites it is still open, so `approved_by` is blank.
 **Job**
 
 - [Set up the review chain](../jobs/set-up-the-review-chain.md)
-
-**Supporting journeys**
-
-- [Nandurbar: Dehwali Bhili (Project Astitva)](../journeys/nandurbar-dehwali-bhili.md)
-
-**Package jobs**
-
-- [Run two independent layers of review](../package-jobs/low-resource-language-ai-india--set-up-the-review-chain.md)
 
 <!-- END GENERATED LINKS -->
