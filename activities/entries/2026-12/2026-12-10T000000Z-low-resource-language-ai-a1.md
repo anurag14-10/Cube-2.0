@@ -1,0 +1,1 @@
+- 2026-12-10: [package_job] low-resource-language-ai-india--lead-and-govern-the-initiative — recorded the initiative owner's stated answer that in weeks 1–2 the Nodal Officer examines the district for Marathi and existing contributors (asserted; no document attached; meaning and outputs not documented)
