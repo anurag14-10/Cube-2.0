@@ -125,8 +125,12 @@ sources:
   method: document
   date: '2026-12-02'
   ref: 'Voice AI: Low-Resource Language AI Adoption Package — India Version, V5 (28 Oct 2026)'
+- source: conversation
+  method: stated
+  date: '2026-12-11'
+  ref: 'Weekly MahaVISTAAR language check-in notes, typed by the initiative anchor in a chat with Cube; the notes are headed 11 Dec 2026 but refer to 6 Nov 2026 deadlines and a November second-week milestone, and the meeting date is unconfirmed'
 logged_on: '2026-12-02'
-last_updated: '2026-12-02'
+last_updated: '2026-12-11'
 ---
 
 # Maharashtra: ten tribal languages (MahaPMU)
@@ -159,7 +163,8 @@ district's journey when its path diverges.
 **Targets are contested.** The district deck gives data collection complete by
 end-March 2027 on one slide and "target completion, Jan 2027 end" on another.
 EkStep's March 2027 aspiration is "Maharashtra's 10 languages — data
-completion complete". These are targets, not milestones.
+completion complete". These are targets, not milestones. The check-in notes
+below add a further disagreement about the timeline.
 
 **Next steps recorded at the workshop:** WhatsApp groups with Nodal Officers;
 the checklist and deck shared with Collectors and Nodal Officers; the Language
@@ -167,6 +172,60 @@ Profile Form shared; a one-to-one call with each Nodal Officer; capacity
 building workshops with districts.
 
 Dates, budgets, users and consent are not documented.
+
+## Check-in notes (stated; the meeting date is unconfirmed)
+
+From notes of a weekly MahaVISTAAR language check-in, typed by the initiative
+anchor on 2026-12-11. The notes are headed 11 December 2026 but refer to 6
+November 2026 deadlines and a "November second week" milestone, so the date of
+the meeting itself is not confirmed. Everything below is **asserted** by the
+anchor; no document or system was consulted, and consent is not documented.
+
+**Where it stood.** More than half of the one-to-one calls with Nodal Officers
+were done. No district had yet submitted the Language Profile Form or open
+source assets, and no committee workshop had yet happened. The notes say the
+PMU would press the state programme office for more urgency from District
+Collectors.
+
+**Authorization letters are separate from contracts.** Districts must issue
+authorization letters so that collection vendors are trusted in villages. The
+anchor's notes record the EkStep lead's view that the Nandurbar work order with
+Karya was too basic: it had no review, validation, QC, timeline or penalties.
+Karya's earlier collection in Nandurbar sits outside this project; the new
+project data is collected on top of it.
+
+**Super reviewers and language experts.** Districts own the nomination of
+super reviewers and any compensation; the programme team steps in only if a
+district cannot. A language authority defines the rules and trains a few
+auditors (examples given: PhD students, school teachers). Raigad and Palghar
+were mostly looking at teachers as experts. The PMU had approached the Tribal
+Research and Training Institute (TRTI), Pune, for lists of experts and digital
+material in the ten languages.
+
+**Timeline views disagree.** One view held that a date in late May was
+realistic; the EkStep lead wanted a late-March target kept, with a district
+leaderboard. Karya found six months tight but said it was ahead of others,
+having already mobilised communities. The year is not stated in the notes; read
+them with the March 2027 target above.
+
+**Model scope.** The EkStep lead's view: the models will not generalise to
+health or general use, and broader use needs about half a million (unit not
+stated in the notes) per language. The approach agreed: make one application
+work first, then collect only the delta data for new use cases.
+
+**Standardisation decision.** Standardisation starts with translation pairs
+only: a usable translation-pair corpus was aimed for by the second week of
+November, with a 250k standardised corpus as the larger goal. Audio and read
+speech get only broad guidance for now; audio standardisation may come later.
+This sits beside the other dataset figures in the package; see
+[SOURCE-SEMANTICS](../../SOURCE-SEMANTICS.md).
+
+**Mobilisation video.** An English video with Marathi subtitles had been shot;
+mobilisation needs a Marathi introduction from a senior state official or the
+state programme office.
+
+Task lists, owners and deadlines from the same notes are not recorded here:
+the brain does not track tasks.
 
 ---
 
